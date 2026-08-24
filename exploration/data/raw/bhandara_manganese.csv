@@ -1,0 +1,66 @@
+sample_id,region,district,state,location,sample_type,latitude,longitude,rock_type,geology,host_rock,mno_percent,resource,exploration_stage,source
+52307/BRS1,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,BRS,21.46354758,79.76628696,Quartzite,Sausar Group,,0.03,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/BRS2,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,BRS,21.48368608,79.76087099,Mica schist,Sausar Group,Mica schist,0.08,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/BRS3,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,BRS,21.43445222,79.75670575,Quartz mica schist,Sausar Group,Quartz mica schist,0.05,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/BRS4,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,BRS,21.43435992,79.75538662,Quartz mica schist,Sausar Group,Quartz mica schist,0.43,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/BRS5,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,BRS,21.47693791,79.69658917,Muscovite schist,Sausar Group,Muscovite schist,0.33,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/BRS6,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,BRS,21.44479987,79.74649179,Quartz mica schist,Sausar Group,Quartz mica schist,7.14,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/BRS7,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,BRS,21.44459621,79.74270453,Quartz vein,Sausar Group,,0.42,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/BRS8,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,BRS,21.44460836,79.74582221,Dump of Mn,,Manganese,20.7,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/BRS9,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,BRS,21.44584439,79.74585365,Mn Quarry,,Manganese,20.14,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/BRS10,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,BRS,21.44567668,79.74686997,Quartzite Mn ore,,Manganese,44.63,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/BRS11,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,BRS,21.44918415,79.75444016,Quartzite Mn ore,,Manganese,33.23,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/BRS12,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,BRS,21.44829862,79.7523892,Quart mica schist,,Manganese,19.47,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/BRS13,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,BRS,21.48184668,79.78636643,Quartzite,,Manganese,0.02,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/BRS14,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,BRS,21.44591942,79.74746471,Micaceous quartzite,,Manganese,13.14,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/BRS15,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,BRS,21.45030222,79.7523877,Quartzite Mn ore,,Manganese,21.17,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/BRS16,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,BRS,21.43362139,79.6996582,Quartzite,,Manganese,7.98,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/BRS17,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,BRS,21.46419733,79.77935917,Quartzite,,Manganese,0.02,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/BRS18,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,BRS,21.46569773,79.77801089,Mica schist,,Manganese,1.32,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/BRS19,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,BRS,21.43425588,79.7002313,Quart mica schist,,Manganese,0.02,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/BRS20,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,BRS,21.4355117,79.70119922,Quart mica schist,,Manganese,0.14,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/CH1/1,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.444906,79.74668,"Mn ore with Quartz mica schist/ Quartzite",,Manganese,1.46,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/CH1/2,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.444906,79.74668,"Mn ore with Quartz mica schist/ Quartzite",,Manganese,6.88,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/CH1/3,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.444906,79.74668,"Mn ore with Quartz mica schist/ Quartzite",,Manganese,9.34,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/CH1/4,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.444906,79.74668,"Mn ore with Quartz mica schist/ Quartzite",,Manganese,25.45,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/CH2/1,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.4448,79.74649,"Mn ore with Quartz mica schist/ Quartzite",,Manganese,2.62,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/CH2/2,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.4448,79.74649,"Mn ore with Quartz mica schist/ Quartzite",,Manganese,3.4,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/CH2/3,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.4448,79.74649,"Mn ore with Quartz mica schist/ Quartzite",,Manganese,4.06,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/CH3/1,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.447186,79.75256,"Mn ore with Quartz mica schist/ Quartzite",,Manganese,0.2,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/CH3/2,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.447186,79.75256,"Mn ore with Quartz mica schist/ Quartzite",,Manganese,1.98,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/CH3/3,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.447186,79.75256,"Mn ore with Quartz mica schist/ Quartzite",,Manganese,0.08,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/CH4/1,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.448299,79.75239,"Mn ore with Quartz mica schist/ Quartzite",,Manganese,9.13,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/CH4/2,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.448299,79.75239,"Mn ore with Quartz mica schist/ Quartzite",,Manganese,1.66,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/CH4/3,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.448299,79.75239,"Mn ore with Quartz mica schist/ Quartzite",,Manganese,1.08,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/CH5/1,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.448367,79.75259,"Mn ore with Quartz mica schist/ Quartzite",,Manganese,1.47,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/CH5/2,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.448367,79.75259,"Mn ore with Quartz mica schist/ Quartzite",,Manganese,2.69,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/CH6/1,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.45156104,79.75371354,"Mn ore with Quartz mica schist/ Quartzite",,Manganese,1.14,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/CH6/2,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.45156104,79.75371354,"Mn ore with Quartz mica schist/ Quartzite",,Manganese,0.17,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/CH6/3,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.45156104,79.75371354,"Mn ore with Quartz mica schist/ Quartzite",,Manganese,0.04,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/CH6/4,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.45156104,79.75371354,"Mn ore with Quartz mica schist/ Quartzite",,Manganese,0.08,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/CH7/1,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.451925,79.75461,"Mn ore with Quartz mica schist/ Quartzite",,Manganese,0.27,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/CH7/2,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.451925,79.75461,"Mn ore with Quartz mica schist/ Quartzite",,Manganese,0.34,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/CH7/3,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.451925,79.75461,"Mn ore with Quartz mica schist/ Quartzite",,Manganese,0.84,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/CH7/4,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.451925,79.75461,"Mn ore with Quartz mica schist/ Quartzite",,Manganese,0.07,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/CH8/1,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.450302,79.75239,"Mn ore with Quartz mica schist/ Quartzite",,Manganese,0.09,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/CH8/2,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.450302,79.75239,"Mn ore with Quartz mica schist/ Quartzite",,Manganese,0.57,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/CH8/3,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.450302,79.75239,"Mn ore with Quartz mica schist/ Quartzite",,Manganese,2.66,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/CH8/4,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.450302,79.75239,"Mn ore with Quartz mica schist/ Quartzite",,Manganese,0.39,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/CH9/1,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.43362,79.69966,"Mn ore with Quartz mica schist/ Quartzite",,Manganese,0.15,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/CH9/2,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.43362,79.69966,"Mn ore with Quartz mica schist/ Quartzite",,Manganese,4.26,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/CH9/3,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.43362,79.69966,"Mn ore with Quartz mica schist/ Quartzite",,Manganese,0.09,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/PCS1,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,PCS,21.4446,79.7427,Quartz vein,,,0.09,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/PCS2,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,PCS,21.43238,79.73301,Basement gneiss,,,0.05,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/PCS3,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,PCS,21.43392,79.69962,Quartz mica schist,,,0.04,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/PCS4,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,PCS,21.43242,79.69905,Quartz mica schist,,,0.26,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/PCS5,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,PCS,21.4483,79.7101,"Quartz mica schist with garnet",,,0.06,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/PCS6,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,PCS,21.42912,79.69419,Quartz mica schist,,,0.15,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/PCS7,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,PCS,21.44959,79.72472,Quartz vein,,,0.08,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/PCS8,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,PCS,21.45349,79.7719,Quartz mica schist,,,0.07,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/PCS9,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,PCS,21.46635,79.79626,Quartz mica schist,,,1.5,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/PCS10,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,PCS,21.43426,79.75666,Pegmatite,,,0.06,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/PCS11,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,PCS,21.45393,79.70952,Quartz mica schist,,,0.03,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/PCS12,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,PCS,21.45324,79.7555,QMS Staurolite,,,0.09,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/PCS13,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,PCS,21.44959,79.7824,Mica schist,,,0.1,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/PCS14,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,PCS,21.43362,79.69966,Quartzite,,,6.94,NA,G4,GSI_Combined_Report_52307_2024_25
+52307/PCS15,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,PCS,21.4657,79.77801,Quartz mica schist,,,0.96,NA,G4,GSI_Combined_Report_52307_2024_25

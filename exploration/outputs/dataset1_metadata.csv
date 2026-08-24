@@ -1,0 +1,226 @@
+sample_id,region,district,state,location,sample_type,latitude,longitude,rock_type,geology,host_rock
+49367/BRS_009,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.697,79.645,mica schist,Sausar Group,mica schist
+49367/BRS_01,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.7,79.679,Quartzofeldspathic,Sausar Group,
+49367/BRS_010,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.697,79.646,Quartz mica schist,Sausar Group,Quartz mica schist
+49367/BRS_011,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.675,79.642,Lateritic,Sausar Group,
+49367/BRS_012,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.674,79.644,yellowish coloured material,Sausar Group,
+49367/BRS_013,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.674,79.644,pegmatite,Sausar Group,
+49367/BRS_014,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.67,79.636,Quartz,Sausar Group,
+49367/BRS_015,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.672,79.64,Quartzofeldspathic,Sausar Group,
+49367/BRS_016,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.698,79.633,Quartzofeldspathic,Sausar Group,
+49367/BRS_017,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.699,79.631,Quartzofeldspathic,Sausar Group,
+49367/BRS_018,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.674,79.642,schistose,Sausar Group,
+49367/BRS_019,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.665,79.633,Amphibolite pyroxene,Sausar Group,
+49367/BRS_02,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.6,79.634,Debris,Sausar Group,
+49367/BRS_020,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.665,79.634,garnet bearing Quartz,Sausar Group,
+49367/BRS_021,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.665,79.634,Quartz,Sausar Group,
+49367/BRS_022,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.662,79.637,Quartz,Sausar Group,
+49367/BRS_023,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.66,79.638,Ferrogenus rock,Sausar Group,
+49367/BRS_024,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.66,79.635,Quartzo-feldspathic,Sausar Group,
+49367/BRS_025,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.67,79.653,leteritic,Sausar Group,
+49367/BRS_026,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.67,79.65,Quartz vein,Sausar Group,
+49367/BRS_027,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.66,79.632,feldspathic,Sausar Group,
+49367/BRS_028,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.671,79.644,leteritic debris,Sausar Group,
+49367/BRS_029,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.672,79.65,leteritic debris,Sausar Group,
+49367/BRS_03,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.6,79.634,Lateritic over schistose rock,Sausar Group,Schistose rock
+49367/BRS_030,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.679,79.666,leteritic debris,Sausar Group,
+49367/BRS_031,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.682,79.638,Quartz,Sausar Group,
+49367/BRS_032,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.683,79.638,gonditic rock,Sausar Group,
+49367/BRS_033,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.698,79.633,garnet bearing Quartz,Sausar Group,
+49367/BRS_034,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.693,79.66,garnet bearing Quartz,Sausar Group,
+49367/BRS_035,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.698,79.663,garnet bearing Quartz,Sausar Group,
+49367/BRS_036,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.699,79.665,Quartz vein,Sausar Group,
+49367/BRS_037,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.683,79.677,Quartz vein,Sausar Group,
+49367/BRS_038,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.683,79.677,Quartz vein,Sausar Group,
+49367/BRS_039,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.684,79.678,garnet bearing Quartz,Sausar Group,
+49367/BRS_04,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.6,79.637,Lateritic rock,Sausar Group,
+49367/BRS_040,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.684,79.678,garnet bearing Quartz,Sausar Group,
+49367/BRS_041,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.682,79.674,pegmatite veins,Sausar Group,
+49367/BRS_042,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.669,79.681,Quartz,Sausar Group,
+49367/BRS_043,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.687,79.684,garnet bearing Quartz,Sausar Group,
+49367/BRS_044,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.688,79.686,Quartz vein,Sausar Group,
+49367/BRS_045,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.689,79.685,Quartz vein,Sausar Group,
+49367/BRS_046,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.689,79.688,Quartz and yellow color material,Sausar Group,
+49367/BRS_047,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.687,79.646,Quartz and yellow color material,Sausar Group,
+49367/BRS_048,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.687,79.646,Quartz vein,Sausar Group,
+49367/BRS_049,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.696,79.634,Quartz vein,Sausar Group,
+49367/BRS_05,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.7,79.636,Lateritic,Sausar Group,
+49367/BRS_050,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.691,79.692,Quartz and yellow color material,Sausar Group,
+49367/BRS_051,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.71,79.649,Quartz and pink feldspar,Sausar Group,
+49367/BRS_052,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.704,79.727,Quartz vein,Sausar Group,
+49367/BRS_053,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.702,79.73,Quartz vein,Sausar Group,
+49367/BRS_054,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.717,79.74,garnet bearing Quartz,Sausar Group,
+49367/BRS_055,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.716,79.739,Quartz mica schist,Sausar Group,Quartz mica schist
+49367/BRS_056,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.716,79.739,Quartz mica schist,Sausar Group,Quartz mica schist
+49367/BRS_057,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.714,79.737,pegmatite vein,Sausar Group,
+49367/BRS_058,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.712,79.736,pegmatite vein,Sausar Group,
+49367/BRS_059,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.72,79.732,Laterite debris,Sausar Group,
+49367/BRS_06,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.7,79.685,Lateritic debris,Sausar Group,
+49367/BRS_060,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.686,79.689,Quartz vein,Sausar Group,
+49367/BRS_061,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.691,79.691,Quartz vein,Sausar Group,
+49367/BRS_062,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.709,79.702,Quartz vein,Sausar Group,
+49367/BRS_063,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.703,79.692,pegmatite vein,Sausar Group,
+49367/BRS_064,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.704,79.69,garnet bearing Quartz vein,Sausar Group,
+49367/BRS_065,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.703,79.689,garnet bearing bedded Quartzite,Sausar Group,
+49367/BRS_066,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.708,79.703,Quartz,Sausar Group,
+49367/BRS_067,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.707,79.662,Quartz vein,Sausar Group,
+49367/BRS_068,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.69,79.658,pegmatite,Sausar Group,
+49367/BRS_069,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.73,79.682,"Quartz mica schist,",Sausar Group,Quartz mica schist
+49367/BRS_07,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.68,79.636,Quartz,Sausar Group,
+49367/BRS_070,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.731,79.683,Quartz and pink color material,Sausar Group,
+49367/BRS_071,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.695,79.648,granular pink color material,Sausar Group,
+49367/BRS_072,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.695,79.649,"Quartz, garnet and pink color material",Sausar Group,
+49367/BRS_073,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.696,79.647,Quartz,Sausar Group,
+49367/BRS_074,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.674,79.65,pink color fine grained clastic rock,Sausar Group,
+49367/BRS_075,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.712,79.7,schist,Sausar Group,
+49367/BRS_076,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.674,79.641,Quartz,Sausar Group,
+49367/BRS_077,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.717,79.701,Quartz vein,Sausar Group,
+49367/BRS_078,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.71,79.703,Quartz vein,Sausar Group,
+49367/BRS_079,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.716,79.7,Quartz,Sausar Group,
+49367/BRS_08,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.68,79.635,Quartzofeldspathic rock,Sausar Group,
+49367/BRS_080,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.706,79.655,Quartz mica schist,Sausar Group,Quartz mica schist
+49367/BRS_081,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.687,79.65,"garnet, Quartz",Sausar Group,
+49367/BRS_082,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.689,79.651,garnet and Quartz,Sausar Group,
+49367/BRS_083,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.689,79.651,"garnet, Quartz",Sausar Group,
+49367/BRS_084,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.689,79.651,Quartz vein,Sausar Group,
+49367/BRS_085,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.689,79.651,Quartz vein,Sausar Group,
+49367/BRS_086,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.689,79.651,Quartz vein,Sausar Group,
+49367/BRS_087,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.689,79.652,garnet rich Quartz vein,Sausar Group,
+49367/BRS_088,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.689,79.654,Quartz vein,Sausar Group,
+49367/BRS_089,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.69,79.657,"dark color, heavy rock",Sausar Group,
+49367/BRS_090,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.691,79.662,Quartz vein,Sausar Group,
+49367/BRS_091,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.696,79.635,lateritic capping,Sausar Group,
+49367/BRS_092,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.688,79.648,Quartz vein,Sausar Group,
+49367/BRS_093,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.688,79.649,Quartzofeldspathic,Sausar Group,
+49367/BRS_094,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.698,79.643,Quartz vein,Sausar Group,
+49367/BRS_095,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.682,79.691,Quartz vein,Sausar Group,
+49367/BRS_096,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.685,79.684,Quartz vein,Sausar Group,
+49367/BRS_097,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.736,79.715,Lateritic,Sausar Group,
+49367/BRS_098,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.672,79.644,Amphibolite rock,Sausar Group,Amphibolite
+49367/BRS_099,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.668,79.639,Quartz vein,Sausar Group,
+49367/BRS_100,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,BRS,21.679,79.672,Quartz vein,Sausar Group,
+49367/PCS_001,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PCS,21.681,79.636,Schistose rock,Sausar Group,Schistose rock
+49367/PCS_002,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PCS,21.681,79.634,Biotite gneiss,Sausar Group,Biotite gneiss
+49367/PCS_003,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PCS,21.697,79.646,Mica schist,Sausar Group,Mica schist
+49367/PCS_004,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PCS,21.678,79.236,Carbonate,Sausar Group,Carbonate
+49367/PCS_005,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PCS,21.667,79.63,Quartz mica schist,Sausar Group,Quartz mica schist
+49367/PCS_006,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PCS,21.666,79.631,Garnet rich rock,Sausar Group,Garnet rich rock
+49367/PCS_007,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PCS,21.69,79.652,Reddish pink rock,Sausar Group,
+49367/PCS_008,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PCS,21.715,79.655,Crystalline rock,Sausar Group,
+49367/PCS_009,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PCS,21.676,79.657,Carbonate,Sausar Group,Carbonate
+49367/PCS_010,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PCS,21.742,79.634,Carbonate,Sausar Group,Carbonate
+49367/PTS_001,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.674,79.641,Quartz vein,Sausar Group,
+49367/PTS_002,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.674,79.641,Quartz vein,Sausar Group,
+49367/PTS_003,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.674,79.641,Quartz vein,Sausar Group,
+49367/PTS_004,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.674,79.641,Quartz vein,Sausar Group,
+49367/PTS_005,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.674,79.644,Schistose rock,Sausar Group,
+49367/PTS_006,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.674,79.644,Quartz vein,Sausar Group,
+49367/PTS_007,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.674,79.644,pegmatite vein,Sausar Group,
+49367/PTS_008,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.674,79.644,Pegmatite vein,Sausar Group,
+49367/PTS_009,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.666,79.638,Quartz and garnet,Sausar Group,
+49367/PTS_010,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.666,79.638,Quartz and yellow colour material,Sausar Group,
+49367/PTS_011,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.666,79.638,garnet bearing Quartz,Sausar Group,
+49367/PTS_012,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.666,79.638,Quartz,Sausar Group,
+49367/PTS_013,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.666,79.638,schist,Sausar Group,
+49367/PTS_014,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.666,79.638,schist,Sausar Group,
+49367/PTS_015,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.665,79.635,Quartzose,Sausar Group,
+49367/PTS_016,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.665,79.635,schistose,Sausar Group,
+49367/PTS_017,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.666,79.632,feldspathic,Sausar Group,
+49367/PTS_018,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.666,79.632,Quartz vein,Sausar Group,
+49367/PTS_019,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.665,79.632,Quartz vein,Sausar Group,
+49367/PTS_020,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.665,79.632,Quartz vein,Sausar Group,
+49367/PTS_021,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.665,79.632,Quartz vein,Sausar Group,
+49367/PTS_022,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.693,79.659,"Quartz, garnet",Sausar Group,
+49367/PTS_023,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.693,79.659,Quartz,Sausar Group,
+49367/PTS_024,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.693,79.659,schistose,Sausar Group,
+49367/PTS_025,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.693,79.659,Manganese,Sausar Group,
+49367/PTS_026,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.693,79.659,schistose,Sausar Group,
+49367/PTS_027,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.68,79.672,Quartz,Sausar Group,
+49367/PTS_028,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.708,79.703,Quartz vein,Sausar Group,
+49367/PTS_029,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.708,79.703,Quartz vein,Sausar Group,
+49367/PTS_030,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.708,79.703,pegmatite,Sausar Group,
+49367/PTS_031,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.687,79.648,garnet and Quartz vein,Sausar Group,
+49367/PTS_032,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.687,79.648,garnet and Quartz vein,Sausar Group,
+49367/PTS_033,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.687,79.648,garnet and Quartz vein,Sausar Group,
+49367/PTS_034,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.687,79.648,Quartz vein,Sausar Group,
+49367/PTS_035,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.687,79.648,garnet and Quartz vein,Sausar Group,
+49367/PTS_036,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.697,79.635,Quartz,Sausar Group,
+49367/PTS_037,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.697,79.635,Quartz,Sausar Group,
+49367/PTS_038,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.697,79.635,Quartz,Sausar Group,
+49367/PTS_039,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.697,79.635,Quartz,Sausar Group,
+49367/PTS_040,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.697,79.635,Quartz and garnet,Sausar Group,
+49367/PTS_041,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.697,79.635,pegmatite,Sausar Group,
+49367/PTS_042,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.689,79.657,Quartz,Sausar Group,
+49367/PTS_043,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.689,79.657,Quartz and garnet,Sausar Group,
+49367/PTS_044,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.689,79.657,Quartz,Sausar Group,
+49367/PTS_045,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.689,79.657,Quartz,Sausar Group,
+49367/PTS_046,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.689,79.657,Quartz and,Sausar Group,
+49367/PTS_047,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.684,79.691,schistose,Sausar Group,
+49367/PTS_048,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.684,79.691,schistose rock,Sausar Group,
+49367/PTS_049,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.684,79.691,schistose rock,Sausar Group,
+49367/PTS_050,Balaghat,Balaghat,Madhya Pradesh,Jogitola-Tikari-Dongargaon block,PTS,21.684,79.691,schistose rock,Sausar Group,
+52307/BRS1,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,BRS,21.46354758,79.76628696,Quartzite,Sausar Group,
+52307/BRS10,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,BRS,21.44567668,79.74686997,Quartzite Mn ore,,Manganese
+52307/BRS11,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,BRS,21.44918415,79.75444016,Quartzite Mn ore,,Manganese
+52307/BRS12,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,BRS,21.44829862,79.7523892,Quart mica schist,,Manganese
+52307/BRS13,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,BRS,21.48184668,79.78636643,Quartzite,,Manganese
+52307/BRS14,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,BRS,21.44591942,79.74746471,Micaceous quartzite,,Manganese
+52307/BRS15,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,BRS,21.45030222,79.7523877,Quartzite Mn ore,,Manganese
+52307/BRS16,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,BRS,21.43362139,79.6996582,Quartzite,,Manganese
+52307/BRS17,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,BRS,21.46419733,79.77935917,Quartzite,,Manganese
+52307/BRS18,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,BRS,21.46569773,79.77801089,Mica schist,,Manganese
+52307/BRS19,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,BRS,21.43425588,79.7002313,Quart mica schist,,Manganese
+52307/BRS2,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,BRS,21.48368608,79.76087099,Mica schist,Sausar Group,Mica schist
+52307/BRS20,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,BRS,21.4355117,79.70119922,Quart mica schist,,Manganese
+52307/BRS3,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,BRS,21.43445222,79.75670575,Quartz mica schist,Sausar Group,Quartz mica schist
+52307/BRS4,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,BRS,21.43435992,79.75538662,Quartz mica schist,Sausar Group,Quartz mica schist
+52307/BRS5,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,BRS,21.47693791,79.69658917,Muscovite schist,Sausar Group,Muscovite schist
+52307/BRS6,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,BRS,21.44479987,79.74649179,Quartz mica schist,Sausar Group,Quartz mica schist
+52307/BRS7,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,BRS,21.44459621,79.74270453,Quartz vein,Sausar Group,
+52307/BRS8,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,BRS,21.44460836,79.74582221,Dump of Mn,,Manganese
+52307/BRS9,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,BRS,21.44584439,79.74585365,Mn Quarry,,Manganese
+52307/CH1/1,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.444906,79.74668,Mn ore with Quartz mica schist/ Quartzite,,Manganese
+52307/CH1/2,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.444906,79.74668,Mn ore with Quartz mica schist/ Quartzite,,Manganese
+52307/CH1/3,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.444906,79.74668,Mn ore with Quartz mica schist/ Quartzite,,Manganese
+52307/CH1/4,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.444906,79.74668,Mn ore with Quartz mica schist/ Quartzite,,Manganese
+52307/CH2/1,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.4448,79.74649,Mn ore with Quartz mica schist/ Quartzite,,Manganese
+52307/CH2/2,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.4448,79.74649,Mn ore with Quartz mica schist/ Quartzite,,Manganese
+52307/CH2/3,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.4448,79.74649,Mn ore with Quartz mica schist/ Quartzite,,Manganese
+52307/CH3/1,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.447186,79.75256,Mn ore with Quartz mica schist/ Quartzite,,Manganese
+52307/CH3/2,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.447186,79.75256,Mn ore with Quartz mica schist/ Quartzite,,Manganese
+52307/CH3/3,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.447186,79.75256,Mn ore with Quartz mica schist/ Quartzite,,Manganese
+52307/CH4/1,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.448299,79.75239,Mn ore with Quartz mica schist/ Quartzite,,Manganese
+52307/CH4/2,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.448299,79.75239,Mn ore with Quartz mica schist/ Quartzite,,Manganese
+52307/CH4/3,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.448299,79.75239,Mn ore with Quartz mica schist/ Quartzite,,Manganese
+52307/CH5/1,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.448367,79.75259,Mn ore with Quartz mica schist/ Quartzite,,Manganese
+52307/CH5/2,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.448367,79.75259,Mn ore with Quartz mica schist/ Quartzite,,Manganese
+52307/CH6/1,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.45156104,79.75371354,Mn ore with Quartz mica schist/ Quartzite,,Manganese
+52307/CH6/2,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.45156104,79.75371354,Mn ore with Quartz mica schist/ Quartzite,,Manganese
+52307/CH6/3,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.45156104,79.75371354,Mn ore with Quartz mica schist/ Quartzite,,Manganese
+52307/CH6/4,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.45156104,79.75371354,Mn ore with Quartz mica schist/ Quartzite,,Manganese
+52307/CH7/1,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.451925,79.75461,Mn ore with Quartz mica schist/ Quartzite,,Manganese
+52307/CH7/2,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.451925,79.75461,Mn ore with Quartz mica schist/ Quartzite,,Manganese
+52307/CH7/3,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.451925,79.75461,Mn ore with Quartz mica schist/ Quartzite,,Manganese
+52307/CH7/4,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.451925,79.75461,Mn ore with Quartz mica schist/ Quartzite,,Manganese
+52307/CH8/1,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.450302,79.75239,Mn ore with Quartz mica schist/ Quartzite,,Manganese
+52307/CH8/2,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.450302,79.75239,Mn ore with Quartz mica schist/ Quartzite,,Manganese
+52307/CH8/3,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.450302,79.75239,Mn ore with Quartz mica schist/ Quartzite,,Manganese
+52307/CH8/4,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.450302,79.75239,Mn ore with Quartz mica schist/ Quartzite,,Manganese
+52307/CH9/1,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.43362,79.69966,Mn ore with Quartz mica schist/ Quartzite,,Manganese
+52307/CH9/2,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.43362,79.69966,Mn ore with Quartz mica schist/ Quartzite,,Manganese
+52307/CH9/3,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,Channel,21.43362,79.69966,Mn ore with Quartz mica schist/ Quartzite,,Manganese
+52307/PCS1,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,PCS,21.4446,79.7427,Quartz vein,,
+52307/PCS10,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,PCS,21.43426,79.75666,Pegmatite,,
+52307/PCS11,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,PCS,21.45393,79.70952,Quartz mica schist,,
+52307/PCS12,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,PCS,21.45324,79.7555,QMS Staurolite,,
+52307/PCS13,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,PCS,21.44959,79.7824,Mica schist,,
+52307/PCS14,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,PCS,21.43362,79.69966,Quartzite,,
+52307/PCS15,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,PCS,21.4657,79.77801,Quartz mica schist,,
+52307/PCS2,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,PCS,21.43238,79.73301,Basement gneiss,,
+52307/PCS3,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,PCS,21.43392,79.69962,Quartz mica schist,,
+52307/PCS4,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,PCS,21.43242,79.69905,Quartz mica schist,,
+52307/PCS5,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,PCS,21.4483,79.7101,Quartz mica schist with garnet,,
+52307/PCS6,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,PCS,21.42912,79.69419,Quartz mica schist,,
+52307/PCS7,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,PCS,21.44959,79.72472,Quartz vein,,
+52307/PCS8,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,PCS,21.45349,79.7719,Quartz mica schist,,
+52307/PCS9,Bhandara,Bhandara,Maharashtra,Jandhitola-Sonegaon block,PCS,21.46635,79.79626,Quartz mica schist,,
