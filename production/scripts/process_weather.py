@@ -1,73 +1,57 @@
 import os
-import requests
 import pandas as pd
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 
-# Coordinates for Balaghat and Bhandara mining regions
-LOCATIONS = {
-    'Balaghat': {'lat': 21.8128, 'lon': 80.1838},
-    'Bhandara': {'lat': 21.1661, 'lon': 79.6499}
-}
+def process_and_visualize():
+    # 1. Define paths relative to root directory
+    raw_csv_path = 'production/data/raw/weather_daily_3500.csv'
+    processed_csv_path = 'production/data/processed/weather_monthly_processed.csv'
+    output_graph_path = 'production/outputs/weather_trends_2018_2025.png'
 
-def fetch_and_plot():
-    records = []
-    
-    # 1. Fetch Daily Data & Aggregate Monthly Metrics
-    for region, coords in LOCATIONS.items():
-        url = "https://archive-api.open-meteo.com/v1/archive"
-        params = {
-            "latitude": coords['lat'],
-            "longitude": coords['lon'],
-            "start_date": "2018-01-01",
-            "end_date": "2025-12-31",
-            "daily": [
-                "precipitation_sum", 
-                "temperature_2m_mean", 
-                "temperature_2m_max", 
-                "temperature_2m_min"
-            ],
-            "timezone": "Asia/Kolkata"
-        }
-        
-        res = requests.get(url, params=params)
-        if res.status_code != 200:
-            print(f"Failed to fetch data for {region}")
-            continue
-            
-        data = res.json()['daily']
-        df = pd.DataFrame(data)
-        df['time'] = pd.to_datetime(df['time'])
-        df['date_str'] = df['time'].dt.strftime('%Y-%m')
-        df['is_heavy_rain'] = df['precipitation_sum'] >= 35.0
-        
-        for ym, group in df.groupby('date_str'):
-            records.append({
-                'date': pd.to_datetime(ym + "-01"),
-                'region': region,
-                'rainfall_mm': round(group['precipitation_sum'].sum(), 2),
-                'avg_temperature_c': round(group['temperature_2m_mean'].mean(), 2),
-                'max_temperature_c': round(group['temperature_2m_max'].mean(), 2),
-                'min_temperature_c': round(group['temperature_2m_min'].mean(), 2),
-                'heavy_rain_days': group['is_heavy_rain'].sum()
-            })
+    if not os.path.exists(raw_csv_path):
+        print(f"Error: {raw_csv_path} not found. Make sure step 1 is completed!")
+        return
 
-    df_all = pd.DataFrame(records)
-    df_all.sort_values(by=['region', 'date'], inplace=True)
-    
-    # Compute 3-Month Rolling Average
-    df_all['rainfall_3month_avg'] = (
-        df_all.groupby('region')['rainfall_mm']
+    # 2. Read daily dataset
+    df_daily = pd.read_csv(raw_csv_path)
+    df_daily['date'] = pd.to_datetime(df_daily['date'])
+    df_daily['ym'] = df_daily['date'].dt.strftime('%Y-%m')
+
+    # 3. Aggregate Daily Data to Monthly Aggregates
+    monthly_records = []
+    for (ym, region), group in df_daily.groupby(['ym', 'region']):
+        monthly_records.append({
+            'date': pd.to_datetime(ym + "-01"),
+            'region': region,
+            'rainfall_mm': round(group['precipitation_mm'].sum(), 2),
+            'avg_temperature_c': round(group['temperature_mean_c'].mean(), 2),
+            'max_temperature_c': round(group['temperature_max_c'].mean(), 2),
+            'min_temperature_c': round(group['temperature_min_c'].mean(), 2),
+            'heavy_rain_days': int(group['heavy_rain_flag'].sum())
+        })
+
+    df_monthly = pd.DataFrame(monthly_records)
+    df_monthly.sort_values(by=['region', 'date'], inplace=True)
+
+    # 4. Calculate 3-Month Rolling Average for Rainfall
+    df_monthly['rainfall_3month_avg'] = (
+        df_monthly.groupby('region')['rainfall_mm']
         .transform(lambda x: x.rolling(window=3, min_periods=1).mean().round(2))
     )
 
-    df_balaghat = df_all[df_all['region'] == 'Balaghat'].copy()
-    df_bhandara = df_all[df_all['region'] == 'Bhandara'].copy()
+    # 5. Save Processed Dataset to production/data/processed/
+    os.makedirs('production/data/processed', exist_ok=True)
+    df_monthly.to_csv(processed_csv_path, index=False)
+    print(f"Processed monthly data saved to: {processed_csv_path}")
 
-    # 2. Render Visualization
+    # 6. Generate standard 3-Panel Plot
+    df_balaghat = df_monthly[df_monthly['region'] == 'Balaghat'].copy()
+    df_bhandara = df_monthly[df_monthly['region'] == 'Bhandara'].copy()
+
     fig, axes = plt.subplots(3, 1, figsize=(14, 12), sharex=True)
 
-    # Subplot 1: Monthly Precipitation & 3-Month Rolling Average
+    # Subplot 1: Precipitation & Moving Average
     axes[0].plot(df_balaghat['date'], df_balaghat['rainfall_mm'], label='Balaghat Monthly Rain (mm)', color='#1f77b4', alpha=0.6, linewidth=1.5)
     axes[0].plot(df_balaghat['date'], df_balaghat['rainfall_3month_avg'], label='Balaghat 3-Mo Avg', color='#00008b', linewidth=2, linestyle='--')
     axes[0].plot(df_bhandara['date'], df_bhandara['rainfall_mm'], label='Bhandara Monthly Rain (mm)', color='#ff7f0e', alpha=0.6, linewidth=1.5)
@@ -77,7 +61,7 @@ def fetch_and_plot():
     axes[0].legend(loc='upper right', ncol=2)
     axes[0].grid(True, linestyle=':', alpha=0.6)
 
-    # Subplot 2: Monthly Average & Maximum Temperatures
+    # Subplot 2: Temperatures
     axes[1].plot(df_balaghat['date'], df_balaghat['avg_temperature_c'], label='Balaghat Avg Temp (°C)', color='#2ca02c', linewidth=1.8)
     axes[1].plot(df_balaghat['date'], df_balaghat['max_temperature_c'], label='Balaghat Max Temp (°C)', color='#d62728', linewidth=1.2, linestyle='--')
     axes[1].plot(df_bhandara['date'], df_bhandara['avg_temperature_c'], label='Bhandara Avg Temp (°C)', color='#9467bd', linewidth=1.8)
@@ -96,17 +80,16 @@ def fetch_and_plot():
     axes[2].legend(loc='upper right')
     axes[2].grid(True, linestyle=':', alpha=0.6)
 
-    # Format Date Axis
     axes[2].xaxis.set_major_locator(mdates.YearLocator())
     axes[2].xaxis.set_major_formatter(mdates.DateFormatter('%Y'))
     fig.autofmt_xdate()
 
     plt.tight_layout()
-    
-    # Save image directly to project scripts/outputs
+
+    # Save to production/outputs/
     os.makedirs('production/outputs', exist_ok=True)
-    plt.savefig('production/outputs/weather_trends_2018_2025.png', dpi=300)
-    plt.show()
+    plt.savefig(output_graph_path, dpi=300)
+    print(f"Graph successfully rendered and saved to: {output_graph_path}")
 
 if __name__ == "__main__":
-    fetch_and_plot()
+    process_and_visualize()
