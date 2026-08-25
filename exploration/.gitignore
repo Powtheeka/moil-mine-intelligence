@@ -1,5 +1,25 @@
-.venv/
-venv/
+# Python
 __pycache__/
 *.pyc
-.envgit status
+
+# Raw DEM data
+data/raw/dem/
+
+# Temporary / intermediate outputs
+outputs/background_points.csv
+outputs/background_terrain.csv
+outputs/background_environment.csv
+
+outputs/prediction_grid.csv
+outputs/prediction_grid_terrain.csv
+outputs/prediction_grid_environment.csv
+
+# Test results
+outputs/catboost_test_results.csv
+outputs/catboost_no_coordinates_test_results.csv
+outputs/catboost_spatial_test_results.csv
+outputs/catboost_spatial_block_test_results.csv
+
+# OS / IDE
+.vscode/
+.DS_Store

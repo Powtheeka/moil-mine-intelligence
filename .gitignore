@@ -1,0 +1,17 @@
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Large DEM files
+data/raw/dem/
+*.tif
+
+# OS / IDE
+.DS_Store
+.vscode/
+
+# CatBoost training logs
+catboost_info/
