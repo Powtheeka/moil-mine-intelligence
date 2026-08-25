@@ -3,4 +3,8 @@ numpy
 scikit-learn
 torch
 torch-geometric
-    
+catboost
+joblib
+fastapi
+pydantic
+uvicorn
