@@ -11,6 +11,7 @@ import {
   Zap, Wrench, RefreshCw, Cpu, TrendingUp,
 } from 'lucide-react'
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Legend } from 'recharts'
+import { PageTransition } from '@/components/ui/Motion'
 
 interface ScenarioPreset {
   name: string
@@ -126,7 +127,7 @@ export function AIActionCenter() {
   ] : []
 
   return (
-    <div className="space-y-4 animate-fade-in">
+    <PageTransition className="space-y-4">
       {/* ── Header ────────────────────────────────────────────────────────── */}
       <div className="flex items-start justify-between gap-4">
         <div>
@@ -140,11 +141,11 @@ export function AIActionCenter() {
                 border: '1px solid var(--amber-border)',
               }}
             >
-              <Sparkles size={10} /> Decision Engine v1.0
+              <Sparkles size={10} /> Optimization Engine
             </span>
           </div>
           <p className="mt-1" style={{ fontSize: '11px', color: 'var(--text-muted)', letterSpacing: '-0.005em' }}>
-            Automated optimization matrix · Root-cause diagnostics · Multi-action synergy evaluation
+            Automated mitigation matrix · Root-cause diagnostics · Production shortfall recovery
             {region !== 'All' && <span style={{ color: 'var(--amber-light)', marginLeft: 6 }}>· {region}</span>}
             {scenario !== 'Normal' && <span style={{ color: 'var(--chart-actual)', marginLeft: 6 }}>· {scenario} scenario</span>}
           </p>
@@ -157,7 +158,7 @@ export function AIActionCenter() {
       <div className="card-panel p-3.5">
         <div className="flex items-center justify-between mb-2.5">
           <span className="section-title">Operational Scenario Presets</span>
-          <span style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Select scenario to evaluate AI response</span>
+          <span style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Select scenario to evaluate mitigation impact</span>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
           {PRESETS.map(p => {
@@ -219,17 +220,17 @@ export function AIActionCenter() {
             </div>
           </div>
 
-          {/* 2. AI Recommendation */}
+          {/* 2. Recommendation */}
           <div
             className="card-panel p-3.5 flex flex-col justify-between"
             style={{ borderLeft: '3px solid var(--amber)' }}
           >
             <div>
               <div className="flex items-center gap-1.5 section-title" style={{ color: 'var(--amber-light)' }}>
-                <Cpu size={11} /> 2. AI Recommended Plan
+                <Cpu size={11} /> 2. Recommended Actions
               </div>
               <div className="mt-2.5">
-                <div className="stat-label">Total Recoverable Output</div>
+                <div className="stat-label">Recoverable Output</div>
                 <div className="stat-number mt-0.5" style={{ color: 'var(--amber-light)' }}>
                   +{formatTonnes(result.shortfall_reduction)}
                 </div>
@@ -401,6 +402,6 @@ export function AIActionCenter() {
           </div>
         </div>
       )}
-    </div>
+    </PageTransition>
   )
 }

@@ -12,6 +12,7 @@ import {
   CloudRain, Thermometer, AlertTriangle, Info, Wind,
   ShieldAlert, ShieldCheck, ShieldOff, TrendingDown,
 } from 'lucide-react'
+import { PageTransition } from '@/components/ui/Motion'
 
 type Region = 'Balaghat' | 'Bhandara'
 
@@ -105,7 +106,7 @@ export function RiskWeather() {
   }[currentRisk]
 
   return (
-    <div className="space-y-4 animate-fade-in">
+    <PageTransition className="space-y-4">
       {/* ── Page header ─────────────────────────────────────────────── */}
       <div className="flex items-start justify-between gap-4">
         <div>
@@ -508,6 +509,6 @@ export function RiskWeather() {
           </span>
         </div>
       </div>
-    </div>
+    </PageTransition>
   )
 }

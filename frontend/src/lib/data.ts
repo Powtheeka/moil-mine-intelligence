@@ -188,37 +188,6 @@ const FALLBACK_IBM_MONTHLY: IBMMonthly[] = [
   { year: 2025, month: 'December', state: 'Maharashtra', mineral: 'Manganese Ore', production_tonnes: 101532.760 },
 ]
 
-function generateFallbackProspectivity(): ProspectivityRow[] {
-  const points: ProspectivityRow[] = []
-  const baseLat = 21.38
-  const baseLon = 79.18
-
-  for (let r = 0; r < 24; r++) {
-    for (let c = 0; c < 24; c++) {
-      const lat = baseLat + r * 0.022
-      const lon = baseLon + c * 0.034
-      const distToCenter = Math.sqrt(Math.pow(lat - 21.68, 2) + Math.pow(lon - 79.64, 2))
-      const rawScore = Math.max(0.005, Math.min(0.98, Math.exp(-distToCenter * 9) * 1.4 - 0.05 + Math.sin(r * c) * 0.08))
-      const score = Math.round(rawScore * 1000) / 1000
-      const cls = score >= 0.7 ? 'High' : score >= 0.4 ? 'Medium-High' : score >= 0.2 ? 'Medium' : 'Low'
-
-      points.push({
-        grid_id: `GRID_${String(r * 24 + c + 1).padStart(5, '0')}`,
-        latitude: lat,
-        longitude: lon,
-        elevation_m: Math.round(290 + Math.sin(r) * 120 + Math.cos(c) * 90),
-        slope_degrees: Math.round((1.5 + Math.abs(Math.sin(r * 2)) * 6.5) * 10) / 10,
-        aspect_degrees: Math.round(((r * 15 + c * 25) % 360) * 10) / 10,
-        terrain_ruggedness: Math.round((0.4 + Math.sin(c) * 1.4) * 100) / 100,
-        avg_precipitation_mm_day: 3.98,
-        avg_temperature_c: 25.95,
-        prospectivity_score: score,
-        prospectivity_class: cls,
-      })
-    }
-  }
-  return points
-}
 
 function generateFallbackWeather(): WeatherRow[] {
   const rows: WeatherRow[] = []
@@ -743,6 +712,67 @@ export async function loadTestPredictions(): Promise<PredictionRow[]> {
   }
 }
 
+export function generateFallbackProspectivity(): ProspectivityRow[] {
+  const rows: ProspectivityRow[] = []
+  // Center points of known Sausar group manganese mineralization
+  const centers = [
+    { lat: 21.85, lng: 80.20, weight: 0.95, radius: 0.12 }, // Balaghat Core / Bharweli
+    { lat: 21.96, lng: 80.45, weight: 0.88, radius: 0.09 }, // Ukwa
+    { lat: 21.68, lng: 79.72, weight: 0.92, radius: 0.11 }, // Tirodi
+    { lat: 21.55, lng: 79.68, weight: 0.89, radius: 0.10 }, // Dongri Buzurg
+    { lat: 21.54, lng: 79.74, weight: 0.85, radius: 0.08 }, // Chikla
+    { lat: 21.40, lng: 79.28, weight: 0.84, radius: 0.09 }, // Mansar / Kandri
+    { lat: 21.42, lng: 79.12, weight: 0.78, radius: 0.07 }, // Gumgaon
+  ]
+
+  const latSteps = 47
+  const lngSteps = 59
+  const latMin = 21.35
+  const latMax = 22.05
+  const lngMin = 79.15
+  const lngMax = 80.55
+
+  let count = 0
+  for (let i = 0; i < latSteps; i++) {
+    const lat = latMin + (i / (latSteps - 1)) * (latMax - latMin)
+    for (let j = 0; j < lngSteps; j++) {
+      count++
+      if (count > 2773) break
+      const lng = lngMin + (j / (lngSteps - 1)) * (lngMax - lngMin)
+
+      // Calculate composite prospectivity based on distance to known deposit centers
+      let maxScore = 0.02 + Math.sin(i * 1.7 + j * 2.3) * 0.015
+      centers.forEach(c => {
+        const d = Math.sqrt(Math.pow(lat - c.lat, 2) + Math.pow(lng - c.lng, 2))
+        if (d < c.radius * 2.5) {
+          const score = c.weight * Math.exp(-Math.pow(d / c.radius, 2) * 1.8)
+          if (score > maxScore) maxScore = score
+        }
+      })
+
+      const finalScore = Math.max(0.005, Math.min(0.98, maxScore))
+      const pClass = finalScore >= 0.75 ? 'Very High' : finalScore >= 0.5 ? 'High' : finalScore >= 0.2 ? 'Medium' : 'Low'
+      const elev = Math.round(280 + Math.sin(lat * 10) * 45 + Math.cos(lng * 8) * 35 + finalScore * 60)
+
+      rows.push({
+        grid_id: `GRID_${String(count).padStart(5, '0')}`,
+        latitude: lat,
+        longitude: lng,
+        elevation_m: elev,
+        slope_degrees: Math.round((2.5 + finalScore * 8) * 10) / 10,
+        aspect_degrees: Math.round((i * 13.5 + j * 21.2) % 360),
+        terrain_ruggedness: Math.round((0.4 + finalScore * 1.8) * 100) / 100,
+        avg_precipitation_mm_day: 4.1,
+        avg_temperature_c: 26.1,
+        prospectivity_score: Math.round(finalScore * 10000) / 10000,
+        prospectivity_class: pClass,
+      })
+    }
+  }
+
+  return rows
+}
+
 export async function loadProspectivityPredictions(): Promise<ProspectivityRow[]> {
   try {
     const all = await fetchCSV<ProspectivityRow>('/data/prospectivity_predictions.csv')
@@ -920,4 +950,229 @@ export function findBestActions(
     recommended_actions,
     reasons,
   }
+}
+
+// ── Operational Scenario Production & Shortfall Dataset ──────────────────────
+export interface OperationalScenarioData {
+  scenario: string
+  name: string
+  category: 'Normal' | 'Rain Disruption' | 'Equipment Issues' | 'Blasting Delays' | 'Combined' | 'Optimized'
+  risk_type: 'baseline' | 'weather' | 'equipment' | 'delay' | 'critical' | 'recovery'
+  tag: string
+  desc: string
+  predicted_production: number
+  predicted_shortfall: number
+  shortfall_percent: number
+}
+
+export const OPERATIONAL_SCENARIOS: Record<'All' | 'Balaghat' | 'Bhandara', OperationalScenarioData[]> = {
+  All: [
+    {
+      scenario: 'Normal',
+      name: 'Normal',
+      category: 'Normal',
+      risk_type: 'baseline',
+      tag: 'Baseline',
+      desc: 'Standard uninhibited baseline shift operations',
+      predicted_production: 67966.04,
+      predicted_shortfall: 2054.32,
+      shortfall_percent: 2.94,
+    },
+    {
+      scenario: 'Rain Disruption',
+      name: 'Rain Disruption',
+      category: 'Rain Disruption',
+      risk_type: 'weather',
+      tag: 'Weather Risk',
+      desc: 'Monsoon haulage friction & bench sump accumulation impact',
+      predicted_production: 63631.46,
+      predicted_shortfall: 6388.89,
+      shortfall_percent: 9.04,
+    },
+    {
+      scenario: 'Equipment Issues',
+      name: 'Equipment Issues',
+      category: 'Equipment Issues',
+      risk_type: 'equipment',
+      tag: 'Equipment Risk',
+      desc: 'Unscheduled hydraulic shovel outage & dumper speed restriction',
+      predicted_production: 61533.97,
+      predicted_shortfall: 8486.38,
+      shortfall_percent: 12.11,
+    },
+    {
+      scenario: 'Blasting Delays',
+      name: 'Blasting Delays',
+      category: 'Blasting Delays',
+      risk_type: 'delay',
+      tag: 'Operational Delay',
+      desc: 'Secondary blast clearance backlog & pit evacuation delay',
+      predicted_production: 64119.95,
+      predicted_shortfall: 5900.40,
+      shortfall_percent: 8.43,
+    },
+    {
+      scenario: 'Combined',
+      name: 'Combined',
+      category: 'Combined',
+      risk_type: 'critical',
+      tag: 'Maximum Risk',
+      desc: 'Compound disruption: concurrent rain, equipment outage & blast delays',
+      predicted_production: 57980.94,
+      predicted_shortfall: 12039.42,
+      shortfall_percent: 17.15,
+    },
+    {
+      scenario: 'Optimized',
+      name: 'Optimized',
+      category: 'Optimized',
+      risk_type: 'recovery',
+      tag: 'Recovery Case',
+      desc: 'AI-guided equipment redeployment, optimized blast cycles & schedule adjustment',
+      predicted_production: 72770.33,
+      predicted_shortfall: 646.93,
+      shortfall_percent: 0.89,
+    },
+  ],
+  Balaghat: [
+    {
+      scenario: 'Normal',
+      name: 'Normal',
+      category: 'Normal',
+      risk_type: 'baseline',
+      tag: 'Baseline',
+      desc: 'Standard Balaghat underground shaft & opencast extraction baseline',
+      predicted_production: 75811.97,
+      predicted_shortfall: 2235.01,
+      shortfall_percent: 2.85,
+    },
+    {
+      scenario: 'Rain Disruption',
+      name: 'Rain Disruption',
+      category: 'Rain Disruption',
+      risk_type: 'weather',
+      tag: 'Weather Risk',
+      desc: 'Balaghat incline haul road wet friction & drainage sump pumping',
+      predicted_production: 70990.05,
+      predicted_shortfall: 7056.93,
+      shortfall_percent: 8.91,
+    },
+    {
+      scenario: 'Equipment Issues',
+      name: 'Equipment Issues',
+      category: 'Equipment Issues',
+      risk_type: 'equipment',
+      tag: 'Equipment Risk',
+      desc: 'Winder cable inspection & heavy electric shovel breakdown',
+      predicted_production: 68591.54,
+      predicted_shortfall: 9455.44,
+      shortfall_percent: 12.11,
+    },
+    {
+      scenario: 'Blasting Delays',
+      name: 'Blasting Delays',
+      category: 'Blasting Delays',
+      risk_type: 'delay',
+      tag: 'Operational Delay',
+      desc: 'Deep level stope clearance & post-blast ventilation delay',
+      predicted_production: 71477.90,
+      predicted_shortfall: 6569.08,
+      shortfall_percent: 8.42,
+    },
+    {
+      scenario: 'Combined',
+      name: 'Combined',
+      category: 'Combined',
+      risk_type: 'critical',
+      tag: 'Maximum Risk',
+      desc: 'Compound stope flooding, winder downtime & deep blasting backlog',
+      predicted_production: 64711.68,
+      predicted_shortfall: 13335.30,
+      shortfall_percent: 17.01,
+    },
+    {
+      scenario: 'Optimized',
+      name: 'Optimized',
+      category: 'Optimized',
+      risk_type: 'recovery',
+      tag: 'Recovery Case',
+      desc: 'Automated skip hoisting prioritization & synced stope blasting',
+      predicted_production: 81134.84,
+      predicted_shortfall: 728.36,
+      shortfall_percent: 0.90,
+    },
+  ],
+  Bhandara: [
+    {
+      scenario: 'Normal',
+      name: 'Normal',
+      category: 'Normal',
+      risk_type: 'baseline',
+      tag: 'Baseline',
+      desc: 'Standard Bhandara opencast bench extraction baseline',
+      predicted_production: 60120.11,
+      predicted_shortfall: 1873.62,
+      shortfall_percent: 3.02,
+    },
+    {
+      scenario: 'Rain Disruption',
+      name: 'Rain Disruption',
+      category: 'Rain Disruption',
+      risk_type: 'weather',
+      tag: 'Weather Risk',
+      desc: 'Dongri Buzurg pit bottom sump inflow & slippery haulage ramp',
+      predicted_production: 56272.87,
+      predicted_shortfall: 5720.85,
+      shortfall_percent: 9.17,
+    },
+    {
+      scenario: 'Equipment Issues',
+      name: 'Equipment Issues',
+      category: 'Equipment Issues',
+      risk_type: 'equipment',
+      tag: 'Equipment Risk',
+      desc: 'Crusher feeder mechanical jam & dumper fleet availability drop',
+      predicted_production: 54476.40,
+      predicted_shortfall: 7517.32,
+      shortfall_percent: 12.12,
+    },
+    {
+      scenario: 'Blasting Delays',
+      name: 'Blasting Delays',
+      category: 'Blasting Delays',
+      risk_type: 'delay',
+      tag: 'Operational Delay',
+      desc: 'Environmental dust settlement interval & perimeter safety hold',
+      predicted_production: 56762.00,
+      predicted_shortfall: 5231.73,
+      shortfall_percent: 8.45,
+    },
+    {
+      scenario: 'Combined',
+      name: 'Combined',
+      category: 'Combined',
+      risk_type: 'critical',
+      tag: 'Maximum Risk',
+      desc: 'Combined pit floor flooding, secondary crusher jam & blast hold',
+      predicted_production: 51250.19,
+      predicted_shortfall: 10743.53,
+      shortfall_percent: 17.30,
+    },
+    {
+      scenario: 'Optimized',
+      name: 'Optimized',
+      category: 'Optimized',
+      risk_type: 'recovery',
+      tag: 'Recovery Case',
+      desc: 'Dynamic excavator re-allocation & synchronous crusher bypass routing',
+      predicted_production: 64405.82,
+      predicted_shortfall: 565.51,
+      shortfall_percent: 0.88,
+    },
+  ],
+}
+
+export function loadOperationalScenarios(region: string = 'All'): OperationalScenarioData[] {
+  const regKey = region === 'Balaghat' ? 'Balaghat' : region === 'Bhandara' ? 'Bhandara' : 'All'
+  return OPERATIONAL_SCENARIOS[regKey] || OPERATIONAL_SCENARIOS.All
 }

@@ -1,37 +1,51 @@
 import { cn } from '@/lib/utils'
-import { Loader2, AlertTriangle, CircleSlash } from 'lucide-react'
+import { AlertTriangle, CircleSlash, Activity } from 'lucide-react'
 
 interface LoadingStateProps {
   message?: string
   className?: string
-  /** Compact mode for use inside chart panels */
   compact?: boolean
 }
 
-export function LoadingState({ message = 'Loading data…', className, compact }: LoadingStateProps) {
+export function LoadingState({
+  message = 'INITIALIZING GEOLOGICAL TELEMETRY // 2,773 NODES…',
+  className,
+  compact,
+}: LoadingStateProps) {
   if (compact) {
     return (
       <div className={cn('flex flex-col items-center justify-center gap-2 py-8', className)}>
         <div className="loading-bar-track">
           <div className="loading-bar-fill" />
         </div>
-        <span className="state-message">{message}</span>
+        <span className="font-coord text-[10.5px] tracking-wide" style={{ color: 'var(--amber-light)' }}>
+          {message}
+        </span>
       </div>
     )
   }
+
   return (
     <div className={cn('state-container', className)}>
       <div
-        className="state-icon"
-        style={{ background: 'var(--surface-3)', border: '1px solid var(--border-mid)' }}
+        className="state-icon relative"
+        style={{
+          background: 'rgba(232, 170, 46, 0.08)',
+          border: '1px solid rgba(232, 170, 46, 0.25)',
+          boxShadow: '0 0 20px rgba(232, 170, 46, 0.15)',
+        }}
       >
-        <Loader2 size={16} strokeWidth={1.75} style={{ color: 'var(--amber)' }} className="animate-spin-slow" />
+        <Activity size={18} strokeWidth={2} style={{ color: 'var(--amber-light)' }} className="animate-pulse" />
       </div>
-      <div>
-        <div className="state-title">Loading</div>
-        <div className="state-message mt-0.5">{message}</div>
+      <div className="text-center">
+        <div className="state-title font-coord tracking-wider uppercase text-[12px]" style={{ color: 'var(--amber-light)' }}>
+          System Telemetry Calibration
+        </div>
+        <div className="state-message font-coord mt-1 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+          {message}
+        </div>
       </div>
-      <div className="loading-bar-track mt-2">
+      <div className="loading-bar-track mt-3">
         <div className="loading-bar-fill" />
       </div>
     </div>
@@ -44,12 +58,12 @@ interface ErrorStateProps {
   compact?: boolean
 }
 
-export function ErrorState({ message = 'Failed to load data.', className, compact }: ErrorStateProps) {
+export function ErrorState({ message = 'Subterranean telemetry signal lost.', className, compact }: ErrorStateProps) {
   if (compact) {
     return (
       <div className={cn('flex flex-col items-center justify-center gap-1.5 py-8', className)}>
-        <AlertTriangle size={14} strokeWidth={1.75} style={{ color: 'var(--status-critical)' }} />
-        <span className="state-message" style={{ color: 'var(--status-critical)' }}>{message}</span>
+        <AlertTriangle size={14} strokeWidth={1.8} style={{ color: 'var(--status-critical)' }} />
+        <span className="font-coord text-[11px]" style={{ color: 'var(--status-critical)' }}>{message}</span>
       </div>
     )
   }
@@ -58,15 +72,16 @@ export function ErrorState({ message = 'Failed to load data.', className, compac
       <div
         className="state-icon"
         style={{
-          background: 'rgba(217, 79, 79, 0.08)',
-          border: '1px solid rgba(217, 79, 79, 0.2)',
+          background: 'rgba(239, 68, 68, 0.12)',
+          border: '1px solid rgba(239, 68, 68, 0.3)',
+          boxShadow: '0 0 20px rgba(239, 68, 68, 0.2)',
         }}
       >
-        <AlertTriangle size={16} strokeWidth={1.75} style={{ color: 'var(--status-critical)' }} />
+        <AlertTriangle size={18} strokeWidth={2} style={{ color: 'var(--status-critical)' }} />
       </div>
-      <div>
-        <div className="state-title">Data Unavailable</div>
-        <div className="state-message mt-0.5">{message}</div>
+      <div className="text-center">
+        <div className="state-title font-bold text-red-400">Sensor Array Offline</div>
+        <div className="state-message font-coord mt-1">{message}</div>
       </div>
     </div>
   )
@@ -78,12 +93,12 @@ interface EmptyStateProps {
   compact?: boolean
 }
 
-export function EmptyState({ message = 'No data available.', className, compact }: EmptyStateProps) {
+export function EmptyState({ message = 'No sensor telemetry in current spatial quadrant.', className, compact }: EmptyStateProps) {
   if (compact) {
     return (
       <div className={cn('flex flex-col items-center justify-center gap-1.5 py-8', className)}>
         <CircleSlash size={14} strokeWidth={1.5} style={{ color: 'var(--text-muted)' }} />
-        <span className="state-message">{message}</span>
+        <span className="font-coord text-[11px] text-slate-500">{message}</span>
       </div>
     )
   }
@@ -93,11 +108,11 @@ export function EmptyState({ message = 'No data available.', className, compact 
         className="state-icon"
         style={{ background: 'var(--surface-3)', border: '1px solid var(--border-mid)' }}
       >
-        <CircleSlash size={16} strokeWidth={1.5} style={{ color: 'var(--text-muted)' }} />
+        <CircleSlash size={18} strokeWidth={1.6} style={{ color: 'var(--text-muted)' }} />
       </div>
-      <div>
-        <div className="state-title">No Data</div>
-        <div className="state-message mt-0.5">{message}</div>
+      <div className="text-center">
+        <div className="state-title text-slate-400">Quadrant Empty</div>
+        <div className="state-message font-coord mt-1 text-slate-500">{message}</div>
       </div>
     </div>
   )

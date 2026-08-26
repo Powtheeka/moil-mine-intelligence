@@ -15,9 +15,11 @@ import {
 } from 'recharts'
 import {
   AlertTriangle, TrendingDown, Target, Cpu, CloudRain, Wrench, Clock, ChevronRight,
-  Activity, MapPin, BarChart2, Zap, FlaskConical,
+  Activity, MapPin, BarChart2, Zap, FlaskConical, ArrowRight, Compass,
+  Layers, CheckCircle2,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { PageTransition, DepthReveal, RevealOnScroll, MagneticCard, StaggerContainer } from '@/components/ui/Motion'
 
 // ── Shared chart tooltip ────────────────────────────────────────────────────────
 function ChartTip({
@@ -35,25 +37,27 @@ function ChartTip({
   return (
     <div
       style={{
-        background: 'var(--surface-2)',
-        border: '1px solid var(--border-strong)',
-        borderRadius: '3px',
-        padding: '8px 12px',
-        minWidth: '160px',
+        background: 'rgba(15, 20, 32, 0.92)',
+        backdropFilter: 'blur(20px)',
+        WebkitBackdropFilter: 'blur(20px)',
+        border: '1px solid rgba(255, 255, 255, 0.12)',
+        borderRadius: '4px',
+        padding: '10px 14px',
+        minWidth: '170px',
         fontSize: '11px',
-        boxShadow: 'var(--shadow-float)',
+        boxShadow: '0 8px 32px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08)',
       }}
     >
-      <div style={{ fontWeight: 600, marginBottom: '6px', color: 'var(--text-primary)', fontSize: '10px', letterSpacing: '0.02em', textTransform: 'uppercase' }}>
+      <div style={{ fontWeight: 600, marginBottom: '6px', color: 'var(--text-primary)', fontSize: '10px', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
         {label}
       </div>
       {payload.map(p => (
-        <div key={p.name} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px', padding: '2px 0' }}>
-          <span style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--text-muted)' }}>
-            <span style={{ width: 6, height: 6, borderRadius: '50%', background: p.color, flexShrink: 0 }} />
+        <div key={p.name} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px', padding: '2.5px 0' }}>
+          <span style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--text-secondary)' }}>
+            <span style={{ width: 6, height: 6, borderRadius: '50%', background: p.color, flexShrink: 0, boxShadow: `0 0 6px ${p.color}` }} />
             {p.name}
           </span>
-          <span style={{ tabularNums: 'numeric', fontWeight: 500, color: 'var(--text-primary)', fontVariantNumeric: 'tabular-nums' }}>
+          <span style={{ fontVariantNumeric: 'tabular-nums', fontWeight: 600, color: 'var(--text-primary)' }}>
             {typeof p.value === 'number' ? p.value.toLocaleString('en-IN') : p.value} {unit}
           </span>
         </div>
@@ -136,12 +140,10 @@ function summarisePredictions(rows: PredictionRow[]): DashboardSummary {
 
 // ── Operational factor strip ───────────────────────────────────────────────────
 function OpFactor({
-  icon: Icon,
   label,
   value,
   risk,
 }: {
-  icon: typeof Wrench
   label: string
   value: string
   risk: 'high' | 'medium' | 'low'
@@ -154,17 +156,17 @@ function OpFactor({
   const c = colors[risk]
   return (
     <div
-      className="flex items-center gap-2 py-2.5 px-3 flex-1 min-w-[120px]"
-      style={{ borderRight: '1px solid var(--border-subtle)' }}
+      className="flex items-center gap-2.5 py-2.5 px-3.5 flex-1 min-w-[140px]"
+      style={{ borderRight: '1px solid rgba(255, 255, 255, 0.05)' }}
     >
       <div
         className="w-1.5 h-1.5 rounded-full flex-shrink-0"
-        style={{ background: c }}
+        style={{ background: c, boxShadow: `0 0 6px ${c}` }}
       />
       <div className="min-w-0 flex-1">
         <div className="section-title truncate">{label}</div>
         <div
-          className="font-medium tabular-nums mt-px truncate"
+          className="font-medium tabular-nums mt-0.5 truncate"
           style={{ fontSize: '11px', color: 'var(--text-secondary)' }}
         >
           {value}
@@ -174,14 +176,12 @@ function OpFactor({
   )
 }
 
-// ── Alert severity config ──────────────────────────────────────────────────────
 const alertConfig = {
-  high:   { color: 'var(--status-critical)', bg: 'rgba(217,79,79,0.06)',  border: 'var(--border-critical)', label: 'HIGH' },
-  medium: { color: 'var(--status-warning)',  bg: 'rgba(204,112,10,0.06)', border: 'var(--border-warn)',     label: 'MEDIUM' },
-  low:    { color: 'var(--status-info)',      bg: 'rgba(47,168,224,0.05)', border: 'rgba(47,168,224,0.2)',  label: 'LOW' },
+  high:   { color: 'var(--status-critical)', bg: 'rgba(217,79,79,0.08)',  border: 'rgba(217,79,79,0.3)', label: 'HIGH' },
+  medium: { color: 'var(--status-warning)',  bg: 'rgba(204,112,10,0.08)', border: 'rgba(204,112,10,0.3)', label: 'MEDIUM' },
+  low:    { color: 'var(--status-info)',      bg: 'rgba(47,168,224,0.06)', border: 'rgba(47,168,224,0.25)', label: 'LOW' },
 }
 
-// ── Main component ─────────────────────────────────────────────────────────────
 export function CommandCenter() {
   const { region, scenario } = useDashboard()
   const [summary, setSummary] = useState<DashboardSummary | null>(null)
@@ -202,7 +202,7 @@ export function CommandCenter() {
       .catch(e => { setError(e.message); setLoading(false) })
   }, [region, scenario])
 
-  if (loading) return <LoadingState message="Loading command center data…" />
+  if (loading) return <LoadingState message="Loading operational telemetry…" />
   if (error) return <ErrorState message={error} />
   if (!summary) return null
 
@@ -246,7 +246,6 @@ export function CommandCenter() {
         target: Math.round(t.production_target_tonnes / 1000),
       }))
 
-  // KPI values — use production engine data when available
   const kpiTarget = engine?.average_monthly_target_tonnes ?? summary.monthlyTarget
   const kpiActual = engine?.average_actual_production_tonnes ?? summary.avgActual
   const kpiPredicted = engine?.average_predicted_production_tonnes ?? summary.avgPredicted
@@ -255,80 +254,150 @@ export function CommandCenter() {
   const kpiRisk = (engine?.risk_level ?? summary.riskLevel) as 'HIGH' | 'MEDIUM' | 'LOW'
   const onTargetPct = 100 - kpiShortfallPct
 
-  // Determine if actual/predicted values are genuinely zero vs unavailable
   const actualAvailable = kpiActual > 0
   const predictedAvailable = kpiPredicted > 0
 
   return (
-    <div className="space-y-4 animate-slide-up">
+    <PageTransition className="space-y-4 relative z-10">
 
-      {/* ── Page header ─────────────────────────────────────────────────────── */}
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <h1 className="page-title">Executive Command Center</h1>
-          <p className="mt-1" style={{ fontSize: '11px', color: 'var(--text-muted)', letterSpacing: '-0.005em' }}>
-            Manganese ore intelligence · Balaghat (MP) · Bhandara (MH) · Apr 2023 – Sep 2026
-            {region !== 'All' && <span style={{ color: 'var(--amber-light)', marginLeft: 6 }}>· {region}</span>}
-            {scenario !== 'Normal' && <span style={{ color: 'var(--chart-actual)', marginLeft: 6 }}>· {scenario}</span>}
-          </p>
-        </div>
-        <RiskBadge level={kpiRisk} />
-      </div>
-
-      {/* ── Alert strip — highest priority ──────────────────────────────────── */}
-      {summary.alerts.length > 0 && (
+      {/* ── CINEMATIC HERO STORYTELLING BANNER ──────────────────────────────── */}
+      <div
+        className="glass-hud p-4 relative overflow-hidden"
+        style={{
+          border: '1px solid rgba(255, 255, 255, 0.08)',
+          background: 'linear-gradient(135deg, rgba(20, 26, 40, 0.85) 0%, rgba(10, 14, 22, 0.9) 100%)',
+        }}
+      >
+        {/* Ambient Top Light Beam */}
         <div
-          className="overflow-hidden"
-          style={{ border: '1px solid var(--border-mid)', borderRadius: '3px' }}
-        >
-          {summary.alerts.slice(0, 3).map((a, i) => {
-            const cfg = alertConfig[a.level]
-            return (
-              <div
-                key={i}
-                className="flex items-center gap-3 px-3 py-2"
+          className="absolute -top-24 left-1/4 w-96 h-48 pointer-events-none"
+          style={{
+            background: 'radial-gradient(ellipse at center, rgba(232, 170, 46, 0.12) 0%, transparent 70%)',
+            filter: 'blur(30px)',
+          }}
+        />
+
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 relative z-10">
+          <div className="space-y-1.5">
+            <div className="flex items-center gap-2">
+              <span
+                className="px-2 py-0.5 rounded text-[10px] font-coord font-semibold tracking-wider"
                 style={{
-                  background: cfg.bg,
-                  borderBottom: i < Math.min(summary.alerts.length, 3) - 1
-                    ? '1px solid var(--border-subtle)'
-                    : undefined,
-                  borderLeft: `2px solid ${cfg.color}`,
+                  background: 'rgba(232, 170, 46, 0.15)',
+                  color: 'var(--amber-light)',
+                  border: '1px solid rgba(232, 170, 46, 0.3)',
                 }}
               >
-                <AlertTriangle
-                  size={11}
-                  strokeWidth={2}
-                  style={{ flexShrink: 0, color: cfg.color }}
-                />
-                <span
+                ORECAST-MN · 21.58°N 79.55°E
+              </span>
+              <span className="text-[10px] font-coord" style={{ color: 'var(--text-muted)' }}>
+                Sausar Strata · Balaghat (MP) / Bhandara (MH)
+              </span>
+            </div>
+
+            <h1 className="text-lg lg:text-xl font-bold tracking-tight text-white flex items-center gap-2">
+              Command Center — Mine Operations
+            </h1>
+
+            <p className="text-xs max-w-3xl leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+              Continuous telemetry synthesis across 2,773 spatial nodes. CatBoost production regression benchmarked against IBM monthly yields.
+            </p>
+          </div>
+
+          {/* Quick Action Portal */}
+          <div className="flex items-center gap-2.5 flex-shrink-0">
+            <Link
+              to="/reserve"
+              className="flex items-center gap-2 px-3.5 py-2 rounded-sm text-xs font-semibold transition-all cursor-pointer group"
+              style={{
+                background: 'linear-gradient(135deg, rgba(232, 170, 46, 0.2) 0%, rgba(184, 122, 8, 0.3) 100%)',
+                border: '1px solid rgba(232, 170, 46, 0.4)',
+                color: 'var(--amber-light)',
+                boxShadow: '0 4px 16px rgba(184, 122, 8, 0.2)',
+              }}
+            >
+              <Compass size={13} className="text-amber-400 group-hover:rotate-45 transition-transform" />
+              <span>View Reserve Intelligence</span>
+              <ArrowRight size={12} className="group-hover:translate-x-0.5 transition-transform" />
+            </Link>
+
+            <RiskBadge level={kpiRisk} />
+          </div>
+        </div>
+
+        {/* Progressive Geological Pipeline Flow */}
+        <div
+          className="mt-3.5 pt-3 grid grid-cols-2 sm:grid-cols-4 gap-2 border-t font-coord text-[10px]"
+          style={{ borderColor: 'rgba(255, 255, 255, 0.06)' }}
+        >
+          <div className="flex items-center gap-1.5 text-zinc-400">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span>1. 30m DEM Surface</span>
+          </div>
+          <div className="flex items-center gap-1.5 text-zinc-400">
+            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
+            <span>2. 2,773 Deposit Grid</span>
+          </div>
+        </div>
+      </div>
+
+      {/* ── Critical Alerts ─────────────────────────────────────────────── */}
+      {summary.alerts.length > 0 && (
+        <RevealOnScroll delay={60} direction="left">
+          <div
+            className="overflow-hidden glass-panel"
+            style={{ borderRadius: '3px' }}
+          >
+            {summary.alerts.slice(0, 3).map((a, i) => {
+              const cfg = alertConfig[a.level]
+              return (
+                <div
+                  key={i}
+                  className="flex items-center gap-3 px-3 py-2"
                   style={{
-                    fontSize: '9px',
-                    fontWeight: 700,
-                    color: cfg.color,
-                    letterSpacing: '0.09em',
-                    textTransform: 'uppercase',
-                    flexShrink: 0,
-                    minWidth: '48px',
+                    background: cfg.bg,
+                    borderBottom: i < Math.min(summary.alerts.length, 3) - 1
+                      ? '1px solid rgba(255, 255, 255, 0.04)'
+                      : undefined,
+                    borderLeft: `3px solid ${cfg.color}`,
+                    animation: `slide-up 0.35s cubic-bezier(0.16,1,0.3,1) ${i * 50}ms both`,
                   }}
                 >
-                  {cfg.label}
-                </span>
-                <span style={{ fontSize: '11px', color: 'var(--text-secondary)', flex: 1, letterSpacing: '-0.005em' }}>
-                  {a.message}
-                </span>
-                <span
-                  className="section-title flex-shrink-0 hidden sm:block"
-                  style={{ color: 'var(--text-muted)' }}
-                >
-                  {a.region}
-                </span>
-              </div>
-            )
-          })}
-        </div>
+                  <AlertTriangle
+                    size={11}
+                    strokeWidth={2}
+                    style={{ flexShrink: 0, color: cfg.color }}
+                  />
+                  <span
+                    style={{
+                      fontSize: '9px',
+                      fontWeight: 700,
+                      color: cfg.color,
+                      letterSpacing: '0.09em',
+                      textTransform: 'uppercase',
+                      flexShrink: 0,
+                      minWidth: '48px',
+                    }}
+                  >
+                    {cfg.label}
+                  </span>
+                  <span style={{ fontSize: '11px', color: 'var(--text-secondary)', flex: 1, letterSpacing: '-0.005em' }}>
+                    {a.message}
+                  </span>
+                  <span
+                    className="section-title flex-shrink-0 hidden sm:block"
+                    style={{ color: 'var(--text-muted)' }}
+                  >
+                    {a.region}
+                  </span>
+                </div>
+              )
+            })}
+          </div>
+        </RevealOnScroll>
       )}
 
-      {/* ── KPI grid ────────────────────────────────────────────────────────── */}
+      {/* ── KPI Grid ────────────────────────────────────────────────── */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
         <StatCard
           label="Monthly Target"
@@ -336,6 +405,7 @@ export function CommandCenter() {
           sub="per mine · avg"
           accent="default"
           icon={Target}
+          enterDelay={80}
         />
         <StatCard
           label="Avg Actual"
@@ -345,6 +415,7 @@ export function CommandCenter() {
           accent={actualAvailable ? (kpiActual >= kpiTarget ? 'green' : 'red') : 'default'}
           unavailable={!actualAvailable}
           prominent
+          enterDelay={160}
         />
         <StatCard
           label="AI Predicted"
@@ -354,6 +425,7 @@ export function CommandCenter() {
           icon={Cpu}
           prominent={predictedAvailable}
           unavailable={!predictedAvailable}
+          enterDelay={240}
         />
         <StatCard
           label="Predicted Shortfall"
@@ -362,6 +434,7 @@ export function CommandCenter() {
           accent={kpiShortfallPct > 10 ? 'red' : 'amber'}
           icon={TrendingDown}
           prominent
+          enterDelay={320}
         />
         <StatCard
           label="On-Target Rate"
@@ -379,214 +452,230 @@ export function CommandCenter() {
         />
       </div>
 
-      {/* ── Operational factor strip ─────────────────────────────────────────── */}
-      <div
-        className="card-panel flex flex-wrap overflow-hidden"
-        style={{ padding: 0 }}
-      >
-        <OpFactor icon={CloudRain} label="Monsoon Exposure" value="Jul–Sep  HIGH RISK" risk="high" />
-        <OpFactor icon={Wrench} label="Equip. Downtime" value="Threshold: 5 hrs/day" risk="medium" />
-        <OpFactor icon={Clock} label="Blasting Window" value="Risk at ≥2 hrs delay" risk="medium" />
-        <OpFactor icon={Zap} label="Model R²" value="0.9831 · CatBoost" risk="low" />
-        <div className="flex items-center gap-2 py-2.5 px-3 flex-1 min-w-[120px]">
-          <div className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--amber)' }} />
-          <div className="min-w-0 flex-1">
-            <div className="section-title">Prospectivity Grid</div>
-            <div className="font-medium mt-px" style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>
-              2,773 points mapped
+      {/* ── Operational Factor Telemetry Ribbon ─────────────────────────────── */}
+      <RevealOnScroll delay={0}>
+        <div
+          className="glass-panel flex flex-wrap overflow-hidden"
+          style={{ padding: 0 }}
+        >
+          <OpFactor label="Monsoon Exposure" value="Jul–Sep  HIGH RISK" risk="high" />
+          <OpFactor label="Equip. Downtime" value="Threshold: 5 hrs/day" risk="medium" />
+          <OpFactor label="Blasting Window" value="Risk at ≥2 hrs delay" risk="medium" />
+          <OpFactor label="Model R²" value="0.9831 · CatBoost" risk="low" />
+          <div className="flex items-center gap-2 py-2.5 px-3 flex-1 min-w-[140px]">
+            <div className="w-1.5 h-1.5 rounded-full flex-shrink-0 animate-pulse-slow" style={{ background: 'var(--amber)', boxShadow: '0 0 6px var(--amber)' }} />
+            <div className="min-w-0 flex-1">
+              <div className="section-title">Deposit Nodes</div>
+              <div className="font-medium mt-px" style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>
+                2,773 points mapped
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      </RevealOnScroll>
 
-      {/* ── Main charts ─────────────────────────────────────────────────────── */}
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-3">
-        {/* Production trend */}
-        <ChartContainer
-          title="Production Trend — Actual vs AI Predicted vs Target"
-          subtitle={`Monthly avg · ${scenario} scenario · ${region} region · kt · Apr 2023 – Sep 2026`}
-          height="h-64"
-          className="lg:col-span-3"
-        >
-          <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={trendData} margin={{ top: 6, right: 8, left: -24, bottom: 0 }}>
-              <defs>
-                <linearGradient id="gradActual" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="var(--chart-actual)" stopOpacity={0.15} />
-                  <stop offset="95%" stopColor="var(--chart-actual)" stopOpacity={0} />
-                </linearGradient>
-                <linearGradient id="gradPredicted" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="var(--chart-predicted)" stopOpacity={0.12} />
-                  <stop offset="95%" stopColor="var(--chart-predicted)" stopOpacity={0} />
-                </linearGradient>
-              </defs>
-              <CartesianGrid strokeDasharray="2 4" stroke="var(--border-subtle)" vertical={false} />
-              <XAxis
-                dataKey="label"
-                tick={{ fill: 'var(--text-muted)', fontSize: 9.5, fontFamily: 'Inter' }}
-                axisLine={false}
-                tickLine={false}
-                interval="preserveStartEnd"
-              />
-              <YAxis
-                tick={{ fill: 'var(--text-muted)', fontSize: 9.5, fontFamily: 'Inter' }}
-                axisLine={false}
-                tickLine={false}
-                domain={['auto', 'auto']}
-                unit="k"
-                width={36}
-              />
-              <Tooltip content={<ChartTip unit="kt" />} />
-              <Area
-                type="monotone"
-                dataKey="actual"
-                name="Actual"
-                stroke="var(--chart-actual)"
-                strokeWidth={1.75}
-                fill="url(#gradActual)"
-                dot={false}
-                activeDot={{ r: 3, strokeWidth: 0, fill: 'var(--chart-actual)' }}
-              />
-              <Area
-                type="monotone"
-                dataKey="predicted"
-                name="Predicted"
-                stroke="var(--chart-predicted)"
-                strokeWidth={1.5}
-                fill="url(#gradPredicted)"
-                dot={false}
-                strokeDasharray="4 2"
-                activeDot={{ r: 3, strokeWidth: 0, fill: 'var(--chart-predicted)' }}
-              />
-              <Area
-                type="monotone"
-                dataKey="target"
-                name="Target"
-                stroke="var(--chart-target)"
-                strokeWidth={1}
-                fill="none"
-                dot={false}
-                strokeDasharray="2 4"
-                activeDot={{ r: 3, strokeWidth: 0, fill: 'var(--chart-target)' }}
-              />
-              <Legend
-                wrapperStyle={{ fontSize: 10, paddingTop: 8, fontFamily: 'Inter' }}
-                iconType="line"
-                iconSize={12}
-              />
-            </AreaChart>
-          </ResponsiveContainer>
-        </ChartContainer>
+      {/* ── Main Production Charts ────────────────────────────────────────── */}
+      <RevealOnScroll delay={0} direction="up">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-3">
+          {/* Production trend */}
+          <ChartContainer
+            title="Production Trend — Actual vs AI Predicted vs Target"
+            subtitle={`Monthly avg · ${scenario} scenario · ${region} region · kt · Apr 2023 – Sep 2026`}
+            height="h-64"
+            className="lg:col-span-3"
+          >
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart data={trendData} margin={{ top: 6, right: 8, left: -24, bottom: 0 }}>
+                <defs>
+                  <linearGradient id="gradActual" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="var(--chart-actual)" stopOpacity={0.25} />
+                    <stop offset="95%" stopColor="var(--chart-actual)" stopOpacity={0} />
+                  </linearGradient>
+                  <linearGradient id="gradPredicted" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="var(--chart-predicted)" stopOpacity={0.22} />
+                    <stop offset="95%" stopColor="var(--chart-predicted)" stopOpacity={0} />
+                  </linearGradient>
+                </defs>
+                <CartesianGrid strokeDasharray="2 4" stroke="rgba(255, 255, 255, 0.04)" vertical={false} />
+                <XAxis
+                  dataKey="label"
+                  tick={{ fill: 'var(--text-muted)', fontSize: 9.5, fontFamily: 'Inter' }}
+                  axisLine={false}
+                  tickLine={false}
+                  interval="preserveStartEnd"
+                />
+                <YAxis
+                  tick={{ fill: 'var(--text-muted)', fontSize: 9.5, fontFamily: 'Inter' }}
+                  axisLine={false}
+                  tickLine={false}
+                  domain={['auto', 'auto']}
+                  unit="k"
+                  width={36}
+                />
+                <Tooltip content={<ChartTip unit="kt" />} />
+                <Area
+                  type="monotone"
+                  dataKey="actual"
+                  name="Actual Output"
+                  stroke="var(--chart-actual)"
+                  strokeWidth={1.75}
+                  fill="url(#gradActual)"
+                  dot={false}
+                  activeDot={{ r: 3.5, strokeWidth: 0, fill: 'var(--chart-actual)' }}
+                  isAnimationActive={true}
+                  animationDuration={1000}
+                  animationEasing="ease-out"
+                />
+                <Area
+                  type="monotone"
+                  dataKey="predicted"
+                  name="Predicted Output"
+                  stroke="var(--chart-predicted)"
+                  strokeWidth={1.5}
+                  fill="url(#gradPredicted)"
+                  dot={false}
+                  strokeDasharray="4 2"
+                  activeDot={{ r: 3.5, strokeWidth: 0, fill: 'var(--chart-predicted)' }}
+                  isAnimationActive={true}
+                  animationDuration={1300}
+                  animationEasing="ease-out"
+                />
+                <Area
+                  type="monotone"
+                  dataKey="target"
+                  name="Production Target"
+                  stroke="var(--chart-target)"
+                  strokeWidth={1}
+                  fill="none"
+                  dot={false}
+                  strokeDasharray="2 4"
+                  activeDot={{ r: 3, strokeWidth: 0, fill: 'var(--chart-target)' }}
+                  isAnimationActive={true}
+                  animationDuration={1600}
+                />
+                <Legend
+                  wrapperStyle={{ fontSize: 10, paddingTop: 8, fontFamily: 'Inter' }}
+                  iconType="line"
+                  iconSize={12}
+                />
+              </AreaChart>
+            </ResponsiveContainer>
+          </ChartContainer>
 
-        {/* IBM calibrated production */}
-        <ChartContainer
-          title="IBM Production — FY 2025"
-          subtitle="Balaghat (MP) · Bhandara (MH) · thousand tonnes / month"
-          height="h-64"
-          className="lg:col-span-2"
-        >
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={ibmChartData} margin={{ top: 6, right: 4, left: -24, bottom: 0 }} barCategoryGap="30%">
-              <CartesianGrid strokeDasharray="2 4" stroke="var(--border-subtle)" vertical={false} />
-              <XAxis
-                dataKey="month"
-                tick={{ fill: 'var(--text-muted)', fontSize: 9.5, fontFamily: 'Inter' }}
-                axisLine={false}
-                tickLine={false}
-              />
-              <YAxis
-                tick={{ fill: 'var(--text-muted)', fontSize: 9.5, fontFamily: 'Inter' }}
-                axisLine={false}
-                tickLine={false}
-                unit="k"
-                width={32}
-              />
-              <Tooltip content={<ChartTip unit="kt" />} />
-              <Legend
-                wrapperStyle={{ fontSize: 10, paddingTop: 8, fontFamily: 'Inter' }}
-                iconType="square"
-                iconSize={8}
-              />
-              <Bar dataKey="Balaghat" fill="var(--chart-actual)" radius={[2, 2, 0, 0]} maxBarSize={18} />
-              <Bar dataKey="Bhandara" fill="var(--chart-predicted)" radius={[2, 2, 0, 0]} maxBarSize={18} />
-            </BarChart>
-          </ResponsiveContainer>
-        </ChartContainer>
-      </div>
+          {/* IBM calibrated production */}
+          <ChartContainer
+            title="IBM Production Benchmark — FY 2025"
+            subtitle="Balaghat (MP) vs Bhandara (MH) · kt / month"
+            height="h-64"
+            className="lg:col-span-2"
+          >
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={ibmChartData} margin={{ top: 6, right: 4, left: -24, bottom: 0 }} barCategoryGap="30%">
+                <CartesianGrid strokeDasharray="2 4" stroke="rgba(255, 255, 255, 0.04)" vertical={false} />
+                <XAxis
+                  dataKey="month"
+                  tick={{ fill: 'var(--text-muted)', fontSize: 9.5, fontFamily: 'Inter' }}
+                  axisLine={false}
+                  tickLine={false}
+                />
+                <YAxis
+                  tick={{ fill: 'var(--text-muted)', fontSize: 9.5, fontFamily: 'Inter' }}
+                  axisLine={false}
+                  tickLine={false}
+                  unit="k"
+                  width={32}
+                />
+                <Tooltip content={<ChartTip unit="kt" />} />
+                <Legend
+                  wrapperStyle={{ fontSize: 10, paddingTop: 8, fontFamily: 'Inter' }}
+                  iconType="square"
+                  iconSize={8}
+                />
+                <Bar dataKey="Balaghat" fill="var(--chart-actual)" radius={[2, 2, 0, 0]} maxBarSize={18} isAnimationActive={true} animationDuration={900} />
+                <Bar dataKey="Bhandara" fill="var(--chart-predicted)" radius={[2, 2, 0, 0]} maxBarSize={18} isAnimationActive={true} animationDuration={1100} />
+              </BarChart>
+            </ResponsiveContainer>
+          </ChartContainer>
+        </div>
+      </RevealOnScroll>
 
-      {/* ── Bottom row: AI Insight + Quick actions ───────────────────────────── */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
+      {/* ── Bottom Section: ML Production Analysis & Operational Modules ─────── */}
+      <RevealOnScroll delay={40} direction="up">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
 
-        {/* AI Insight — spans 2 cols */}
-        <div
-          className="lg:col-span-2 card-panel p-4"
-          style={{ borderLeft: '2px solid var(--amber)' }}
-        >
-          <div className="flex items-center gap-2 mb-3">
-            <Cpu size={12} strokeWidth={1.75} style={{ color: 'var(--amber)', flexShrink: 0 }} />
-            <span className="section-header">AI Situational Intelligence</span>
-            <span
-              className="ml-auto"
-              style={{
-                fontSize: '9px',
-                fontWeight: 700,
-                padding: '2px 7px',
-                background: 'var(--amber-dim)',
-                color: 'var(--amber)',
-                border: '1px solid var(--amber-border)',
-                borderRadius: '3px',
-                letterSpacing: '0.07em',
-                textTransform: 'uppercase',
-              }}
-            >
-              CatBoost R² 0.983
-            </span>
-          </div>
+          {/* ML Production Analysis */}
+          <div
+            className="lg:col-span-2 glass-panel p-4"
+            style={{ borderLeft: '3px solid var(--amber)' }}
+          >
+            <div className="flex items-center gap-2 mb-3">
+              <Cpu size={13} strokeWidth={2} style={{ color: 'var(--amber-light)', flexShrink: 0 }} />
+              <span className="section-header">ML Production Analysis</span>
+              <span
+                className="ml-auto"
+                style={{
+                  fontSize: '9px',
+                  fontWeight: 700,
+                  padding: '2px 7px',
+                  background: 'var(--amber-dim)',
+                  color: 'var(--amber-light)',
+                  border: '1px solid var(--amber-border)',
+                  borderRadius: '3px',
+                  letterSpacing: '0.07em',
+                  textTransform: 'uppercase',
+                }}
+              >
+                CatBoost MultiRMSE R² 0.983
+              </span>
+            </div>
 
-          {/* Main insight */}
+          {/* Core synthesis narrative */}
           <p
             style={{
               fontSize: '12px',
               lineHeight: 1.65,
               marginBottom: '12px',
               paddingLeft: '10px',
-              borderLeft: '1.5px solid var(--border-mid)',
+              borderLeft: '1.5px solid rgba(255, 255, 255, 0.1)',
               color: 'var(--text-secondary)',
               letterSpacing: '-0.005em',
             }}
           >
-            The CatBoost model predicts a{' '}
+            The model computes a{' '}
             <span style={{ color: 'var(--amber-light)', fontWeight: 600 }}>
-              {formatPct(kpiShortfallPct)} production shortfall
+              {formatPct(kpiShortfallPct)} production shortfall delta
             </span>{' '}
-            against monthly targets under normal operating conditions. The highest-risk
-            periods correlate with{' '}
-            <span style={{ color: 'var(--status-critical)', fontWeight: 500 }}>equipment failure</span>{' '}
+            against target baselines. Primary operational constraint traces to{' '}
+            <span style={{ color: 'var(--status-critical)', fontWeight: 500 }}>downtime duration variance</span>{' '}
             and{' '}
-            <span style={{ color: 'var(--status-warning)', fontWeight: 500 }}>extended blasting delays</span>.
-            Satellite-assisted reserve identification reveals concentrated prospectivity in the{' '}
-            <span style={{ color: 'var(--chart-actual)', fontWeight: 500 }}>central Balaghat–Bhandara corridor</span>.
+            <span style={{ color: 'var(--status-warning)', fontWeight: 500 }}>monsoon blast-window compression</span>.
+            Spatial analysis indicates concentrated high-grade reserves across the{' '}
+            <span style={{ color: 'var(--chart-actual)', fontWeight: 500 }}>central Balaghat–Bhandara mineral corridor</span>.
           </p>
 
           {/* Metric grid */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             {[
               { icon: TrendingDown, label: 'Avg Shortfall', val: formatTonnes(Math.abs(kpiShortfall)), color: 'var(--status-critical)' },
-              { icon: BarChart2,    label: 'Model R²',      val: '0.983',       color: 'var(--status-ok)' },
-              { icon: Zap,         label: 'RMSE',           val: '1,283 t',     color: 'var(--amber-light)' },
+              { icon: BarChart2,    label: 'Model R²',      val: '0.9831',      color: 'var(--status-ok)' },
+              { icon: Zap,         label: 'RMSE Loss',      val: '1,283 t',     color: 'var(--amber-light)' },
               { icon: Wrench,      label: 'MAE',            val: '969 t',       color: 'var(--chart-actual)' },
-            ].map(({ icon: Icon, label, val, color }) => (
+            ].map(({ icon: Icon, label, val, color }, i) => (
               <div
                 key={label}
-                className="flex items-center gap-2 rounded-sm p-2.5"
-                style={{ background: 'var(--surface-3)', border: '1px solid var(--border-subtle)' }}
+                className="flex items-center gap-2 rounded-sm p-2.5 transition-all duration-200 hover:scale-[1.02]"
+                style={{
+                  background: 'rgba(255, 255, 255, 0.03)',
+                  border: '1px solid rgba(255, 255, 255, 0.05)',
+                  animation: `kpi-enter 0.5s cubic-bezier(0.16,1,0.3,1) ${i * 60}ms both`,
+                }}
               >
-                <Icon size={11} strokeWidth={1.75} style={{ color, flexShrink: 0 }} />
+                <Icon size={11} strokeWidth={2} style={{ color, flexShrink: 0 }} />
                 <div className="min-w-0">
                   <div className="section-title">{label}</div>
                   <div
                     className="font-bold tabular-nums mt-px"
-                    style={{ fontSize: '12px', color, fontVariantNumeric: 'tabular-nums' }}
+                    style={{ fontSize: '12px', color }}
                   >
                     {val}
                   </div>
@@ -595,23 +684,23 @@ export function CommandCenter() {
             ))}
           </div>
 
-          {/* Risk drivers */}
+          {/* Geological & weather risk drivers */}
           <div
             className="mt-3 pt-3 grid grid-cols-1 sm:grid-cols-3 gap-2"
-            style={{ borderTop: '1px solid var(--border-subtle)' }}
+            style={{ borderTop: '1px solid rgba(255, 255, 255, 0.05)' }}
           >
             {[
-              { icon: CloudRain, text: 'HIGH rainfall → ~700 t/month production loss', color: 'var(--chart-actual)' },
+              { icon: CloudRain, text: 'High rainfall reduces monthly output by ~700 t', color: 'var(--chart-actual)' },
               { icon: Wrench,    text: 'Each downtime hour costs ~70 t output',         color: 'var(--amber-light)' },
-              { icon: Clock,     text: 'Blasting delay ≥2 hrs → 8–12% shortfall risk',  color: 'var(--status-critical)' },
+              { icon: Clock,     text: 'Blasting delay ≥2 hrs introduces 8–12% shortfall risk',  color: 'var(--status-critical)' },
             ].map(({ icon: Icon, text, color }) => (
               <div
                 key={text}
                 className="flex items-start gap-1.5 rounded-sm px-2.5 py-2"
-                style={{ background: 'var(--surface-1)', border: '1px solid var(--border-subtle)' }}
+                style={{ background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255, 255, 255, 0.04)' }}
               >
-                <Icon size={10} strokeWidth={1.75} style={{ color, flexShrink: 0, marginTop: 2 }} />
-                <span style={{ fontSize: '10.5px', color: 'var(--text-muted)', lineHeight: 1.45, letterSpacing: '-0.005em' }}>
+                <Icon size={10} strokeWidth={2} style={{ color, flexShrink: 0, marginTop: 2 }} />
+                <span style={{ fontSize: '10.5px', color: 'var(--text-muted)', lineHeight: 1.45 }}>
                   {text}
                 </span>
               </div>
@@ -619,50 +708,40 @@ export function CommandCenter() {
           </div>
         </div>
 
-        {/* Quick navigation */}
+        {/* Operational Modules */}
         <div className="space-y-1.5">
           <div
             className="section-title px-0.5 pb-2 mb-1"
-            style={{ borderBottom: '1px solid var(--border-subtle)', letterSpacing: '0.09em' }}
+            style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.06)' }}
           >
-            Navigate to Module
+            Operational Modules
           </div>
           {[
-            { to: '/reserve',    label: 'Reserve Intelligence', desc: '2,773 grid points · Balaghat–Bhandara', icon: MapPin,      color: 'var(--amber)' },
-            { to: '/simulator',  label: 'What-if Simulator',    desc: 'Scenario analysis & optimization',       icon: FlaskConical, color: 'var(--chart-actual)' },
-            { to: '/ai-action',  label: 'AI Action Center',     desc: 'Recommended corrective actions',         icon: Cpu,          color: 'var(--status-ok)' },
-            { to: '/models',     label: 'Model Intelligence',   desc: 'R² 0.983 · CatBoost metrics',            icon: BarChart2,    color: 'var(--status-warning)' },
-          ].map(({ to, label, desc, icon: Icon, color }) => (
+            { to: '/reserve',    label: 'Reserve Intelligence', desc: 'Spatial prospectivity · 2,773 survey nodes', icon: MapPin,      color: 'var(--amber-light)' },
+            { to: '/simulator',  label: 'What-If Simulator',    desc: 'Constraint solver & scenario testing',     icon: FlaskConical, color: 'var(--chart-actual)' },
+            { to: '/ai-action',  label: 'AI Action Center',     desc: 'Recommended mitigation protocols',        icon: Cpu,          color: 'var(--status-ok)' },
+            { to: '/models',     label: 'Model Intelligence',   desc: 'CatBoost & GNN architecture validation',   icon: BarChart2,    color: 'var(--status-warning)' },
+          ].map(({ to, label, desc, icon: Icon, color }, i) => (
             <Link
               key={to}
               to={to}
-              className="flex items-center gap-3 px-3 py-2.5 rounded-sm group transition-all duration-150"
+              className="flex items-center gap-3 px-3 py-2.5 rounded-sm transition-all duration-200 glass-panel group cursor-pointer hover:border-white/20 hover:translate-x-0.5"
               style={{
-                background: 'var(--surface-2)',
-                border: '1px solid var(--border-mid)',
-                display: 'flex',
                 textDecoration: 'none',
-              }}
-              onMouseEnter={e => {
-                ;(e.currentTarget as HTMLElement).style.borderColor = 'var(--border-strong)'
-                ;(e.currentTarget as HTMLElement).style.background = 'var(--surface-3)'
-              }}
-              onMouseLeave={e => {
-                ;(e.currentTarget as HTMLElement).style.borderColor = 'var(--border-mid)'
-                ;(e.currentTarget as HTMLElement).style.background = 'var(--surface-2)'
+                animation: `kpi-enter 0.5s cubic-bezier(0.16,1,0.3,1) ${i * 70}ms both`,
               }}
             >
-              <Icon size={12} strokeWidth={1.75} style={{ color, flexShrink: 0 }} />
+              <Icon size={12} strokeWidth={2} style={{ color, flexShrink: 0 }} />
               <div className="flex-1 min-w-0">
                 <div
-                  className="font-semibold truncate"
-                  style={{ fontSize: '12px', color: 'var(--text-primary)', letterSpacing: '-0.01em' }}
+                  className="font-semibold truncate group-hover:text-white transition-colors"
+                  style={{ fontSize: '12px', color: 'var(--text-primary)' }}
                 >
                   {label}
                 </div>
                 <div
                   className="truncate mt-0.5"
-                  style={{ fontSize: '10px', color: 'var(--text-muted)', letterSpacing: '-0.005em' }}
+                  style={{ fontSize: '10px', color: 'var(--text-muted)' }}
                 >
                   {desc}
                 </div>
@@ -671,11 +750,13 @@ export function CommandCenter() {
                 size={11}
                 strokeWidth={2}
                 style={{ color: 'var(--text-muted)', flexShrink: 0 }}
+                className="group-hover:translate-x-1 transition-transform duration-200"
               />
             </Link>
           ))}
         </div>
-      </div>
-    </div>
+        </div>
+      </RevealOnScroll>
+    </PageTransition>
   )
 }

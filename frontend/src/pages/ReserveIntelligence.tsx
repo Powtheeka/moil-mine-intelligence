@@ -14,6 +14,7 @@ import {
 } from '@/lib/data'
 import { formatNumber } from '@/lib/utils'
 import { useDashboard } from '@/context/DashboardContext'
+import { PageTransition } from '@/components/ui/Motion'
 import {
   MapPin,
   Layers,
@@ -155,55 +156,67 @@ function ProspectivityHeatLayer({
 }) {
   const map = useMap()
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
+  const animRef = useRef<number | null>(null)
+  const startTimeRef = useRef<number>(0)
+  const isRevealingRef = useRef<boolean>(true)
 
   useEffect(() => {
     if (!map) return
 
+    // Clean up canvas when hidden or no data
     if (!visible || !data || data.length === 0) {
-      if (canvasRef.current && canvasRef.current.parentNode) {
+      if (animRef.current) { cancelAnimationFrame(animRef.current); animRef.current = null }
+      if (canvasRef.current?.parentNode) {
         canvasRef.current.parentNode.removeChild(canvasRef.current)
         canvasRef.current = null
       }
       return
     }
 
-    const panes = map.getPanes ? map.getPanes() : null
-    if (!panes || !panes.overlayPane) return
+    const container = map.getContainer()
+    if (!container) return
 
-    let canvas = canvasRef.current
-    if (!canvas) {
-      canvas = document.createElement('canvas')
+    // Create canvas if needed and append to map container
+    if (!canvasRef.current) {
+      const canvas = document.createElement('canvas')
       canvas.style.position = 'absolute'
-      canvas.style.top = '0'
-      canvas.style.left = '0'
+      canvas.style.top = '0px'
+      canvas.style.left = '0px'
+      canvas.style.width = '100%'
+      canvas.style.height = '100%'
       canvas.style.pointerEvents = 'none'
-      canvas.style.zIndex = '200'
-      panes.overlayPane.appendChild(canvas)
+      canvas.style.zIndex = '450'
+      container.appendChild(canvas)
       canvasRef.current = canvas
+      startTimeRef.current = performance.now()
+      isRevealingRef.current = true
     }
 
+    const canvas = canvasRef.current!
+
     const render = () => {
-      if (!canvas || !visible || !map) return
+      if (!canvas || !map) return
       try {
         const size = map.getSize()
         if (!size || size.x <= 0 || size.y <= 0) return
 
-        const topLeft = map.containerPointToLayerPoint([0, 0])
-
-        canvas.width = size.x
-        canvas.height = size.y
-        canvas.style.width = `${size.x}px`
-        canvas.style.height = `${size.y}px`
-        L.DomUtil.setPosition(canvas, topLeft)
+        if (canvas.width !== size.x || canvas.height !== size.y) {
+          canvas.width = size.x
+          canvas.height = size.y
+        }
 
         const ctx = canvas.getContext('2d')
         if (!ctx) return
         ctx.clearRect(0, 0, size.x, size.y)
 
+        const now = performance.now()
+        const elapsed = now - startTimeRef.current
+        const reveal = isRevealingRef.current ? Math.min(1, elapsed / 800) : 1.0
+        if (reveal >= 1) isRevealingRef.current = false
+
         const zoom = map.getZoom() || 9
-        // Zoom-adaptive base radius
-        const zoomScale = Math.pow(1.25, zoom - 9)
-        const baseRadius = Math.max(12, Math.min(80, radius * zoomScale))
+        const zoomScale = Math.pow(1.22, zoom - 9)
+        const baseRadius = Math.max(16, Math.min(76, radius * zoomScale))
 
         ctx.save()
         ctx.globalCompositeOperation = 'lighter'
@@ -215,43 +228,59 @@ function ProspectivityHeatLayer({
           const p = map.latLngToContainerPoint([pt.latitude, pt.longitude])
           if (!p || isNaN(p.x) || isNaN(p.y)) continue
 
+          const px = p.x
+          const py = p.y
+
           // Viewport culling
-          if (p.x < -baseRadius || p.x > size.x + baseRadius || p.y < -baseRadius || p.y > size.y + baseRadius) {
-            continue
-          }
+          if (px < -baseRadius || px > size.x + baseRadius || py < -baseRadius || py > size.y + baseRadius) continue
 
-          const rawScore = typeof pt.prospectivity_score === 'number' && !isNaN(pt.prospectivity_score) ? pt.prospectivity_score : 0.1
+          const rawScore = typeof pt.prospectivity_score === 'number' && !isNaN(pt.prospectivity_score)
+            ? pt.prospectivity_score : 0.1
           const scaledScore = Math.max(0.01, Math.min(1, rawScore * intensity))
-          const { r, g, b } = getHeatColorRGB(scaledScore)
-          const pointRadius = baseRadius * (0.7 + scaledScore * 0.6)
-          const pointAlpha = Math.min(1, (0.2 + scaledScore * 0.55) * opacity)
 
-          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, pointRadius)
-          grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${pointAlpha})`)
-          grad.addColorStop(0.35, `rgba(${r}, ${g}, ${b}, ${pointAlpha * 0.65})`)
-          grad.addColorStop(0.7, `rgba(${r}, ${g}, ${b}, ${pointAlpha * 0.25})`)
+          const effectiveAlpha = Math.min(1, (0.28 + scaledScore * 0.55) * opacity * Math.min(1, reveal * 1.3))
+          const { r, g, b } = getHeatColorRGB(scaledScore)
+          const pointRadius = baseRadius * (0.8 + scaledScore * 0.6)
+
+          const grad = ctx.createRadialGradient(px, py, 0, px, py, pointRadius)
+          grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${effectiveAlpha})`)
+          grad.addColorStop(0.4, `rgba(${r}, ${g}, ${b}, ${effectiveAlpha * 0.6})`)
+          grad.addColorStop(0.75, `rgba(${r}, ${g}, ${b}, ${effectiveAlpha * 0.2})`)
           grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`)
 
           ctx.fillStyle = grad
           ctx.beginPath()
-          ctx.arc(p.x, p.y, pointRadius, 0, Math.PI * 2)
+          ctx.arc(px, py, pointRadius, 0, Math.PI * 2)
           ctx.fill()
+
+          // Pulse ring for very-high zones (score >= 0.75)
+          if (scaledScore >= 0.75) {
+            const pulse = (Math.sin(now * 0.003 + i * 1.2) + 1) * 0.5
+            ctx.strokeStyle = `rgba(232, 170, 46, ${0.15 + pulse * 0.25})`
+            ctx.lineWidth = 1.5
+            ctx.beginPath()
+            ctx.arc(px, py, pointRadius * 0.85 + pulse * 4, 0, Math.PI * 2)
+            ctx.stroke()
+          }
         }
 
         ctx.restore()
+
+        if (isRevealingRef.current) {
+          animRef.current = requestAnimationFrame(render)
+        }
       } catch (err) {
         console.warn('ProspectivityHeatLayer render error:', err)
       }
     }
 
     render()
+    map.on('move moveend zoom zoomend resize viewreset', render)
 
-    map.on('moveend zoomend resize move', render)
     return () => {
-      try {
-        map.off('moveend zoomend resize move', render)
-      } catch { }
-      if (canvas && canvas.parentNode) {
+      try { map.off('move moveend zoom zoomend resize viewreset', render) } catch { }
+      if (animRef.current) { cancelAnimationFrame(animRef.current); animRef.current = null }
+      if (canvas.parentNode) {
         canvas.parentNode.removeChild(canvas)
         canvasRef.current = null
       }
@@ -260,6 +289,8 @@ function ProspectivityHeatLayer({
 
   return null
 }
+
+
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 interface ZoneDetail {
@@ -294,15 +325,25 @@ type RegionFilter = 'ALL' | 'BALAGHAT' | 'BHANDARA'
 type ViewTab = 'MAP' | 'HEATMAP' | 'COMPARISON' | 'SAMPLES'
 
 const CLASS_COLORS: Record<string, string> = {
-  High: 'var(--amber)',
-  'Medium-High': '#fb923c',
-  Medium: 'var(--chart-actual)',
-  Low: 'var(--text-muted)',
+  'Very High': '#ef4444', // Red-orange — highest Mn prospectivity
+  High: 'var(--amber)',   // Amber gold
+  'Medium-High': '#fb923c', // Orange (legacy class name)
+  Medium: 'var(--chart-actual)', // Blue-green
+  Low: 'var(--text-muted)',       // Muted grey
 }
 
 function getProspectivityColor(cls: string): string {
   return CLASS_COLORS[cls] ?? CLASS_COLORS.Low
 }
+
+// Normalize class name to UI tier (handles both old 'Medium-High' and new 'Very High' schemes)
+function normalizeClass(cls: string): 'very-high' | 'high' | 'medium' | 'low' {
+  if (cls === 'Very High') return 'very-high'
+  if (cls === 'High') return 'high'
+  if (cls === 'Medium-High' || cls === 'Medium') return 'medium'
+  return 'low'
+}
+
 
 function getSampleGradeColor(mno: number): string {
   const m = typeof mno === 'number' && !isNaN(mno) ? mno : 0
@@ -466,6 +507,9 @@ export function ReserveIntelligence() {
   const [heatShowHotspots, setHeatShowHotspots] = useState<boolean>(true)
   const [heatShowSamples, setHeatShowSamples] = useState<boolean>(false)
 
+  // Geological Depth Strata Navigator — must be before early returns
+  const [activeStratum, setActiveStratum] = useState<'SURFACE' | 'GEOLOGY' | 'MINERAL' | 'PROSPECT' | 'SIGNAL'>('PROSPECT')
+
   // Sample table search & filtering
   const [sampleSearch, setSampleSearch] = useState('')
 
@@ -519,21 +563,21 @@ export function ReserveIntelligence() {
     })
   }, [samples, selectedRegion, showHighGradeOnly, sampleSearch])
 
-  // Filtered Prospectivity Grid for Operational Map
+  // Filtered Prospectivity Grid for Operational Map — handles both 'Very High'/'High' and legacy 'Medium-High' class names
   const filteredGrid = useMemo(() => {
     if (!Array.isArray(grid)) return []
     return grid.filter((g) => {
       if (!g || typeof g.latitude !== 'number' || typeof g.longitude !== 'number') return false
       if (selectedRegion === 'BALAGHAT' && (g.latitude < 21.6 || g.longitude < 79.4)) return false
       if (selectedRegion === 'BHANDARA' && (g.latitude > 21.55 || g.longitude > 79.9)) return false
-      if (g.prospectivity_class === 'High') return showHigh
-      if (g.prospectivity_class === 'Medium-High') return showMedHigh
-      if (g.prospectivity_class === 'Medium') return showMed
+      const tier = normalizeClass(g.prospectivity_class)
+      if (tier === 'very-high' || tier === 'high') return showHigh
+      if (tier === 'medium') return showMedHigh || showMed
       return showLow
     })
   }, [grid, selectedRegion, showHigh, showMedHigh, showMed, showLow])
 
-  // Heat map source data for Operational Map
+  // Heat map source data for Operational Map — always all valid points
   const heatmapData = useMemo(() => {
     if (!Array.isArray(grid)) return []
     return grid.filter((g) => {
@@ -551,12 +595,13 @@ export function ReserveIntelligence() {
       if (!g || typeof g.latitude !== 'number' || typeof g.longitude !== 'number') return false
       if (selectedRegion === 'BALAGHAT' && (g.latitude < 21.6 || g.longitude < 79.4)) return false
       if (selectedRegion === 'BHANDARA' && (g.latitude > 21.55 || g.longitude > 79.9)) return false
-      if (g.prospectivity_class === 'High') return heatShowHigh
-      if (g.prospectivity_class === 'Medium-High') return heatShowMedHigh
-      if (g.prospectivity_class === 'Medium') return heatShowMed
+      const tier = normalizeClass(g.prospectivity_class)
+      if (tier === 'very-high' || tier === 'high') return heatShowHigh
+      if (tier === 'medium') return heatShowMed || heatShowMedHigh
       return heatShowLow
     })
   }, [grid, selectedRegion, heatShowHigh, heatShowMedHigh, heatShowMed, heatShowLow])
+
 
   // Reset heatmap view parameters
   const handleResetHeatmapControls = () => {
@@ -582,10 +627,11 @@ export function ReserveIntelligence() {
   if (error) return <ErrorState message={error} />
 
   // Derived KPIs
-  const highProsp = Array.isArray(grid) ? grid.filter((g) => g.prospectivity_class === 'High') : []
-  const medHighProsp = Array.isArray(grid) ? grid.filter((g) => g.prospectivity_class === 'Medium-High') : []
+  // KPIs — combine 'Very High' + 'High' for highProsp, 'Medium-High' + 'Medium' for medHighProsp
+  const highProsp = Array.isArray(grid) ? grid.filter((g) => { const t = normalizeClass(g.prospectivity_class); return t === 'high' || t === 'very-high' }) : []
+  const medHighProsp = Array.isArray(grid) ? grid.filter((g) => normalizeClass(g.prospectivity_class) === 'medium') : []
   const medProsp = Array.isArray(grid) ? grid.filter((g) => g.prospectivity_class === 'Medium') : []
-  const lowProsp = Array.isArray(grid) ? grid.filter((g) => g.prospectivity_class === 'Low') : []
+  const lowProsp = Array.isArray(grid) ? grid.filter((g) => normalizeClass(g.prospectivity_class) === 'low') : []
   const highMnSamples = Array.isArray(samples) ? samples.filter((s) => (s.mno_percent || 0) >= 40) : []
 
   // Balaghat vs Bhandara stats
@@ -602,40 +648,42 @@ export function ReserveIntelligence() {
 
   // Class distribution chart data
   const distData = [
-    { cls: 'High', count: highProsp.length, pct: ((highProsp.length / Math.max(1, grid.length)) * 100).toFixed(1), color: 'var(--amber)' },
-    { cls: 'Med-High', count: medHighProsp.length, pct: ((medHighProsp.length / Math.max(1, grid.length)) * 100).toFixed(1), color: '#fb923c' },
-    { cls: 'Medium', count: medProsp.length, pct: ((medProsp.length / Math.max(1, grid.length)) * 100).toFixed(1), color: 'var(--chart-actual)' },
+    { cls: 'High+', count: highProsp.length, pct: ((highProsp.length / Math.max(1, grid.length)) * 100).toFixed(1), color: 'var(--amber)' },
+    { cls: 'Medium', count: medHighProsp.length, pct: ((medHighProsp.length / Math.max(1, grid.length)) * 100).toFixed(1), color: '#fb923c' },
+    { cls: 'Low-Med', count: medProsp.length, pct: ((medProsp.length / Math.max(1, grid.length)) * 100).toFixed(1), color: 'var(--chart-actual)' },
     { cls: 'Low', count: lowProsp.length, pct: ((lowProsp.length / Math.max(1, grid.length)) * 100).toFixed(1), color: 'var(--border-strong)' },
   ]
 
   // Operational Map Layer toggle definitions
   const LAYER_TOGGLES = [
-    { label: 'High (≥0.7)', color: CLASS_COLORS['High'], state: showHigh, set: setShowHigh, count: highProsp.length },
-    { label: 'Med-High (0.4–0.7)', color: CLASS_COLORS['Medium-High'], state: showMedHigh, set: setShowMedHigh, count: medHighProsp.length },
-    { label: 'Medium (0.2–0.4)', color: CLASS_COLORS['Medium'], state: showMed, set: setShowMed, count: medProsp.length },
+    { label: 'High (≥0.5)', color: CLASS_COLORS['High'], state: showHigh, set: setShowHigh, count: highProsp.length },
+    { label: 'Medium (0.2–0.5)', color: CLASS_COLORS['Medium-High'], state: showMedHigh, set: setShowMedHigh, count: medHighProsp.length },
+    { label: 'Low-Medium', color: CLASS_COLORS['Medium'], state: showMed, set: setShowMed, count: medProsp.length },
     { label: 'Low (<0.2)', color: CLASS_COLORS['Low'], state: showLow, set: setShowLow, count: lowProsp.length },
   ]
 
+
+
   return (
-    <div className="space-y-4 animate-slide-up">
+    <PageTransition className="space-y-4">
       {/* ── Page Header & Region Tabs ────────────────────────────────────────── */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
             <h1 className="page-title">Reserve Intelligence & Spatial Prospectivity</h1>
             <span
-              className="px-2 py-0.5 rounded-sm text-[10px] font-semibold uppercase tracking-wider"
+              className="px-2 py-0.5 rounded-sm text-[10px] font-coord font-semibold uppercase tracking-wider"
               style={{
-                background: 'rgba(196,130,10,0.12)',
-                color: 'var(--amber)',
-                border: '1px solid rgba(196,130,10,0.3)',
+                background: 'rgba(232, 170, 46, 0.15)',
+                color: 'var(--amber-light)',
+                border: '1px solid rgba(232, 170, 46, 0.3)',
               }}
             >
               CatBoost ML + Space Radar DEM
             </span>
           </div>
           <p className="mt-0.5 text-[11px]" style={{ color: 'var(--text-muted)' }}>
-            SIH26009 Geological Spatial Model · {grid.length.toLocaleString()} Grid Blocks · {samples.length} GSI Geochemical Field Points
+            SIH26009 Subterranean Model · {grid.length.toLocaleString()} Grid Blocks · {samples.length} GSI Geochemical Field Points
           </p>
         </div>
 
@@ -758,12 +806,114 @@ export function ReserveIntelligence() {
         />
       </div>
 
+      {/* ── GEOLOGICAL DEPTH STRATA SELECTOR ─────────────────────────────────── */}
+      <div
+        className="glass-hud p-3 flex flex-col md:flex-row md:items-center justify-between gap-3"
+        style={{ border: '1px solid rgba(255, 255, 255, 0.08)' }}
+      >
+        <div className="flex items-center gap-2">
+          <Layers size={14} className="text-amber-400 animate-pulse" />
+          <div>
+            <div className="section-title text-[var(--text-primary)]">Geological Strata Depth</div>
+            <div className="text-[10px] text-zinc-400 font-coord">
+              {activeStratum === 'SURFACE' && 'Level 1/5: 30m DEM Elevation & Surface Grid'}
+              {activeStratum === 'GEOLOGY' && 'Level 2/5: Sausar Group Metasediments & Mansar Limbs'}
+              {activeStratum === 'MINERAL' && 'Level 3/5: GSI Geochemical Ore Assays (G4 Stage)'}
+              {activeStratum === 'PROSPECT' && 'Level 4/5: CatBoost Subterranean Prospectivity Heat'}
+              {activeStratum === 'SIGNAL' && 'Level 5/5: Core Manganese Targets & Hotspots'}
+            </div>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-1.5 flex-wrap">
+          {[
+            {
+              id: 'SURFACE' as const,
+              label: '1. Surface DEM',
+              action: () => {
+                setActiveStratum('SURFACE')
+                setHeatBaseMap(true)
+                setShowGridPoints(true)
+                setShowHeat(false)
+                setHeatShowHeatmap(false)
+                setFlyTarget({ center: REGION_BOUNDS[selectedRegion].center, zoom: 10, timestamp: Date.now() })
+              },
+            },
+            {
+              id: 'GEOLOGY' as const,
+              label: '2. Sausar Strata',
+              action: () => {
+                setActiveStratum('GEOLOGY')
+                setShowBlocks(true)
+                setHeatBaseMap(true)
+                setHeatShowSamples(true)
+                setFlyTarget({ center: [21.65, 79.85], zoom: 10, timestamp: Date.now() })
+              },
+            },
+            {
+              id: 'MINERAL' as const,
+              label: '3. Mineralization',
+              action: () => {
+                setActiveStratum('MINERAL')
+                setShowSamples(true)
+                setHeatShowSamples(true)
+                setHeatShowHotspots(true)
+                setFlyTarget({ center: [21.80, 80.05], zoom: 11, timestamp: Date.now() })
+              },
+            },
+            {
+              id: 'PROSPECT' as const,
+              label: '4. ML Prospectivity',
+              action: () => {
+                setActiveStratum('PROSPECT')
+                setShowHeat(true)
+                setHeatShowHeatmap(true)
+                setHeatIntensity(1.2)
+                setFlyTarget({ center: REGION_BOUNDS[selectedRegion].center, zoom: REGION_BOUNDS[selectedRegion].zoom, timestamp: Date.now() })
+              },
+            },
+            {
+              id: 'SIGNAL' as const,
+              label: '5. Core Target Signal',
+              action: () => {
+                setActiveStratum('SIGNAL')
+                setShowHigh(true)
+                setHeatShowHotspots(true)
+                setHeatShowHeatmap(true)
+                setHeatIntensity(1.5)
+                setFlyTarget({ center: [21.85, 80.20], zoom: 12, timestamp: Date.now() })
+              },
+            },
+          ].map(s => {
+            const isActive = activeStratum === s.id
+            return (
+              <button
+                key={s.id}
+                onClick={() => {
+                  s.action()
+                }}
+                className="px-2.5 py-1.5 rounded-sm text-[10.5px] font-medium transition-all duration-200 cursor-pointer flex items-center gap-1.5"
+                style={{
+                  background: isActive ? 'linear-gradient(135deg, rgba(232, 170, 46, 0.25) 0%, rgba(184, 122, 8, 0.35) 100%)' : 'rgba(255, 255, 255, 0.04)',
+                  border: isActive ? '1px solid var(--amber)' : '1px solid rgba(255, 255, 255, 0.08)',
+                  color: isActive ? 'var(--amber-light)' : 'var(--text-secondary)',
+                  boxShadow: isActive ? '0 0 12px rgba(184, 122, 8, 0.25)' : 'none',
+                }}
+              >
+                <span className={`w-1.5 h-1.5 rounded-full ${isActive ? 'bg-amber-400 animate-pulse' : 'bg-zinc-600'}`} />
+                <span>{s.label}</span>
+              </button>
+            )
+          })}
+        </div>
+      </div>
+
       {/* ── VIEW 1: DEDICATED PROSPECTIVITY HEATMAP VIEW ────────────────────── */}
       {activeTab === 'HEATMAP' && (
         <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
           {/* Main Leaflet Continuous Heatmap Container */}
           <div
-            className="xl:col-span-2 overflow-hidden flex flex-col relative card-panel"
+            className="xl:col-span-2 overflow-hidden flex flex-col relative glass-hud"
             style={{
               height: 600,
               background: 'var(--surface-0)',
@@ -2145,6 +2295,6 @@ export function ReserveIntelligence() {
           </div>
         </div>
       )}
-    </div>
+    </PageTransition>
   )
 }

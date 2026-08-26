@@ -13,6 +13,7 @@ import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer,
   CartesianGrid, Cell,
 } from 'recharts'
+import { PageTransition } from '@/components/ui/Motion'
 
 export function ModelIntelligence() {
   const { region, periodIndex } = useDashboard()
@@ -73,7 +74,7 @@ export function ModelIntelligence() {
   }))
 
   return (
-    <div className="space-y-4 animate-fade-in">
+    <PageTransition className="space-y-4">
       {/* ── Header ────────────────────────────────────────────────────────── */}
       <div className="flex items-start justify-between gap-4">
         <div>
@@ -333,6 +334,6 @@ export function ModelIntelligence() {
           </div>
         </div>
       )}
-    </div>
+    </PageTransition>
   )
 }

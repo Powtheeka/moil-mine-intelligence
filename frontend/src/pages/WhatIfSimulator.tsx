@@ -14,6 +14,7 @@ import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer,
   CartesianGrid, ReferenceLine, Cell,
 } from 'recharts'
+import { PageTransition } from '@/components/ui/Motion'
 
 export function WhatIfSimulator() {
   const { region, scenario } = useDashboard()
@@ -95,13 +96,13 @@ export function WhatIfSimulator() {
   ]
 
   return (
-    <div className="space-y-4 animate-fade-in">
+    <PageTransition className="space-y-4">
       {/* ── Header ────────────────────────────────────────────────────────── */}
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h1 className="page-title">What-If Scenario Simulator</h1>
+          <h1 className="page-title">What-If Simulator</h1>
           <p className="mt-1" style={{ fontSize: '11px', color: 'var(--text-muted)', letterSpacing: '-0.005em' }}>
-            Real-time interactive decision testing · MOIL production engine simulation · Constraint solver
+            Interactive scenario modeling · Production shortfall simulation · Operational constraint solver
             {region !== 'All' && <span style={{ color: 'var(--amber-light)', marginLeft: 6 }}>· {region}</span>}
             {scenario !== 'Normal' && <span style={{ color: 'var(--chart-actual)', marginLeft: 6 }}>· {scenario}</span>}
           </p>
@@ -248,7 +249,7 @@ export function WhatIfSimulator() {
                   fontWeight: 600,
                 }}
               >
-                <Sparkles size={11} /> Apply AI Plan
+                <Sparkles size={11} /> Apply Recommended Actions
               </button>
             </div>
 
@@ -299,7 +300,7 @@ export function WhatIfSimulator() {
           {/* Live Outcome Banner */}
           <div className="card-panel p-3.5">
             <div className="flex items-center justify-between">
-              <span className="section-title" style={{ color: 'var(--amber-light)' }}>Simulation Outcome</span>
+              <span className="section-title" style={{ color: 'var(--amber-light)' }}>Simulation Output</span>
               <span className="font-coord" style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Monthly Target: {formatTonnes(TARGET)}</span>
             </div>
 
@@ -319,7 +320,7 @@ export function WhatIfSimulator() {
                 className="p-2.5 rounded-sm"
                 style={{ background: 'var(--surface-0)', border: '1px solid rgba(47,168,224,0.25)' }}
               >
-                <div className="stat-label" style={{ color: 'var(--chart-actual)' }}>Your Simulation</div>
+                <div className="stat-label" style={{ color: 'var(--chart-actual)' }}>Simulated Output</div>
                 <div className="font-bold tabular-nums mt-0.5" style={{ fontSize: '1.15rem', color: 'var(--chart-actual)' }}>
                   {formatTonnes(userProduction)}
                 </div>
@@ -330,7 +331,7 @@ export function WhatIfSimulator() {
                 className="p-2.5 rounded-sm"
                 style={{ background: 'var(--surface-0)', border: '1px solid rgba(29,185,84,0.25)' }}
               >
-                <div className="stat-label" style={{ color: 'var(--status-ok)' }}>AI Best Optimum</div>
+                <div className="stat-label" style={{ color: 'var(--status-ok)' }}>Optimized Output</div>
                 <div className="font-bold tabular-nums mt-0.5" style={{ fontSize: '1.15rem', color: 'var(--status-ok)' }}>
                   {formatTonnes(aiOptimization.optimized_production)}
                 </div>
@@ -341,8 +342,8 @@ export function WhatIfSimulator() {
 
           {/* Outcome Comparison Chart */}
           <ChartContainer
-            title="Production & Shortfall Delta"
-            subtitle="Comparing Baseline vs Your Simulated Scenario vs AI Optimized Optimum (t)"
+            title="Production & Target Shortfall"
+            subtitle="Baseline vs Simulated Scenario vs Optimized Output (t)"
             height="h-64"
           >
             <ResponsiveContainer width="100%" height="100%">
@@ -377,7 +378,7 @@ export function WhatIfSimulator() {
 
           {/* AI Recommended Strategy Summary */}
           <div className="card-panel p-4 space-y-2.5">
-            <SectionHeader title="AI Recommended Strategy" subtitle="Optimal action sequence computed for current input values" />
+            <SectionHeader title="Recommended Actions" subtitle="Priority action sequence computed for simulated parameters" />
             <div className="flex flex-wrap gap-1.5">
               {aiOptimization.recommended_actions.map(act => (
                 <div
@@ -409,6 +410,6 @@ export function WhatIfSimulator() {
           </div>
         </div>
       </div>
-    </div>
+    </PageTransition>
   )
 }

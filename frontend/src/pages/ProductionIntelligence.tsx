@@ -11,6 +11,7 @@ import {
 } from '@/lib/data'
 import { formatMonthYear } from '@/lib/utils'
 import { useDashboard, type DashboardRegion, type DashboardScenario } from '@/context/DashboardContext'
+import { PageTransition } from '@/components/ui/Motion'
 import {
   ComposedChart, Line, Bar, Area, AreaChart, XAxis, YAxis, Tooltip, ResponsiveContainer,
   CartesianGrid, Legend,
@@ -294,7 +295,7 @@ export function ProductionIntelligence() {
   if (error && !engineData) return <ErrorState message={error} />
 
   return (
-    <div className="space-y-5 animate-fade-in">
+    <PageTransition className="space-y-5">
       {/* ── Page header ────────────────────────────────────────────────────── */}
       <div className="flex items-start justify-between gap-4">
         <div>
@@ -430,7 +431,7 @@ export function ProductionIntelligence() {
       {/* ── Synchronized KPI Row for Selected 12-Month Window ─────────────────── */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <StatCard
-          label="Average Actual Production"
+          label="Average Actual Output"
           value={periodKPIs.avgActual.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
           unit="t"
           sub={`Monthly mean · ${currentPeriod.shortLabel}`}
@@ -438,7 +439,7 @@ export function ProductionIntelligence() {
           icon={<Activity size={13} />}
         />
         <StatCard
-          label="Average AI Predicted"
+          label="Average Predicted Output"
           value={periodKPIs.avgPredicted.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
           unit="t"
           sub={`CatBoost · R² ${modelAccuracy}%`}
@@ -465,7 +466,7 @@ export function ProductionIntelligence() {
 
       {/* ── CHART 1: Main Historical Production Trend (12-Month Window) ────── */}
       <ChartContainer
-        title="Actual vs AI-Predicted vs Target Production"
+        title="Production Output vs Target"
         subtitle={`Monthly historical · ${currentPeriod.shortLabel} · ${region} · ${scenarioGroup} · tonnes`}
         height="h-72"
       >
@@ -483,7 +484,7 @@ export function ProductionIntelligence() {
               axisLine={false}
               tickLine={false}
               tickFormatter={v => `${(v / 1000).toFixed(0)}k`}
-              domain={[(dataMin: number) => Math.floor((dataMin - 4000) / 5000) * 5000, (dataMax: number) => Math.ceil((dataMax + 4000) / 5000) * 5000]}
+              domain={['auto', 'auto']}
               width={36}
             />
             <Tooltip content={<ChartTip />} />
@@ -494,16 +495,18 @@ export function ProductionIntelligence() {
             />
             <Bar
               dataKey="actual"
-              name="Actual"
+              name="Actual Output"
               fill="var(--chart-actual)"
               fillOpacity={0.75}
               radius={[2, 2, 0, 0]}
-              maxBarSize={22}
+              maxBarSize={16}
+              isAnimationActive={true}
+              animationDuration={800}
             />
             <Line
               type="monotone"
               dataKey="predicted"
-              name="AI Predicted"
+              name="Predicted Output"
               stroke="var(--chart-predicted)"
               strokeWidth={2}
               dot={{ r: 3, fill: 'var(--chart-predicted)', strokeWidth: 0 }}
@@ -567,7 +570,7 @@ export function ProductionIntelligence() {
                 axisLine={false}
                 tickLine={false}
                 tickFormatter={v => `${Math.round(v).toLocaleString('en-IN')} t`}
-                domain={[(dataMin: number) => Math.floor((dataMin - 35) / 20) * 20, (dataMax: number) => Math.ceil((dataMax + 35) / 20) * 20]}
+                domain={['auto', 'auto']}
                 width={65}
               />
               <Tooltip content={<ChartTip />} />
@@ -722,6 +725,6 @@ export function ProductionIntelligence() {
           ))}
         </div>
       </div>
-    </div>
+    </PageTransition>
   )
 }
