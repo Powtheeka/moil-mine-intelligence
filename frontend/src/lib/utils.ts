@@ -48,6 +48,30 @@ export function prospectivityColor(score: number): string {
 }
 
 export function parseMonthKey(dateStr: string): string {
+  const parts = dateStr.split('-')
+  if (parts.length >= 2) {
+    const year = parts[0]
+    const monthIdx = parseInt(parts[1], 10) - 1
+    const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+    if (monthIdx >= 0 && monthIdx < 12) {
+      return `${monthNames[monthIdx]} '${year.slice(2)}`
+    }
+  }
   const d = new Date(dateStr)
   return `${d.toLocaleString('en', { month: 'short' })} '${String(d.getFullYear()).slice(2)}`
 }
+
+export function formatMonthYear(dateStr: string): string {
+  const parts = dateStr.split('-')
+  if (parts.length >= 2) {
+    const year = parts[0]
+    const monthIdx = parseInt(parts[1], 10) - 1
+    const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+    if (monthIdx >= 0 && monthIdx < 12) {
+      return `${monthNames[monthIdx]} ${year}`
+    }
+  }
+  const d = new Date(dateStr)
+  return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
+}
+

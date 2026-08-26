@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800&family=JetBrains+Mono:wght@400;500&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,42 +6,81 @@
 
 @layer base {
   :root {
-    --background: 220 16% 10%;
-    --foreground: 210 20% 92%;
-    --card: 220 14% 13%;
-    --card-foreground: 210 20% 92%;
-    --popover: 220 14% 11%;
-    --popover-foreground: 210 20% 92%;
-    --primary: 38 95% 55%;
-    --primary-foreground: 220 16% 10%;
-    --secondary: 220 14% 18%;
-    --secondary-foreground: 210 20% 80%;
-    --muted: 220 14% 16%;
-    --muted-foreground: 215 15% 55%;
-    --accent: 38 95% 55%;
-    --accent-foreground: 220 16% 10%;
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 210 20% 92%;
-    --border: 220 13% 20%;
-    --input: 220 13% 18%;
-    --ring: 38 95% 55%;
-    --radius: 0.375rem;
+    /* ── OreCast-Mn Premium Design System ───────────────────────────────────── */
 
-    /* MOIL custom tokens */
-    --amber: #f59e0b;
-    --amber-dim: #92400e;
-    --graphite: #1a1d24;
-    --graphite-light: #21262f;
-    --slate-border: #2a3142;
-    --text-primary: #e8eaf0;
-    --text-secondary: #8b95a8;
-    --text-muted: #5a6478;
-    --risk-high: #ef4444;
-    --risk-medium: #f59e0b;
-    --risk-low: #22c55e;
-    --chart-actual: #60a5fa;
-    --chart-predicted: #f59e0b;
-    --chart-target: #6b7280;
+    /* shadcn/Tailwind compatibility tokens */
+    --background:   220 16% 10%;
+    --foreground:   220 10% 90%;
+    --card:         220 14% 12%;
+    --card-foreground: 220 10% 90%;
+    --popover:      220 14% 11%;
+    --popover-foreground: 220 10% 90%;
+    --primary:      38 85% 52%;
+    --primary-foreground: 220 20% 8%;
+    --secondary:    220 12% 16%;
+    --secondary-foreground: 220 8% 65%;
+    --muted:        220 11% 14%;
+    --muted-foreground: 220 8% 46%;
+    --accent:       38 85% 52%;
+    --accent-foreground: 220 20% 8%;
+    --destructive:  0 68% 58%;
+    --destructive-foreground: 220 10% 90%;
+    --border:       220 12% 17%;
+    --input:        220 11% 15%;
+    --ring:         38 85% 52%;
+    --radius: 0.3rem;
+
+    /* ── Surface Scale — Premium dark neutral charcoal ──────────────────────── */
+    /* Warm graphite, NOT green. Based on neutral blue-grey charcoal */
+    --surface-0:    #0b0d11;   /* absolute base — near-black */
+    --surface-1:    #0f1218;   /* main canvas */
+    --surface-2:    #141720;   /* primary card surface */
+    --surface-3:    #191d28;   /* elevated card / hover */
+    --surface-4:    #1e2330;   /* pill / tag backgrounds */
+    --surface-glass: rgba(20, 23, 32, 0.92);
+
+    /* ── Borders — precise, layered ─────────────────────────────────────────── */
+    --border-subtle:  rgba(255, 255, 255, 0.05);
+    --border-mid:     rgba(255, 255, 255, 0.08);
+    --border-strong:  rgba(255, 255, 255, 0.12);
+    --border-accent:  rgba(196, 130, 10, 0.3);
+
+    /* ── Primary accent — Manganese ore amber/gold ──────────────────────────── */
+    --amber:          #c4820a;   /* primary ore accent */
+    --amber-bright:   #e09612;   /* hover / highlighted */
+    --amber-light:    #f0b93a;   /* text on dark */
+    --amber-dim:      rgba(196, 130, 10, 0.12);
+    --amber-border:   rgba(196, 130, 10, 0.28);
+
+    /* ── Status palette — restrained, purposeful ───────────────────────────── */
+    --status-critical:  #e05252;   /* deep red — critical alert */
+    --status-warning:   #d97707;   /* warm amber — caution */
+    --status-ok:        #22c55e;   /* green — operational OK */
+    --status-info:      #38bdf8;   /* sky blue — informational */
+
+    /* Status aliases */
+    --risk-high:        var(--status-critical);
+    --risk-medium:      var(--status-warning);
+    --risk-low:         var(--status-ok);
+
+    /* ── Data viz palette — coherent, premium ───────────────────────────────── */
+    --chart-actual:     #38bdf8;   /* sky blue — actual telemetry */
+    --chart-predicted:  #f0b93a;   /* warm gold — AI predicted */
+    --chart-target:     #6b7280;   /* neutral grey — target baseline */
+    --chart-shortfall:  #e05252;   /* warm red — shortfall */
+    --chart-reserve:    #34d399;   /* emerald — reserve/geology */
+
+    /* ── Typography ─────────────────────────────────────────────────────────── */
+    --text-primary:    #e8ecf4;   /* warm near-white */
+    --text-secondary:  #8b95a8;   /* mid-grey */
+    --text-muted:      #4e5a6e;   /* subtle muted */
+    --text-accent:     #f0b93a;   /* amber text */
+    --text-critical:   #e05252;
+
+    /* ── Shadow tokens ───────────────────────────────────────────────────────── */
+    --shadow-card:    0 1px 3px rgba(0,0,0,0.4), 0 4px 16px rgba(0,0,0,0.25);
+    --shadow-float:   0 8px 32px rgba(0,0,0,0.5), 0 2px 8px rgba(0,0,0,0.3);
+    --shadow-amber:   0 0 20px rgba(196, 130, 10, 0.15);
   }
 
   * {
@@ -51,104 +90,351 @@
 
   html {
     scroll-behavior: smooth;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   body {
-    @apply bg-background text-foreground font-sans;
+    background-color: var(--surface-1);
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
     font-size: 14px;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    letter-spacing: -0.006em;
   }
 
-  /* Scrollbar */
-  ::-webkit-scrollbar { width: 6px; height: 6px; }
-  ::-webkit-scrollbar-track { background: #1a1d24; }
-  ::-webkit-scrollbar-thumb { background: #2a3142; border-radius: 3px; }
-  ::-webkit-scrollbar-thumb:hover { background: #3a4255; }
+  /* ── Scrollbar ───────────────────────────────────────────────────────────────*/
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.18); }
 }
 
 @layer components {
-  /* Card variants */
+  /* ═══════════════════════════════════════════════════════════════════════════
+     CARD SYSTEM — Premium layered surfaces
+  ═══════════════════════════════════════════════════════════════════════════ */
+
+  /* Base card */
   .card-base {
-    @apply bg-card border border-border rounded-lg;
+    background-color: var(--surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    box-shadow: var(--shadow-card);
   }
 
+  /* Standard panel card */
   .card-panel {
-    @apply bg-[#21262f] border border-[#2a3142] rounded-lg;
+    background-color: var(--surface-2);
+    border: 1px solid var(--border-mid);
+    border-radius: 6px;
+    box-shadow: var(--shadow-card);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .card-panel:hover {
+    border-color: var(--border-strong);
   }
 
-  /* Stat number */
+  /* Elevated / featured card */
+  .card-featured {
+    background: linear-gradient(145deg, var(--surface-3) 0%, var(--surface-2) 100%);
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    box-shadow: var(--shadow-float);
+  }
+
+  /* Inset / recessed panel — data tables, code areas */
+  .card-inset {
+    background-color: var(--surface-0);
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════════════
+     STAT / METRIC TYPOGRAPHY
+  ═══════════════════════════════════════════════════════════════════════════ */
+
   .stat-number {
-    @apply text-2xl font-semibold text-foreground tabular-nums;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+    line-height: 1;
   }
 
   .stat-label {
-    @apply text-xs font-medium text-muted-foreground uppercase tracking-wider;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
   }
 
-  /* Risk badges */
+  .page-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .section-title {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════════════
+     RISK BADGES
+  ═══════════════════════════════════════════════════════════════════════════ */
+
   .badge-risk-high {
-    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-red-500/15 text-red-400 border border-red-500/25;
+    @apply inline-flex items-center gap-1 px-2 py-0.5 text-xs font-semibold;
+    background: rgba(224, 82, 82, 0.1);
+    color: #e05252;
+    border: 1px solid rgba(224, 82, 82, 0.22);
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 10px;
   }
   .badge-risk-medium {
-    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-amber-500/15 text-amber-400 border border-amber-500/25;
+    @apply inline-flex items-center gap-1 px-2 py-0.5 text-xs font-semibold;
+    background: rgba(217, 119, 7, 0.1);
+    color: #d97707;
+    border: 1px solid rgba(217, 119, 7, 0.22);
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 10px;
   }
   .badge-risk-low {
-    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-green-500/15 text-green-400 border border-green-500/25;
+    @apply inline-flex items-center gap-1 px-2 py-0.5 text-xs font-semibold;
+    background: rgba(34, 197, 94, 0.08);
+    color: #22c55e;
+    border: 1px solid rgba(34, 197, 94, 0.2);
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 10px;
   }
 
-  /* Section header */
-  .section-title {
-    @apply text-sm font-semibold text-foreground uppercase tracking-widest;
-  }
+  /* ═══════════════════════════════════════════════════════════════════════════
+     NAVIGATION
+  ═══════════════════════════════════════════════════════════════════════════ */
 
-  /* Nav item */
   .nav-item {
-    @apply flex items-center gap-3 px-3 py-2 rounded-md text-sm text-[#8b95a8] hover:text-foreground hover:bg-[#2a3142] transition-colors cursor-pointer;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 10px;
+    border-radius: 5px;
+    font-size: 13px;
+    color: var(--text-muted);
+    transition: color 0.12s ease, background 0.12s ease;
+    cursor: pointer;
+    border-left: 2px solid transparent;
+    margin-left: -2px;
+  }
+  .nav-item:hover {
+    color: var(--text-secondary);
+    background: var(--surface-3);
   }
   .nav-item.active {
-    @apply text-foreground bg-[#2a3142] border-l-2 border-[#f59e0b];
+    color: var(--text-primary);
+    background: var(--surface-3);
+    border-left-color: var(--amber);
   }
 
-  /* Chart tooltip */
-  .recharts-tooltip-wrapper {
-    @apply !z-50;
+  /* ═══════════════════════════════════════════════════════════════════════════
+     FILTER PILLS & BUTTONS
+  ═══════════════════════════════════════════════════════════════════════════ */
+
+  .filter-pill {
+    padding: 4px 11px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 500;
+    border: 1px solid var(--border-mid);
+    color: var(--text-secondary);
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.12s ease;
+  }
+  .filter-pill:hover {
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+    background: var(--surface-3);
+  }
+  .filter-pill.active {
+    background: var(--amber-dim);
+    border-color: var(--amber-border);
+    color: var(--amber-light);
   }
 
-  /* Leaflet overrides */
+  /* ═══════════════════════════════════════════════════════════════════════════
+     PROGRESS BAR
+  ═══════════════════════════════════════════════════════════════════════════ */
+
+  .progress-track {
+    height: 3px;
+    background: var(--surface-4);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════════════
+     RECHARTS OVERRIDES
+  ═══════════════════════════════════════════════════════════════════════════ */
+
+  .recharts-tooltip-wrapper { @apply !z-50; }
+  .recharts-cartesian-grid line { stroke: var(--border-subtle) !important; }
+  .recharts-legend-item-text { color: var(--text-muted) !important; }
+
+  /* ═══════════════════════════════════════════════════════════════════════════
+     LEAFLET OVERRIDES
+  ═══════════════════════════════════════════════════════════════════════════ */
+
   .leaflet-container {
-    background: #1a1d24 !important;
+    background: var(--surface-0) !important;
     font-family: 'Inter', sans-serif !important;
   }
   .leaflet-control-attribution {
-    background: rgba(26, 29, 36, 0.85) !important;
-    color: #5a6478 !important;
+    background: rgba(11, 13, 17, 0.88) !important;
+    color: var(--text-muted) !important;
     font-size: 10px !important;
   }
+  .leaflet-control-zoom a {
+    background: var(--surface-2) !important;
+    color: var(--text-secondary) !important;
+    border-color: var(--border-mid) !important;
+  }
+  .leaflet-control-zoom a:hover {
+    background: var(--surface-3) !important;
+    color: var(--text-primary) !important;
+  }
   .leaflet-popup-content-wrapper {
-    background: #21262f !important;
-    border: 1px solid #2a3142 !important;
-    color: #e8eaf0 !important;
-    border-radius: 6px !important;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.5) !important;
+    background: var(--surface-2) !important;
+    border: 1px solid var(--border-strong) !important;
+    color: var(--text-primary) !important;
+    border-radius: 8px !important;
+    box-shadow: var(--shadow-float) !important;
   }
-  .leaflet-popup-tip {
-    background: #21262f !important;
-  }
+  .leaflet-popup-tip { background: var(--surface-2) !important; }
+  .leaflet-popup-close-button { color: var(--text-muted) !important; }
 }
 
 @layer utilities {
-  .text-amber { color: #f59e0b; }
-  .bg-amber { background-color: #f59e0b; }
-  .border-amber { border-color: #f59e0b; }
+  /* ── Color utilities ─────────────────────────────────────────────────────── */
+  .text-amber         { color: var(--amber); }
+  .text-amber-bright  { color: var(--amber-bright); }
+  .text-amber-light   { color: var(--amber-light); }
+  .text-chart-actual  { color: var(--chart-actual); }
+  .text-chart-pred    { color: var(--chart-predicted); }
+  .text-critical      { color: var(--status-critical); }
+  .text-warning       { color: var(--status-warning); }
+  .text-ok            { color: var(--status-ok); }
+  .text-muted-soft    { color: var(--text-muted); }
+  .text-secondary-soft { color: var(--text-secondary); }
 
-  .animate-pulse-slow {
-    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  .bg-surface-0 { background-color: var(--surface-0); }
+  .bg-surface-1 { background-color: var(--surface-1); }
+  .bg-surface-2 { background-color: var(--surface-2); }
+  .bg-surface-3 { background-color: var(--surface-3); }
+  .bg-surface-4 { background-color: var(--surface-4); }
+  .bg-amber-dim { background-color: var(--amber-dim); }
+
+  .border-subtle  { border-color: var(--border-subtle); }
+  .border-mid-ore { border-color: var(--border-mid); }
+  .border-strong  { border-color: var(--border-strong); }
+  .border-amber   { border-color: var(--amber-border); }
+
+  /* ── Accent stripe ─────────────────────────────────────────────────────── */
+  .accent-stripe {
+    border-left: 2px solid var(--amber);
+    padding-left: 10px;
   }
 
-  @keyframes pulse {
+  /* ── Dot indicators ────────────────────────────────────────────────────── */
+  .amber-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--amber);
+    flex-shrink: 0;
+  }
+
+  /* ── Font utility ──────────────────────────────────────────────────────── */
+  .font-coord {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+  }
+
+  /* ── Animations ────────────────────────────────────────────────────────── */
+  .animate-fade-in   { animation: fade-in 0.2s ease-out; }
+  .animate-slide-up  { animation: slide-up 0.25s ease-out; }
+  .animate-pulse-slow { animation: pulse-slow 3s ease-in-out infinite; }
+  .animate-pulse-status { animation: pulse-status 2.5s ease-in-out infinite; }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse-slow {
     0%, 100% { opacity: 1; }
-    50% { opacity: 0.4; }
+    50%       { opacity: 0.4; }
   }
+  @keyframes pulse-status {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.35); }
+    50%       { opacity: 0.8; box-shadow: 0 0 0 4px rgba(34, 197, 94, 0); }
+  }
+
+  /* ── Subtle grid overlay for map/data areas ────────────────────────────── */
+  .bg-grid-subtle {
+    background-image:
+      linear-gradient(var(--border-subtle) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* ── OreCast-Mn gradient accent strip ─────────────────────────────────── */
+  .bg-ore-gradient {
+    background: linear-gradient(135deg,
+      rgba(196, 130, 10, 0.06) 0%,
+      transparent 50%,
+      rgba(56, 189, 248, 0.03) 100%
+    );
+  }
+
+  /* ── Divider ───────────────────────────────────────────────────────────── */
+  .divider-strata {
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      var(--border-mid) 15%,
+      var(--border-strong) 50%,
+      var(--border-mid) 85%,
+      transparent
+    );
+  }
+
+  /* ── Status dot ────────────────────────────────────────────────────────── */
+  .status-online  { background: var(--status-ok); }
+  .status-warning { background: var(--status-warning); }
+  .status-error   { background: var(--status-critical); }
 }

@@ -1,4 +1,4 @@
-import type React from 'react'
+import React from 'react'
 import { cn } from '@/lib/utils'
 
 interface StatCardProps {
@@ -8,18 +8,52 @@ interface StatCardProps {
   sub?: string
   trend?: 'up' | 'down' | 'neutral'
   trendValue?: string
-  accent?: 'amber' | 'green' | 'red' | 'blue' | 'default'
+  accent?: 'amber' | 'green' | 'red' | 'blue' | 'cyan' | 'default'
   className?: string
   loading?: boolean
-  icon?: React.ComponentType<{ size?: number; className?: string }>
+  /** Can be a React node (element) or a component type (like Lucide icon) */
+  icon?: React.ReactNode | React.ComponentType<{ size?: number; strokeWidth?: number; style?: React.CSSProperties }>
+  /** If true, renders a top border accent stripe */
+  prominent?: boolean
 }
 
-const accentMap = {
-  amber: 'text-amber-400',
-  green: 'text-green-400',
-  red: 'text-red-400',
-  blue: 'text-blue-400',
-  default: 'text-foreground',
+const accentColors: Record<NonNullable<StatCardProps['accent']>, string> = {
+  amber:   'var(--amber-light)',
+  green:   'var(--status-ok)',
+  red:     'var(--status-critical)',
+  blue:    'var(--chart-actual)',
+  cyan:    'var(--chart-actual)',
+  default: 'var(--text-primary)',
+}
+
+const trendColors = {
+  up:      'var(--status-ok)',
+  down:    'var(--status-critical)',
+  neutral: 'var(--text-muted)',
+}
+
+function renderIcon(
+  icon: StatCardProps['icon'],
+  valueColor: string
+): React.ReactNode | null {
+  if (!icon) return null
+
+  // If it's already an instantiated JSX element, render it inside a colored span wrapper
+  if (React.isValidElement(icon)) {
+    return (
+      <span style={{ color: valueColor, opacity: 0.75, display: 'flex', alignItems: 'center' }}>
+        {icon}
+      </span>
+    )
+  }
+
+  // Otherwise it's a component function or forwardRef object (e.g. Lucide icons)
+  try {
+    const IconComp = icon as React.ComponentType<{ size?: number; strokeWidth?: number; style?: React.CSSProperties }>
+    return <IconComp size={13} strokeWidth={1.75} style={{ color: valueColor, opacity: 0.7 }} />
+  } catch {
+    return null
+  }
 }
 
 export function StatCard({
@@ -32,37 +66,78 @@ export function StatCard({
   accent = 'default',
   className,
   loading,
-  icon: Icon,
+  icon,
+  prominent,
 }: StatCardProps) {
-  const trendColor = trend === 'up' ? 'text-green-400' : trend === 'down' ? 'text-red-400' : 'text-muted-foreground'
-  const trendIcon = trend === 'up' ? '↑' : trend === 'down' ? '↓' : '→'
+  const valueColor = accentColors[accent]
+  const trendColor = trend ? trendColors[trend] : trendColors.neutral
+  const trendArrow = trend === 'up' ? '↑' : trend === 'down' ? '↓' : '—'
 
   return (
-    <div className={cn('card-panel p-4 flex flex-col gap-1.5', className)}>
+    <div
+      className={cn('card-panel p-3.5 flex flex-col gap-2 relative overflow-hidden', className)}
+      style={prominent ? {
+        borderTop: `2px solid ${valueColor}`,
+        paddingTop: '12px',
+      } : undefined}
+    >
+      {/* Label + icon row */}
       <div className="flex items-center justify-between">
         <span className="stat-label">{label}</span>
-        {Icon && <Icon size={16} className={accentMap[accent]} />}
+        {renderIcon(icon, valueColor)}
       </div>
-      <div className="flex items-baseline gap-1.5">
+
+      {/* Value */}
+      <div className="flex items-baseline gap-1">
         {loading ? (
-          <div className="h-8 w-24 bg-muted/50 animate-pulse rounded" />
+          <div
+            className="h-7 w-20 rounded-sm animate-pulse"
+            style={{ background: 'var(--surface-4)' }}
+          />
         ) : (
           <>
-            <span className={cn('text-2xl font-semibold tabular-nums', accentMap[accent])}>
+            <span
+              className="font-bold tabular-nums leading-none"
+              style={{ fontSize: '1.35rem', color: valueColor, letterSpacing: '-0.025em' }}
+            >
               {typeof value === 'number' ? value.toLocaleString('en-IN') : value}
             </span>
-            {unit && <span className="text-sm text-muted-foreground">{unit}</span>}
+            {unit && (
+              <span
+                className="font-medium"
+                style={{ fontSize: '11px', color: 'var(--text-muted)' }}
+              >
+                {unit}
+              </span>
+            )}
           </>
         )}
       </div>
-      <div className="flex items-center gap-2">
+
+      {/* Sub / trend */}
+      <div className="flex items-center gap-2 min-h-[14px]">
         {trendValue && (
-          <span className={cn('text-xs font-medium', trendColor)}>
-            {trendIcon} {trendValue}
+          <span
+            className="font-semibold tabular-nums"
+            style={{ fontSize: '11px', color: trendColor }}
+          >
+            {trendArrow} {trendValue}
           </span>
         )}
-        {sub && <span className="text-xs text-muted-foreground">{sub}</span>}
+        {sub && (
+          <span style={{ fontSize: '10px', color: 'var(--text-muted)' }}>{sub}</span>
+        )}
       </div>
+
+      {/* Ambient glow for prominent cards */}
+      {prominent && (
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background: `radial-gradient(ellipse at top left, ${valueColor}09 0%, transparent 60%)`,
+          }}
+        />
+      )}
     </div>
   )
 }

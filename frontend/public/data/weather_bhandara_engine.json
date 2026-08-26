@@ -1,0 +1,51 @@
+{
+  "region": "Bhandara",
+  "summary": {
+    "avg_daily_rainfall_mm": 5.34,
+    "heavy_rain_days": 10,
+    "avg_temperature_c": 27.12,
+    "avg_wind_speed_kmh": 11.32
+  },
+  "monthly_rainfall": [
+    { "month": "Jan", "rainfall_mm": 0.00, "rolling_avg_3m": null },
+    { "month": "Feb", "rainfall_mm": 0.47, "rolling_avg_3m": null },
+    { "month": "Mar", "rainfall_mm": 2.62, "rolling_avg_3m": 1.03 },
+    { "month": "Apr", "rainfall_mm": 1.01, "rolling_avg_3m": 1.37 },
+    { "month": "May", "rainfall_mm": 0.28, "rolling_avg_3m": 1.30 },
+    { "month": "Jun", "rainfall_mm": 7.14, "rolling_avg_3m": 2.81 },
+    { "month": "Jul", "rainfall_mm": 14.95, "rolling_avg_3m": 7.45 },
+    { "month": "Aug", "rainfall_mm": 16.17, "rolling_avg_3m": 12.75 },
+    { "month": "Sep", "rainfall_mm": 14.07, "rolling_avg_3m": 15.06 },
+    { "month": "Oct", "rainfall_mm": 0.43, "rolling_avg_3m": 10.22 },
+    { "month": "Nov", "rainfall_mm": 0.00, "rolling_avg_3m": 4.83 },
+    { "month": "Dec", "rainfall_mm": 0.00, "rolling_avg_3m": 0.14 }
+  ],
+  "temperature_range": [
+    { "month": "Jan", "min_temp_c": 12.40, "mean_temp_c": 20.30, "max_temp_c": 28.52 },
+    { "month": "Feb", "min_temp_c": 17.13, "mean_temp_c": 24.38, "max_temp_c": 32.37 },
+    { "month": "Mar", "min_temp_c": 25.95, "mean_temp_c": 33.59, "max_temp_c": 42.62 },
+    { "month": "Apr", "min_temp_c": 25.15, "mean_temp_c": 33.02, "max_temp_c": 41.95 },
+    { "month": "May", "min_temp_c": 25.37, "mean_temp_c": 32.84, "max_temp_c": 42.16 },
+    { "month": "Jun", "min_temp_c": 23.91, "mean_temp_c": 27.46, "max_temp_c": 31.91 },
+    { "month": "Jul", "min_temp_c": 24.06, "mean_temp_c": 27.38, "max_temp_c": 31.91 },
+    { "month": "Aug", "min_temp_c": 24.18, "mean_temp_c": 27.88, "max_temp_c": 32.28 },
+    { "month": "Sep", "min_temp_c": 24.08, "mean_temp_c": 27.66, "max_temp_c": 32.40 },
+    { "month": "Oct", "min_temp_c": 16.80, "mean_temp_c": 24.31, "max_temp_c": 32.23 },
+    { "month": "Nov", "min_temp_c": 17.49, "mean_temp_c": 24.99, "max_temp_c": 32.77 },
+    { "month": "Dec", "min_temp_c": 13.99, "mean_temp_c": 21.37, "max_temp_c": 28.97 }
+  ],
+  "seasonal_weather_pattern": [
+    { "month": "Jan", "avg_rainfall_mm": 0.10, "avg_heavy_rain_days": 0.00 },
+    { "month": "Feb", "avg_rainfall_mm": 0.31, "avg_heavy_rain_days": 0.00 },
+    { "month": "Mar", "avg_rainfall_mm": 0.95, "avg_heavy_rain_days": 0.00 },
+    { "month": "Apr", "avg_rainfall_mm": 0.97, "avg_heavy_rain_days": 0.00 },
+    { "month": "May", "avg_rainfall_mm": 0.51, "avg_heavy_rain_days": 0.00 },
+    { "month": "Jun", "avg_rainfall_mm": 8.83, "avg_heavy_rain_days": 1.12 },
+    { "month": "Jul", "avg_rainfall_mm": 15.22, "avg_heavy_rain_days": 2.75 },
+    { "month": "Aug", "avg_rainfall_mm": 12.46, "avg_heavy_rain_days": 1.88 },
+    { "month": "Sep", "avg_rainfall_mm": 10.92, "avg_heavy_rain_days": 1.75 },
+    { "month": "Oct", "avg_rainfall_mm": 0.27, "avg_heavy_rain_days": 0.00 },
+    { "month": "Nov", "avg_rainfall_mm": 0.23, "avg_heavy_rain_days": 0.00 },
+    { "month": "Dec", "avg_rainfall_mm": 0.01, "avg_heavy_rain_days": 0.00 }
+  ]
+}
