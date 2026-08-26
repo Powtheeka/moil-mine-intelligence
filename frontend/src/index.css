@@ -552,6 +552,9 @@
     font-family: 'Inter', sans-serif !important;
     cursor: crosshair !important;
   }
+  .map-tiles-dark {
+    filter: brightness(0.6) invert(1) contrast(3) hue-rotate(200deg) saturate(0.3) brightness(0.7) !important;
+  }
   .leaflet-interactive {
     cursor: pointer !important;
   }
