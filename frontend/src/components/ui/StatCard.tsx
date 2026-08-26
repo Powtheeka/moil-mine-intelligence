@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react'
+import type { LucideIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { AnimatedNumber } from '@/components/ui/Motion'
 
@@ -12,7 +13,7 @@ interface StatCardProps {
   accent?: 'amber' | 'green' | 'red' | 'blue' | 'cyan' | 'default'
   className?: string
   loading?: boolean
-  icon?: React.ReactNode | React.ComponentType<{ size?: number; strokeWidth?: number; style?: React.CSSProperties }>
+  icon?: React.ReactNode | LucideIcon
   prominent?: boolean
   unavailable?: boolean
   enterDelay?: number  // ms stagger delay for entrance
@@ -85,7 +86,7 @@ function renderIcon(
     )
   }
   try {
-    const IconComp = icon as React.ComponentType<{ size?: number; strokeWidth?: number; style?: React.CSSProperties }>
+    const IconComp = icon as LucideIcon
     return (
       <span className="transition-transform duration-200 group-hover:scale-110 group-hover:rotate-3">
         <IconComp size={13} strokeWidth={1.8} style={{ color, opacity: 0.75 }} />
