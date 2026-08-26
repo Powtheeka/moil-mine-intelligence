@@ -6,81 +6,91 @@
 
 @layer base {
   :root {
-    /* ── OreCast-Mn Premium Design System ───────────────────────────────────── */
+    /* ── OreCast-Mn Design System — Industrial Intelligence Platform ────────── */
 
     /* shadcn/Tailwind compatibility tokens */
-    --background:   220 16% 10%;
-    --foreground:   220 10% 90%;
-    --card:         220 14% 12%;
-    --card-foreground: 220 10% 90%;
-    --popover:      220 14% 11%;
-    --popover-foreground: 220 10% 90%;
-    --primary:      38 85% 52%;
+    --background:   220 18% 9%;
+    --foreground:   220 10% 88%;
+    --card:         220 16% 11%;
+    --card-foreground: 220 10% 88%;
+    --popover:      220 16% 10%;
+    --popover-foreground: 220 10% 88%;
+    --primary:      38 82% 50%;
     --primary-foreground: 220 20% 8%;
-    --secondary:    220 12% 16%;
-    --secondary-foreground: 220 8% 65%;
-    --muted:        220 11% 14%;
-    --muted-foreground: 220 8% 46%;
-    --accent:       38 85% 52%;
+    --secondary:    220 12% 15%;
+    --secondary-foreground: 220 8% 62%;
+    --muted:        220 11% 13%;
+    --muted-foreground: 220 8% 44%;
+    --accent:       38 82% 50%;
     --accent-foreground: 220 20% 8%;
-    --destructive:  0 68% 58%;
-    --destructive-foreground: 220 10% 90%;
-    --border:       220 12% 17%;
-    --input:        220 11% 15%;
-    --ring:         38 85% 52%;
-    --radius: 0.3rem;
+    --destructive:  0 65% 55%;
+    --destructive-foreground: 220 10% 88%;
+    --border:       220 12% 16%;
+    --input:        220 11% 14%;
+    --ring:         38 82% 50%;
+    --radius: 0.25rem;
 
     /* ── Surface Scale — Premium dark neutral charcoal ──────────────────────── */
-    /* Warm graphite, NOT green. Based on neutral blue-grey charcoal */
-    --surface-0:    #0b0d11;   /* absolute base — near-black */
-    --surface-1:    #0f1218;   /* main canvas */
-    --surface-2:    #141720;   /* primary card surface */
-    --surface-3:    #191d28;   /* elevated card / hover */
-    --surface-4:    #1e2330;   /* pill / tag backgrounds */
-    --surface-glass: rgba(20, 23, 32, 0.92);
+    --surface-0:    #090c10;   /* absolute base — near-black */
+    --surface-1:    #0d1018;   /* main canvas */
+    --surface-2:    #111520;   /* primary card surface */
+    --surface-3:    #161b28;   /* elevated card / hover */
+    --surface-4:    #1c2230;   /* pill / tag backgrounds */
 
     /* ── Borders — precise, layered ─────────────────────────────────────────── */
-    --border-subtle:  rgba(255, 255, 255, 0.05);
-    --border-mid:     rgba(255, 255, 255, 0.08);
-    --border-strong:  rgba(255, 255, 255, 0.12);
-    --border-accent:  rgba(196, 130, 10, 0.3);
+    --border-subtle:  rgba(255, 255, 255, 0.045);
+    --border-mid:     rgba(255, 255, 255, 0.07);
+    --border-strong:  rgba(255, 255, 255, 0.11);
+    --border-accent:  rgba(196, 130, 10, 0.28);
+    --border-critical: rgba(224, 82, 82, 0.25);
+    --border-warn:    rgba(217, 119, 7, 0.25);
+    --border-ok:      rgba(34, 197, 94, 0.2);
 
     /* ── Primary accent — Manganese ore amber/gold ──────────────────────────── */
-    --amber:          #c4820a;   /* primary ore accent */
-    --amber-bright:   #e09612;   /* hover / highlighted */
-    --amber-light:    #f0b93a;   /* text on dark */
-    --amber-dim:      rgba(196, 130, 10, 0.12);
-    --amber-border:   rgba(196, 130, 10, 0.28);
+    --amber:          #b87a08;   /* primary ore accent — slightly deeper */
+    --amber-bright:   #d4900f;   /* hover / highlighted */
+    --amber-light:    #e8aa2e;   /* text on dark */
+    --amber-dim:      rgba(184, 122, 8, 0.1);
+    --amber-border:   rgba(184, 122, 8, 0.24);
 
     /* ── Status palette — restrained, purposeful ───────────────────────────── */
-    --status-critical:  #e05252;   /* deep red — critical alert */
-    --status-warning:   #d97707;   /* warm amber — caution */
-    --status-ok:        #22c55e;   /* green — operational OK */
-    --status-info:      #38bdf8;   /* sky blue — informational */
+    --status-critical:  #d94f4f;   /* deep red — critical alert */
+    --status-warning:   #cc700a;   /* warm amber — caution */
+    --status-ok:        #1db954;   /* green — operational OK */
+    --status-info:      #2fa8e0;   /* sky blue — informational */
 
     /* Status aliases */
-    --risk-high:        var(--status-critical);
+    --risk-critical:    var(--status-critical);
+    --risk-high:        #e07030;   /* orange-red */
     --risk-medium:      var(--status-warning);
     --risk-low:         var(--status-ok);
+    --risk-normal:      var(--text-muted);
 
     /* ── Data viz palette — coherent, premium ───────────────────────────────── */
-    --chart-actual:     #38bdf8;   /* sky blue — actual telemetry */
-    --chart-predicted:  #f0b93a;   /* warm gold — AI predicted */
-    --chart-target:     #6b7280;   /* neutral grey — target baseline */
-    --chart-shortfall:  #e05252;   /* warm red — shortfall */
-    --chart-reserve:    #34d399;   /* emerald — reserve/geology */
+    --chart-actual:     #2fa8e0;   /* calibrated blue — actual telemetry */
+    --chart-predicted:  #e8aa2e;   /* warm gold — AI predicted */
+    --chart-target:     #5c6878;   /* neutral steel — target baseline */
+    --chart-shortfall:  #d94f4f;   /* warm red — shortfall */
+    --chart-reserve:    #26c486;   /* emerald — reserve/geology */
 
     /* ── Typography ─────────────────────────────────────────────────────────── */
-    --text-primary:    #e8ecf4;   /* warm near-white */
-    --text-secondary:  #8b95a8;   /* mid-grey */
-    --text-muted:      #4e5a6e;   /* subtle muted */
-    --text-accent:     #f0b93a;   /* amber text */
-    --text-critical:   #e05252;
+    --text-primary:    #dce3ef;   /* warm near-white */
+    --text-secondary:  #7e8ea4;   /* mid-grey */
+    --text-muted:      #4a5668;   /* subtle muted */
+    --text-accent:     #e8aa2e;   /* amber text */
+    --text-critical:   #d94f4f;
 
     /* ── Shadow tokens ───────────────────────────────────────────────────────── */
-    --shadow-card:    0 1px 3px rgba(0,0,0,0.4), 0 4px 16px rgba(0,0,0,0.25);
-    --shadow-float:   0 8px 32px rgba(0,0,0,0.5), 0 2px 8px rgba(0,0,0,0.3);
-    --shadow-amber:   0 0 20px rgba(196, 130, 10, 0.15);
+    --shadow-card:    0 1px 2px rgba(0,0,0,0.5), 0 3px 10px rgba(0,0,0,0.3);
+    --shadow-float:   0 6px 24px rgba(0,0,0,0.55), 0 2px 6px rgba(0,0,0,0.4);
+
+    /* ── Spacing scale (reference tokens) ───────────────────────────────────── */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
   }
 
   * {
@@ -90,37 +100,37 @@
 
   html {
     scroll-behavior: smooth;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11", "ss01";
   }
 
   body {
     background-color: var(--surface-1);
     color: var(--text-primary);
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    font-size: 14px;
+    font-size: 13px;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    letter-spacing: -0.006em;
+    letter-spacing: -0.005em;
   }
 
-  /* ── Scrollbar ───────────────────────────────────────────────────────────────*/
+  /* ── Scrollbar ─────────────────────────────────────────────────────────────── */
   ::-webkit-scrollbar { width: 4px; height: 4px; }
   ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
-  ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.18); }
+  ::-webkit-scrollbar-thumb { background: var(--border-mid); border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--border-strong); }
 }
 
 @layer components {
   /* ═══════════════════════════════════════════════════════════════════════════
-     CARD SYSTEM — Premium layered surfaces
+     CARD SYSTEM — Industrial panel surfaces. No glows. Sharp authority.
   ═══════════════════════════════════════════════════════════════════════════ */
 
-  /* Base card */
+  /* Base card — minimal */
   .card-base {
     background-color: var(--surface-2);
     border: 1px solid var(--border-subtle);
-    border-radius: 6px;
+    border-radius: 4px;
     box-shadow: var(--shadow-card);
   }
 
@@ -128,43 +138,59 @@
   .card-panel {
     background-color: var(--surface-2);
     border: 1px solid var(--border-mid);
-    border-radius: 6px;
+    border-radius: 4px;
     box-shadow: var(--shadow-card);
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    transition: border-color 0.15s ease;
   }
   .card-panel:hover {
     border-color: var(--border-strong);
   }
 
-  /* Elevated / featured card */
-  .card-featured {
-    background: linear-gradient(145deg, var(--surface-3) 0%, var(--surface-2) 100%);
-    border: 1px solid var(--border-strong);
-    border-radius: 6px;
-    box-shadow: var(--shadow-float);
+  /* Metric card — for KPI/stat display. Flat, no shadow theatrics */
+  .card-metric {
+    background-color: var(--surface-2);
+    border: 1px solid var(--border-mid);
+    border-radius: 4px;
   }
 
   /* Inset / recessed panel — data tables, code areas */
   .card-inset {
     background-color: var(--surface-0);
     border: 1px solid var(--border-subtle);
+    border-radius: 3px;
+  }
+
+  /* Elevated — alert banners, featured items */
+  .card-elevated {
+    background-color: var(--surface-3);
+    border: 1px solid var(--border-strong);
     border-radius: 4px;
+    box-shadow: var(--shadow-float);
   }
 
   /* ═══════════════════════════════════════════════════════════════════════════
-     STAT / METRIC TYPOGRAPHY
+     TYPOGRAPHY SYSTEM — Precise hierarchy
   ═══════════════════════════════════════════════════════════════════════════ */
 
-  .stat-number {
-    font-size: 1.6rem;
+  /* Page title — one per page, 15px, primary */
+  .page-title {
+    font-size: 15px;
     font-weight: 700;
     color: var(--text-primary);
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -0.03em;
-    line-height: 1;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
   }
 
-  .stat-label {
+  /* Section header — major grouping within a page */
+  .section-header {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    letter-spacing: -0.01em;
+  }
+
+  /* Section title — compact label / group heading in sidebar, table headers */
+  .section-title {
     font-size: 10px;
     font-weight: 600;
     color: var(--text-muted);
@@ -172,91 +198,132 @@
     letter-spacing: 0.1em;
   }
 
-  .page-title {
-    font-size: 1.15rem;
+  /* Chart title — panel heading for charts and data cards */
+  .chart-title {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-primary);
+    letter-spacing: 0.005em;
+  }
+
+  /* Metric — the dominant number in KPI cards */
+  .stat-number {
+    font-size: 1.5rem;
     font-weight: 700;
     color: var(--text-primary);
-    letter-spacing: -0.02em;
-    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+    line-height: 1;
   }
 
-  .section-title {
+  /* Supporting label beneath metric */
+  .stat-label {
     font-size: 10px;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--text-muted);
     text-transform: uppercase;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.09em;
+  }
+
+  /* Mono coordinates / IDs */
+  .font-coord {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
   }
 
   /* ═══════════════════════════════════════════════════════════════════════════
-     RISK BADGES
+     RISK BADGES — Label + semantic color. Not color-only.
   ═══════════════════════════════════════════════════════════════════════════ */
 
-  .badge-risk-high {
-    @apply inline-flex items-center gap-1 px-2 py-0.5 text-xs font-semibold;
-    background: rgba(224, 82, 82, 0.1);
-    color: #e05252;
-    border: 1px solid rgba(224, 82, 82, 0.22);
-    border-radius: 4px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+  .badge-base {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    border-radius: 3px;
     font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    border-width: 1px;
+    border-style: solid;
+    line-height: 1.5;
+  }
+
+  .badge-risk-critical {
+    @apply badge-base;
+    background: rgba(217, 79, 79, 0.09);
+    color: #e05858;
+    border-color: var(--border-critical);
+  }
+  .badge-risk-high {
+    @apply badge-base;
+    background: rgba(224, 112, 48, 0.09);
+    color: #e07030;
+    border-color: rgba(224, 112, 48, 0.25);
   }
   .badge-risk-medium {
-    @apply inline-flex items-center gap-1 px-2 py-0.5 text-xs font-semibold;
-    background: rgba(217, 119, 7, 0.1);
-    color: #d97707;
-    border: 1px solid rgba(217, 119, 7, 0.22);
-    border-radius: 4px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    font-size: 10px;
+    @apply badge-base;
+    background: rgba(204, 112, 10, 0.09);
+    color: #cc700a;
+    border-color: var(--border-warn);
   }
   .badge-risk-low {
-    @apply inline-flex items-center gap-1 px-2 py-0.5 text-xs font-semibold;
-    background: rgba(34, 197, 94, 0.08);
-    color: #22c55e;
-    border: 1px solid rgba(34, 197, 94, 0.2);
-    border-radius: 4px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    font-size: 10px;
+    @apply badge-base;
+    background: rgba(29, 185, 84, 0.08);
+    color: #1db954;
+    border-color: var(--border-ok);
+  }
+  .badge-risk-normal {
+    @apply badge-base;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-secondary);
+    border-color: var(--border-mid);
   }
 
   /* ═══════════════════════════════════════════════════════════════════════════
-     NAVIGATION
+     NAVIGATION RAIL — Enterprise sidebar navigation
   ═══════════════════════════════════════════════════════════════════════════ */
 
   .nav-item {
     display: flex;
     align-items: center;
     gap: 9px;
-    padding: 7px 10px;
-    border-radius: 5px;
-    font-size: 13px;
+    padding: 6px 10px;
+    border-radius: 3px;
+    font-size: 12.5px;
+    font-weight: 400;
     color: var(--text-muted);
     transition: color 0.12s ease, background 0.12s ease;
     cursor: pointer;
     border-left: 2px solid transparent;
     margin-left: -2px;
+    letter-spacing: -0.005em;
   }
   .nav-item:hover {
     color: var(--text-secondary);
-    background: var(--surface-3);
+    background: rgba(255,255,255,0.04);
   }
   .nav-item.active {
     color: var(--text-primary);
-    background: var(--surface-3);
+    background: rgba(255,255,255,0.05);
     border-left-color: var(--amber);
+    font-weight: 500;
+  }
+  .nav-item.active svg {
+    opacity: 1;
   }
 
   /* ═══════════════════════════════════════════════════════════════════════════
-     FILTER PILLS & BUTTONS
+     FILTER / CONTROL SYSTEM
   ═══════════════════════════════════════════════════════════════════════════ */
 
+  /* Period / filter pill */
   .filter-pill {
-    padding: 4px 11px;
-    border-radius: 5px;
+    padding: 3px 10px;
+    border-radius: 3px;
     font-size: 11px;
     font-weight: 500;
     border: 1px solid var(--border-mid);
@@ -264,6 +331,8 @@
     background: transparent;
     cursor: pointer;
     transition: all 0.12s ease;
+    letter-spacing: -0.01em;
+    line-height: 1.6;
   }
   .filter-pill:hover {
     border-color: var(--border-strong);
@@ -274,14 +343,56 @@
     background: var(--amber-dim);
     border-color: var(--amber-border);
     color: var(--amber-light);
+    font-weight: 600;
   }
+  .filter-pill:focus-visible {
+    outline: 1.5px solid var(--amber);
+    outline-offset: 1px;
+  }
+
+  /* Select dropdown */
+  .filter-select {
+    padding: 4px 10px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 500;
+    border: 1px solid var(--border-mid);
+    color: var(--text-primary);
+    background: var(--surface-2);
+    cursor: pointer;
+    transition: border-color 0.12s ease;
+    appearance: none;
+    font-family: inherit;
+    letter-spacing: -0.01em;
+  }
+  .filter-select:hover { border-color: var(--border-strong); }
+  .filter-select:focus { outline: 1.5px solid var(--amber); outline-offset: 1px; border-color: var(--amber-border); }
+
+  /* Ghost / small action button */
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: transparent;
+    border: 1px solid var(--border-mid);
+    cursor: pointer;
+    transition: all 0.12s ease;
+    font-family: inherit;
+  }
+  .btn-ghost:hover { color: var(--text-primary); background: var(--surface-3); border-color: var(--border-strong); }
+  .btn-ghost:focus-visible { outline: 1.5px solid var(--amber); outline-offset: 1px; }
 
   /* ═══════════════════════════════════════════════════════════════════════════
      PROGRESS BAR
   ═══════════════════════════════════════════════════════════════════════════ */
 
   .progress-track {
-    height: 3px;
+    height: 2px;
     background: var(--surface-4);
     border-radius: 999px;
     overflow: hidden;
@@ -293,12 +404,75 @@
   }
 
   /* ═══════════════════════════════════════════════════════════════════════════
+     DATA STATES — Loading / Error / Empty
+  ═══════════════════════════════════════════════════════════════════════════ */
+
+  .state-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 48px 24px;
+  }
+
+  .state-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .state-message {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-align: center;
+    letter-spacing: -0.01em;
+  }
+
+  .state-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-align: center;
+    letter-spacing: -0.02em;
+  }
+
+  /* Inline loading bar */
+  @keyframes loading-bar {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(400%); }
+  }
+  .loading-bar-track {
+    height: 1.5px;
+    background: var(--surface-4);
+    border-radius: 999px;
+    overflow: hidden;
+    width: 120px;
+  }
+  .loading-bar-fill {
+    height: 100%;
+    width: 30%;
+    background: var(--amber);
+    border-radius: 999px;
+    animation: loading-bar 1.4s ease-in-out infinite;
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════════════
      RECHARTS OVERRIDES
   ═══════════════════════════════════════════════════════════════════════════ */
 
   .recharts-tooltip-wrapper { @apply !z-50; }
   .recharts-cartesian-grid line { stroke: var(--border-subtle) !important; }
-  .recharts-legend-item-text { color: var(--text-muted) !important; }
+  .recharts-legend-item-text {
+    color: var(--text-muted) !important;
+    font-size: 10px !important;
+  }
+  .recharts-text { font-family: 'Inter', sans-serif !important; }
+  .recharts-cartesian-axis-tick-value { fill: var(--text-muted) !important; font-size: 10px !important; }
+  .recharts-default-legend { padding-top: 4px !important; }
 
   /* ═══════════════════════════════════════════════════════════════════════════
      LEAFLET OVERRIDES
@@ -309,14 +483,25 @@
     font-family: 'Inter', sans-serif !important;
   }
   .leaflet-control-attribution {
-    background: rgba(11, 13, 17, 0.88) !important;
+    background: rgba(9, 12, 16, 0.88) !important;
     color: var(--text-muted) !important;
-    font-size: 10px !important;
+    font-size: 9px !important;
+    letter-spacing: 0.02em !important;
+  }
+  .leaflet-control-zoom {
+    border: 1px solid var(--border-mid) !important;
+    border-radius: 3px !important;
+    overflow: hidden;
+    box-shadow: var(--shadow-card) !important;
   }
   .leaflet-control-zoom a {
     background: var(--surface-2) !important;
     color: var(--text-secondary) !important;
     border-color: var(--border-mid) !important;
+    font-size: 14px !important;
+    line-height: 26px !important;
+    width: 26px !important;
+    height: 26px !important;
   }
   .leaflet-control-zoom a:hover {
     background: var(--surface-3) !important;
@@ -326,11 +511,17 @@
     background: var(--surface-2) !important;
     border: 1px solid var(--border-strong) !important;
     color: var(--text-primary) !important;
-    border-radius: 8px !important;
+    border-radius: 4px !important;
     box-shadow: var(--shadow-float) !important;
   }
   .leaflet-popup-tip { background: var(--surface-2) !important; }
-  .leaflet-popup-close-button { color: var(--text-muted) !important; }
+  .leaflet-popup-close-button {
+    color: var(--text-muted) !important;
+    font-size: 14px !important;
+    top: 6px !important;
+    right: 8px !important;
+  }
+  .leaflet-popup-close-button:hover { color: var(--text-primary) !important; }
 }
 
 @layer utilities {
@@ -359,6 +550,11 @@
   .border-amber   { border-color: var(--amber-border); }
 
   /* ── Accent stripe ─────────────────────────────────────────────────────── */
+  .accent-stripe-left {
+    border-left: 2px solid var(--amber);
+    padding-left: 10px;
+  }
+  /* Legacy */
   .accent-stripe {
     border-left: 2px solid var(--amber);
     padding-left: 10px;
@@ -371,54 +567,39 @@
     background: var(--amber);
     flex-shrink: 0;
   }
-
-  /* ── Font utility ──────────────────────────────────────────────────────── */
-  .font-coord {
-    font-family: 'JetBrains Mono', 'Fira Code', monospace;
-    font-size: 10px;
-    color: var(--text-muted);
-    letter-spacing: 0.04em;
+  .status-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
   }
 
   /* ── Animations ────────────────────────────────────────────────────────── */
   .animate-fade-in   { animation: fade-in 0.2s ease-out; }
-  .animate-slide-up  { animation: slide-up 0.25s ease-out; }
+  .animate-slide-up  { animation: slide-up 0.22s ease-out; }
   .animate-pulse-slow { animation: pulse-slow 3s ease-in-out infinite; }
-  .animate-pulse-status { animation: pulse-status 2.5s ease-in-out infinite; }
+  .animate-pulse-status { animation: pulse-status 3s ease-in-out infinite; }
 
   @keyframes fade-in {
     from { opacity: 0; }
     to   { opacity: 1; }
   }
   @keyframes slide-up {
-    from { opacity: 0; transform: translateY(6px); }
+    from { opacity: 0; transform: translateY(5px); }
     to   { opacity: 1; transform: translateY(0); }
   }
   @keyframes pulse-slow {
     0%, 100% { opacity: 1; }
-    50%       { opacity: 0.4; }
+    50%       { opacity: 0.45; }
   }
   @keyframes pulse-status {
-    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.35); }
-    50%       { opacity: 0.8; box-shadow: 0 0 0 4px rgba(34, 197, 94, 0); }
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.5; }
   }
-
-  /* ── Subtle grid overlay for map/data areas ────────────────────────────── */
-  .bg-grid-subtle {
-    background-image:
-      linear-gradient(var(--border-subtle) 1px, transparent 1px),
-      linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px);
-    background-size: 24px 24px;
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
   }
-
-  /* ── OreCast-Mn gradient accent strip ─────────────────────────────────── */
-  .bg-ore-gradient {
-    background: linear-gradient(135deg,
-      rgba(196, 130, 10, 0.06) 0%,
-      transparent 50%,
-      rgba(56, 189, 248, 0.03) 100%
-    );
-  }
+  .animate-spin-slow { animation: spin-slow 1.4s linear infinite; }
 
   /* ── Divider ───────────────────────────────────────────────────────────── */
   .divider-strata {
@@ -426,15 +607,50 @@
     background: linear-gradient(
       to right,
       transparent,
-      var(--border-mid) 15%,
-      var(--border-strong) 50%,
-      var(--border-mid) 85%,
+      var(--border-subtle) 20%,
+      var(--border-mid) 50%,
+      var(--border-subtle) 80%,
       transparent
     );
   }
+  .divider-h {
+    height: 1px;
+    background: var(--border-subtle);
+  }
 
-  /* ── Status dot ────────────────────────────────────────────────────────── */
+  /* ── Status dot colors ─────────────────────────────────────────────────── */
   .status-online  { background: var(--status-ok); }
   .status-warning { background: var(--status-warning); }
   .status-error   { background: var(--status-critical); }
+
+  /* ── Data unavailable ──────────────────────────────────────────────────── */
+  .value-unavailable {
+    color: var(--text-muted);
+    font-style: normal;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── Tab strip ─────────────────────────────────────────────────────────── */
+  .tab-strip {
+    display: flex;
+    border-bottom: 1px solid var(--border-subtle);
+    gap: 0;
+  }
+  .tab-item {
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color 0.12s ease, border-color 0.12s ease;
+    letter-spacing: -0.01em;
+  }
+  .tab-item:hover { color: var(--text-secondary); }
+  .tab-item.active {
+    color: var(--text-primary);
+    border-bottom-color: var(--amber);
+    font-weight: 600;
+  }
 }

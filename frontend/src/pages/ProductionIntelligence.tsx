@@ -130,28 +130,29 @@ function ChartTip({
   if (!active || !payload?.length) return null
   return (
     <div
-      className="text-xs shadow-2xl"
       style={{
         background: 'var(--surface-2)',
         border: '1px solid var(--border-strong)',
-        borderRadius: '6px',
-        padding: '10px 14px',
+        borderRadius: '3px',
+        padding: '8px 12px',
         minWidth: '190px',
+        fontSize: '11px',
+        boxShadow: 'var(--shadow-float)',
       }}
     >
-      <div className="font-semibold mb-2" style={{ color: 'var(--text-primary)', fontSize: '11px' }}>
+      <div style={{ fontWeight: 600, marginBottom: '6px', color: 'var(--text-primary)', fontSize: '10px', letterSpacing: '0.02em', textTransform: 'uppercase' }}>
         {label}
       </div>
       {payload.map(p => (
-        <div key={p.name} className="flex items-center justify-between gap-5 py-0.5">
-          <span className="flex items-center gap-1.5" style={{ color: 'var(--text-muted)' }}>
-            <span style={{ color: p.color }}>●</span> {p.name}
+        <div key={p.name} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px', padding: '2px 0' }}>
+          <span style={{ display: 'flex', alignItems: 'center', gap: '5px', color: 'var(--text-muted)' }}>
+            <span style={{ width: 6, height: 6, borderRadius: '50%', background: p.color, flexShrink: 0, display: 'inline-block' }} />
+            {p.name}
           </span>
-          <span className="tabular-nums font-semibold" style={{ color: 'var(--text-primary)' }}>
+          <span style={{ fontVariantNumeric: 'tabular-nums', fontWeight: 500, color: 'var(--text-primary)' }}>
             {typeof p.value === 'number'
-              ? p.value.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-              : p.value}{' '}
-            t
+              ? p.value.toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 0 })
+              : p.value}{' t'}
           </span>
         </div>
       ))}
@@ -309,14 +310,14 @@ export function ProductionIntelligence() {
       </div>
 
       {/* ── Filters & Timeline Navigation Toolbar ────────────────────────────── */}
-      <div className="space-y-2.5">
+      <div className="space-y-2">
         {/* Region & Scenario Filters */}
         <div
-          className="p-3 rounded-lg flex flex-wrap gap-4 items-center"
-          style={{ background: 'var(--surface-2)', border: '1px solid var(--border-subtle)' }}
+          className="flex flex-wrap gap-3 items-center px-3 py-2"
+          style={{ background: 'var(--surface-2)', border: '1px solid var(--border-mid)', borderRadius: '3px' }}
         >
           <div className="flex items-center gap-2">
-            <span className="section-title">Region</span>
+            <span className="section-title" style={{ flexShrink: 0 }}>Region</span>
             <div className="flex gap-1">
               {(['All', 'Balaghat', 'Bhandara'] as Region[]).map(r => (
                 <button
@@ -329,9 +330,9 @@ export function ProductionIntelligence() {
               ))}
             </div>
           </div>
-          <div className="h-4" style={{ width: '1px', background: 'var(--border-mid)' }} />
+          <div style={{ width: '1px', height: '14px', background: 'var(--border-mid)', flexShrink: 0 }} />
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="section-title">Scenario</span>
+            <span className="section-title" style={{ flexShrink: 0 }}>Scenario</span>
             <div className="flex gap-1 flex-wrap">
               {Object.keys(SCENARIO_GROUPS).map(g => (
                 <button
@@ -346,76 +347,82 @@ export function ProductionIntelligence() {
           </div>
         </div>
 
-        {/* Chronological Timeline Window Selector */}
+        {/* Timeline Period Selector */}
         <div
-          className="p-2.5 rounded-lg flex flex-wrap items-center justify-between gap-3"
-          style={{ background: 'var(--surface-1)', border: '1px solid var(--border-mid)' }}
+          className="flex flex-wrap items-center justify-between gap-2 px-3 py-2"
+          style={{ background: 'var(--surface-1)', border: '1px solid var(--border-mid)', borderRadius: '3px' }}
         >
           <div className="flex items-center gap-2">
-            <Calendar size={14} className="text-amber-400" />
-            <span className="section-title">Timeline Window:</span>
+            <Calendar size={11} style={{ color: 'var(--amber)', flexShrink: 0 }} />
+            <span className="section-title">Period</span>
             <span
-              className="font-bold text-xs px-2.5 py-0.5 rounded"
               style={{
-                background: 'rgba(245, 158, 11, 0.15)',
+                fontSize: '11px',
+                fontWeight: 600,
+                padding: '2px 8px',
+                borderRadius: '3px',
+                background: 'var(--amber-dim)',
                 color: 'var(--amber-light)',
-                border: '1px solid rgba(245, 158, 11, 0.4)',
+                border: '1px solid var(--amber-border)',
+                letterSpacing: '-0.01em',
               }}
             >
               {currentPeriod.label}
             </span>
           </div>
 
-          <div className="flex items-center gap-2 flex-wrap">
-            {/* Previous / Next buttons */}
-            <div className="flex items-center gap-1">
-              <button
-                onClick={() => setSelectedPeriodIndex(Math.max(0, selectedPeriodIndex - 1))}
-                disabled={selectedPeriodIndex === 0}
-                className="flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded border transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
-                style={{
-                  background: 'var(--surface-3)',
-                  borderColor: 'var(--border-strong)',
-                  color: selectedPeriodIndex === 0 ? 'var(--text-muted)' : 'var(--text-primary)',
-                }}
-              >
-                <ChevronLeft size={13} /> Previous
-              </button>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setSelectedPeriodIndex(Math.max(0, selectedPeriodIndex - 1))}
+              disabled={selectedPeriodIndex === 0}
+              className="btn-ghost"
+              style={{
+                opacity: selectedPeriodIndex === 0 ? 0.4 : 1,
+                cursor: selectedPeriodIndex === 0 ? 'not-allowed' : 'pointer',
+              }}
+            >
+              <ChevronLeft size={11} /> Prev
+            </button>
 
-              <button
-                onClick={() => setSelectedPeriodIndex(Math.min(TIMELINE_PERIODS.length - 1, selectedPeriodIndex + 1))}
-                disabled={selectedPeriodIndex === TIMELINE_PERIODS.length - 1}
-                className="flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded border transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
-                style={{
-                  background: 'var(--surface-3)',
-                  borderColor: 'var(--border-strong)',
-                  color: selectedPeriodIndex === TIMELINE_PERIODS.length - 1 ? 'var(--text-muted)' : 'var(--text-primary)',
-                }}
-              >
-                Next <ChevronRight size={13} />
-              </button>
-            </div>
-
-            {/* Quick 12-Month Period Buttons */}
             <div
-              className="flex items-center gap-1 p-0.5 rounded"
-              style={{ background: 'var(--surface-2)', border: '1px solid var(--border-subtle)' }}
+              className="flex items-center gap-0.5 p-0.5"
+              style={{ background: 'var(--surface-2)', border: '1px solid var(--border-subtle)', borderRadius: '3px' }}
             >
               {TIMELINE_PERIODS.map((p, idx) => (
                 <button
                   key={p.id}
                   onClick={() => setSelectedPeriodIndex(idx)}
-                  className="px-2.5 py-1 text-[11px] font-medium rounded transition-all cursor-pointer"
                   style={{
+                    padding: '3px 8px',
+                    borderRadius: '2px',
+                    fontSize: '10.5px',
+                    fontWeight: selectedPeriodIndex === idx ? 600 : 400,
                     background: selectedPeriodIndex === idx ? 'var(--amber)' : 'transparent',
-                    color: selectedPeriodIndex === idx ? '#000000' : 'var(--text-secondary)',
-                    fontWeight: selectedPeriodIndex === idx ? 700 : 500,
+                    color: selectedPeriodIndex === idx ? 'var(--surface-0)' : 'var(--text-secondary)',
+                    border: 'none',
+                    cursor: 'pointer',
+                    transition: 'all 0.12s ease',
+                    letterSpacing: '-0.01em',
+                    fontFamily: 'inherit',
+                    lineHeight: 1.5,
                   }}
                 >
-                  {p.shortLabel}
+                  {p.id}
                 </button>
               ))}
             </div>
+
+            <button
+              onClick={() => setSelectedPeriodIndex(Math.min(TIMELINE_PERIODS.length - 1, selectedPeriodIndex + 1))}
+              disabled={selectedPeriodIndex === TIMELINE_PERIODS.length - 1}
+              className="btn-ghost"
+              style={{
+                opacity: selectedPeriodIndex === TIMELINE_PERIODS.length - 1 ? 0.4 : 1,
+                cursor: selectedPeriodIndex === TIMELINE_PERIODS.length - 1 ? 'not-allowed' : 'pointer',
+              }}
+            >
+              Next <ChevronRight size={11} />
+            </button>
           </div>
         </div>
       </div>
@@ -459,55 +466,56 @@ export function ProductionIntelligence() {
       {/* ── CHART 1: Main Historical Production Trend (12-Month Window) ────── */}
       <ChartContainer
         title="Actual vs AI-Predicted vs Target Production"
-        subtitle={`Monthly historical data (${currentPeriod.shortLabel}) · ${region} · ${scenarioGroup} · tonnes`}
+        subtitle={`Monthly historical · ${currentPeriod.shortLabel} · ${region} · ${scenarioGroup} · tonnes`}
         height="h-72"
       >
         <ResponsiveContainer width="100%" height="100%">
-          <ComposedChart data={productionTrendData} margin={{ top: 12, right: 20, left: 0, bottom: 0 }}>
-            <CartesianGrid strokeDasharray="0" stroke="var(--border-subtle)" vertical={false} />
+          <ComposedChart data={productionTrendData} margin={{ top: 8, right: 16, left: 0, bottom: 0 }}>
+            <CartesianGrid strokeDasharray="2 4" stroke="var(--border-subtle)" vertical={false} />
             <XAxis
               dataKey="label"
-              tick={{ fill: 'var(--text-muted)', fontSize: 10 }}
+              tick={{ fill: 'var(--text-muted)', fontSize: 9.5, fontFamily: 'Inter' }}
               axisLine={false}
               tickLine={false}
             />
             <YAxis
-              tick={{ fill: 'var(--text-muted)', fontSize: 10 }}
+              tick={{ fill: 'var(--text-muted)', fontSize: 9.5, fontFamily: 'Inter' }}
               axisLine={false}
               tickLine={false}
-              tickFormatter={v => `${(v / 1000).toFixed(0)}k t`}
+              tickFormatter={v => `${(v / 1000).toFixed(0)}k`}
               domain={[(dataMin: number) => Math.floor((dataMin - 4000) / 5000) * 5000, (dataMax: number) => Math.ceil((dataMax + 4000) / 5000) * 5000]}
+              width={36}
             />
             <Tooltip content={<ChartTip />} />
             <Legend
-              wrapperStyle={{ fontSize: 11, color: 'var(--text-muted)', paddingTop: '10px' }}
+              wrapperStyle={{ fontSize: 10, paddingTop: '8px', fontFamily: 'Inter' }}
               iconType="circle"
-              iconSize={8}
+              iconSize={7}
             />
             <Bar
               dataKey="actual"
-              name="Actual Production"
+              name="Actual"
               fill="var(--chart-actual)"
-              fillOpacity={0.8}
-              radius={[3, 3, 0, 0]}
-              maxBarSize={26}
+              fillOpacity={0.75}
+              radius={[2, 2, 0, 0]}
+              maxBarSize={22}
             />
             <Line
               type="monotone"
               dataKey="predicted"
-              name="AI Predicted Production"
+              name="AI Predicted"
               stroke="var(--chart-predicted)"
-              strokeWidth={2.5}
-              dot={{ r: 3.5, fill: 'var(--chart-predicted)' }}
-              activeDot={{ r: 5 }}
+              strokeWidth={2}
+              dot={{ r: 3, fill: 'var(--chart-predicted)', strokeWidth: 0 }}
+              activeDot={{ r: 4, strokeWidth: 0, fill: 'var(--chart-predicted)' }}
             />
             <Line
               type="monotone"
               dataKey="target"
-              name="Monthly Target"
-              stroke="var(--text-muted)"
-              strokeWidth={1.75}
-              strokeDasharray="4 3"
+              name="Target"
+              stroke="var(--chart-target)"
+              strokeWidth={1.25}
+              strokeDasharray="3 4"
               dot={false}
             />
           </ComposedChart>
@@ -519,14 +527,24 @@ export function ProductionIntelligence() {
         {/* CHART 2: Future Shortfall Forecast */}
         <ChartContainer
           title="Future Shortfall Forecast"
-          subtitle={`6-Month Forward Projection (${currentPeriod.forecastPeriodLabel}) · ${region} · ${scenarioGroup} · tonnes`}
+          subtitle={`6-Month forward projection · ${currentPeriod.forecastPeriodLabel} · ${region} · ${scenarioGroup}`}
           height="h-64"
-          accent="var(--status-critical)"
-          action={
-            <div className="flex items-center gap-1 text-[11px] px-2 py-0.5 rounded" style={{ background: 'var(--surface-3)', border: '1px solid var(--border-subtle)', color: 'var(--amber-light)' }}>
-              <Calendar size={11} />
-              <span>{currentPeriod.forecastPeriodLabel}</span>
-            </div>
+          badge={
+            <span
+              style={{
+                fontSize: '9px',
+                fontWeight: 700,
+                padding: '2px 7px',
+                borderRadius: '3px',
+                background: 'rgba(217,79,79,0.08)',
+                color: 'var(--status-critical)',
+                border: '1px solid rgba(217,79,79,0.2)',
+                letterSpacing: '0.07em',
+                textTransform: 'uppercase' as const,
+              }}
+            >
+              Forecast
+            </span>
           }
         >
           <ResponsiveContainer width="100%" height="100%">
@@ -629,28 +647,28 @@ export function ProductionIntelligence() {
 
       {/* ── Model metrics card ───────────────────────────────────────────────── */}
       <div className="card-panel p-4">
-        <div className="flex items-center gap-2 mb-4">
-          <Cpu size={13} style={{ color: 'var(--amber)' }} />
-          <span className="section-title">CatBoostRegressor — Production Forecast Model</span>
+        <div className="flex items-center gap-2 mb-3">
+          <Cpu size={11} strokeWidth={1.75} style={{ color: 'var(--amber)', flexShrink: 0 }} />
+          <span className="section-header">CatBoostRegressor — Production Forecast Model</span>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
           {[
-            { label: 'Algorithm',        val: 'CatBoost',                color: undefined },
-            { label: 'R² Score',         val: '0.9831',                  color: 'var(--status-ok)' },
-            { label: 'MAE',              val: '968.69 t',                color: 'var(--amber-light)' },
-            { label: 'RMSE',             val: '1,282.64 t',              color: 'var(--amber-light)' },
-            { label: 'Training Span',    val: 'Apr 2018 – Mar 2023',     color: undefined },
-            { label: 'Forecast Period',  val: currentPeriod.shortLabel,  color: 'var(--amber-light)' },
+            { label: 'Algorithm',        val: 'CatBoost',               color: undefined },
+            { label: 'R² Score',         val: '0.9831',                 color: 'var(--status-ok)' },
+            { label: 'MAE',              val: '968.69 t',               color: 'var(--amber-light)' },
+            { label: 'RMSE',             val: '1,282.64 t',             color: 'var(--amber-light)' },
+            { label: 'Training Span',    val: 'Apr 2018 – Mar 2023',    color: undefined },
+            { label: 'Forecast Period',  val: currentPeriod.shortLabel, color: 'var(--amber-light)' },
           ].map(({ label, val, color }) => (
             <div
               key={label}
-              className="p-3 rounded-md"
-              style={{ background: 'var(--surface-3)', border: '1px solid var(--border-subtle)' }}
+              className="p-2.5"
+              style={{ background: 'var(--surface-3)', border: '1px solid var(--border-subtle)', borderRadius: '3px' }}
             >
-              <div className="stat-label mb-1.5">{label}</div>
+              <div className="stat-label mb-1">{label}</div>
               <div
-                className="text-sm font-semibold tabular-nums"
-                style={{ color: color ?? 'var(--text-primary)' }}
+                className="font-semibold tabular-nums"
+                style={{ fontSize: '12px', color: color ?? 'var(--text-primary)', letterSpacing: '-0.01em' }}
               >
                 {val}
               </div>

@@ -8,11 +8,11 @@ import {
 import { formatTonnes } from '@/lib/utils'
 import { useDashboard } from '@/context/DashboardContext'
 import {
-  RefreshCcw, Sparkles, Check, Sliders, PlayCircle, Target,
+  RefreshCcw, Sparkles, Check,
 } from 'lucide-react'
 import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer,
-  CartesianGrid, ReferenceLine, Cell, Legend,
+  CartesianGrid, ReferenceLine, Cell,
 } from 'recharts'
 
 export function WhatIfSimulator() {
@@ -95,58 +95,58 @@ export function WhatIfSimulator() {
   ]
 
   return (
-    <div className="space-y-5 animate-fade-in">
+    <div className="space-y-4 animate-fade-in">
       {/* ── Header ────────────────────────────────────────────────────────── */}
       <div className="flex items-start justify-between gap-4">
         <div>
           <h1 className="page-title">What-If Scenario Simulator</h1>
-          <p className="text-xs mt-0.5" style={{ color: 'var(--text-muted)' }}>
+          <p className="mt-1" style={{ fontSize: '11px', color: 'var(--text-muted)', letterSpacing: '-0.005em' }}>
             Real-time interactive decision testing · MOIL production engine simulation · Constraint solver
-            {region !== 'All' && <span style={{ color: 'var(--amber)', marginLeft: 6 }}>· {region}</span>}
-            {scenario !== 'Normal' && <span style={{ color: 'var(--amber-light)', marginLeft: 6 }}>· {scenario}</span>}
+            {region !== 'All' && <span style={{ color: 'var(--amber-light)', marginLeft: 6 }}>· {region}</span>}
+            {scenario !== 'Normal' && <span style={{ color: 'var(--chart-actual)', marginLeft: 6 }}>· {scenario}</span>}
           </p>
         </div>
         <div className="flex items-center gap-2">
           <button
             onClick={resetSimulation}
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-medium transition-colors"
+            className="flex items-center gap-1.5 px-2.5 py-1 rounded-sm text-xs font-medium transition-colors cursor-pointer"
             style={{
               background: 'var(--surface-2)',
               border: '1px solid var(--border-mid)',
               color: 'var(--text-secondary)',
             }}
           >
-            <RefreshCcw size={12} /> Reset Defaults
+            <RefreshCcw size={11} /> Reset Defaults
           </button>
           <RiskBadge level={currentRisk} />
         </div>
       </div>
 
       {/* ── Main Simulator Grid ────────────────────────────────────────────── */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
         {/* Controls Column (5 cols) */}
-        <div className="lg:col-span-5 space-y-4">
+        <div className="lg:col-span-5 space-y-3">
           {/* Environmental & Operational Inputs */}
-          <div className="card-panel p-4 space-y-4">
+          <div className="card-panel p-4 space-y-3.5">
             <SectionHeader title="Operational Inputs" subtitle="Modify parameters to observe impact" />
 
             {/* 1. Rainfall */}
             <div>
               <div className="flex justify-between text-xs mb-1.5">
-                <span style={{ color: 'var(--text-muted)' }}>Rainfall Intensity</span>
-                <span className="font-semibold" style={{ color: 'var(--text-primary)' }}>
+                <span className="section-title">Rainfall Intensity</span>
+                <span className="font-semibold tabular-nums" style={{ fontSize: '11px', color: 'var(--text-primary)' }}>
                   {rainfall} ({rainfall === 'HIGH' ? '-5,040 t' : rainfall === 'MEDIUM' ? '-2,160 t' : '0 t'})
                 </span>
               </div>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-3 gap-1.5">
                 {(['LOW', 'MEDIUM', 'HIGH'] as const).map(lvl => (
                   <button
                     key={lvl}
                     onClick={() => setRainfall(lvl)}
-                    className="py-1.5 text-xs font-medium rounded transition-colors"
+                    className="py-1.5 text-xs font-medium rounded-sm transition-colors cursor-pointer"
                     style={{
                       background: rainfall === lvl ? 'var(--amber-dim)' : 'var(--surface-3)',
-                      border: rainfall === lvl ? '1px solid var(--amber-border)' : '1px solid var(--border-subtle)',
+                      border: rainfall === lvl ? '1px solid var(--amber)' : '1px solid var(--border-subtle)',
                       color: rainfall === lvl ? 'var(--amber-light)' : 'var(--text-muted)',
                       fontWeight: rainfall === lvl ? 600 : 500,
                     }}
@@ -160,8 +160,8 @@ export function WhatIfSimulator() {
             {/* 2. Downtime Slider */}
             <div>
               <div className="flex justify-between text-xs mb-1">
-                <span style={{ color: 'var(--text-muted)' }}>Equipment Downtime</span>
-                <span className="font-coord font-semibold" style={{ color: 'var(--amber-light)' }}>
+                <span className="section-title">Equipment Downtime</span>
+                <span className="font-coord font-semibold" style={{ fontSize: '11px', color: 'var(--amber-light)' }}>
                   {downtime} hrs (-{(downtime * 504).toLocaleString('en-IN')} t)
                 </span>
               </div>
@@ -172,10 +172,10 @@ export function WhatIfSimulator() {
                 step="1"
                 value={downtime}
                 onChange={e => setDowntime(Number(e.target.value))}
-                className="w-full accent-amber-500 h-1.5 rounded-lg cursor-pointer"
+                className="w-full accent-amber-500 h-1.5 rounded-sm cursor-pointer"
                 style={{ background: 'var(--surface-4)' }}
               />
-              <div className="flex justify-between text-[10px] mt-1" style={{ color: 'var(--text-muted)' }}>
+              <div className="flex justify-between font-coord mt-1" style={{ fontSize: '9.5px', color: 'var(--text-muted)' }}>
                 <span>0h (Ideal)</span>
                 <span>5h (Safe limit)</span>
                 <span>15h (Critical)</span>
@@ -185,8 +185,8 @@ export function WhatIfSimulator() {
             {/* 3. Availability Slider */}
             <div>
               <div className="flex justify-between text-xs mb-1">
-                <span style={{ color: 'var(--text-muted)' }}>Equipment Availability</span>
-                <span className="font-coord font-semibold" style={{ color: 'var(--status-ok)' }}>
+                <span className="section-title">Equipment Availability</span>
+                <span className="font-coord font-semibold" style={{ fontSize: '11px', color: 'var(--status-ok)' }}>
                   {availability}% ({availability >= 50 ? `+${Math.round((availability - 50) * 86.4).toLocaleString('en-IN')}` : `${Math.round((availability - 50) * 86.4).toLocaleString('en-IN')}`} t)
                 </span>
               </div>
@@ -197,10 +197,10 @@ export function WhatIfSimulator() {
                 step="1"
                 value={availability}
                 onChange={e => setAvailability(Number(e.target.value))}
-                className="w-full accent-green-500 h-1.5 rounded-lg cursor-pointer"
+                className="w-full accent-green-500 h-1.5 rounded-sm cursor-pointer"
                 style={{ background: 'var(--surface-4)' }}
               />
-              <div className="flex justify-between text-[10px] mt-1" style={{ color: 'var(--text-muted)' }}>
+              <div className="flex justify-between font-coord mt-1" style={{ fontSize: '9.5px', color: 'var(--text-muted)' }}>
                 <span>40% (Critically low)</span>
                 <span>75% (Nominal)</span>
                 <span>100% (Maximum)</span>
@@ -210,8 +210,8 @@ export function WhatIfSimulator() {
             {/* 4. Blasting Delay Slider */}
             <div>
               <div className="flex justify-between text-xs mb-1">
-                <span style={{ color: 'var(--text-muted)' }}>Blasting Clearance Delay</span>
-                <span className="font-coord font-semibold" style={{ color: 'var(--status-critical)' }}>
+                <span className="section-title">Blasting Clearance Delay</span>
+                <span className="font-coord font-semibold" style={{ fontSize: '11px', color: 'var(--status-critical)' }}>
                   {blastingDelay} hrs (-{(blastingDelay * 360).toLocaleString('en-IN')} t)
                 </span>
               </div>
@@ -222,10 +222,10 @@ export function WhatIfSimulator() {
                 step="1"
                 value={blastingDelay}
                 onChange={e => setBlastingDelay(Number(e.target.value))}
-                className="w-full accent-red-500 h-1.5 rounded-lg cursor-pointer"
+                className="w-full accent-red-500 h-1.5 rounded-sm cursor-pointer"
                 style={{ background: 'var(--surface-4)' }}
               />
-              <div className="flex justify-between text-[10px] mt-1" style={{ color: 'var(--text-muted)' }}>
+              <div className="flex justify-between font-coord mt-1" style={{ fontSize: '9.5px', color: 'var(--text-muted)' }}>
                 <span>0h (On-time)</span>
                 <span>2h (Threshold)</span>
                 <span>8h (Severe)</span>
@@ -234,23 +234,25 @@ export function WhatIfSimulator() {
           </div>
 
           {/* Manual Interventions Matrix */}
-          <div className="card-panel p-4 space-y-3">
+          <div className="card-panel p-4 space-y-2.5">
             <div className="flex items-center justify-between">
               <SectionHeader title="Interventions Matrix" subtitle="Toggle mitigation actions" className="mb-0" />
               <button
                 onClick={applyAIOptimization}
-                className="flex items-center gap-1 text-[11px] font-bold px-2 py-1 rounded transition-colors"
+                className="flex items-center gap-1 px-2 py-0.5 rounded-sm transition-colors cursor-pointer"
                 style={{
                   background: 'var(--amber-dim)',
                   color: 'var(--amber-light)',
                   border: '1px solid var(--amber-border)',
+                  fontSize: '10.5px',
+                  fontWeight: 600,
                 }}
               >
-                <Sparkles size={12} /> Apply AI Best Plan
+                <Sparkles size={11} /> Apply AI Plan
               </button>
             </div>
 
-            <div className="space-y-2 pt-1">
+            <div className="space-y-1.5 pt-1">
               {[
                 { key: 'reduce_downtime' as const, label: 'Reduce Downtime', boost: '+3,240 t', desc: 'Deploy emergency repair unit' },
                 { key: 'redeploy_equipment' as const, label: 'Redeploy Equipment', boost: '+4,320 t', desc: 'Reallocate shovel fleet to high ore zones' },
@@ -262,29 +264,29 @@ export function WhatIfSimulator() {
                   <button
                     key={action.key}
                     onClick={() => toggleAction(action.key)}
-                    className="w-full p-2.5 rounded-md text-left flex items-center justify-between transition-all"
+                    className="w-full p-2.5 rounded-sm text-left flex items-center justify-between transition-all cursor-pointer"
                     style={{
                       background: isActive ? 'var(--surface-3)' : 'var(--surface-2)',
-                      border: isActive ? '1px solid var(--amber-border)' : '1px solid var(--border-subtle)',
+                      border: isActive ? '1px solid var(--amber)' : '1px solid var(--border-subtle)',
                     }}
                   >
                     <div className="flex items-center gap-2.5">
                       <div
-                        className="w-4 h-4 rounded flex items-center justify-center border"
+                        className="w-3.5 h-3.5 rounded-sm flex items-center justify-center border"
                         style={{
                           background: isActive ? 'var(--amber)' : 'transparent',
                           borderColor: isActive ? 'var(--amber)' : 'var(--border-strong)',
                           color: isActive ? '#000' : 'transparent',
                         }}
                       >
-                        {isActive && <Check size={11} strokeWidth={3} />}
+                        {isActive && <Check size={10} strokeWidth={3} />}
                       </div>
                       <div>
-                        <div className="text-xs font-semibold" style={{ color: 'var(--text-primary)' }}>{action.label}</div>
-                        <div className="text-[10px]" style={{ color: 'var(--text-muted)' }}>{action.desc}</div>
+                        <div className="font-semibold" style={{ fontSize: '11.5px', color: 'var(--text-primary)' }}>{action.label}</div>
+                        <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>{action.desc}</div>
                       </div>
                     </div>
-                    <span className="text-xs font-coord font-bold" style={{ color: 'var(--status-ok)' }}>{action.boost}</span>
+                    <span className="font-coord font-bold" style={{ fontSize: '11px', color: 'var(--status-ok)' }}>{action.boost}</span>
                   </button>
                 )
               })}
@@ -293,49 +295,46 @@ export function WhatIfSimulator() {
         </div>
 
         {/* Results & Visualization Column (7 cols) */}
-        <div className="lg:col-span-7 space-y-4">
+        <div className="lg:col-span-7 space-y-3">
           {/* Live Outcome Banner */}
-          <div
-            className="card-panel p-4"
-            style={{ borderTop: '2px solid var(--amber)' }}
-          >
+          <div className="card-panel p-3.5">
             <div className="flex items-center justify-between">
               <span className="section-title" style={{ color: 'var(--amber-light)' }}>Simulation Outcome</span>
-              <span className="text-xs font-coord" style={{ color: 'var(--text-muted)' }}>Monthly Target: {formatTonnes(TARGET)}</span>
+              <span className="font-coord" style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Monthly Target: {formatTonnes(TARGET)}</span>
             </div>
 
-            <div className="grid grid-cols-3 gap-3 mt-3">
+            <div className="grid grid-cols-3 gap-2.5 mt-2.5">
               <div
-                className="p-3 rounded-md"
+                className="p-2.5 rounded-sm"
                 style={{ background: 'var(--surface-0)', border: '1px solid var(--border-subtle)' }}
               >
-                <div className="text-[10px]" style={{ color: 'var(--text-muted)' }}>Baseline Output</div>
-                <div className="text-xl font-bold tabular-nums mt-0.5" style={{ color: 'var(--text-primary)' }}>
+                <div className="stat-label">Baseline Output</div>
+                <div className="font-bold tabular-nums mt-0.5" style={{ fontSize: '1.15rem', color: 'var(--text-primary)' }}>
                   {formatTonnes(baselineProduction)}
                 </div>
-                <div className="text-[10px] mt-1" style={{ color: 'var(--status-critical)' }}>Shortfall: -{formatTonnes(baselineShortfall)}</div>
+                <div className="font-coord mt-1" style={{ fontSize: '10px', color: 'var(--status-critical)' }}>Shortfall: -{formatTonnes(baselineShortfall)}</div>
               </div>
 
               <div
-                className="p-3 rounded-md"
-                style={{ background: 'var(--surface-0)', border: '1px solid rgba(56,189,248,0.3)' }}
+                className="p-2.5 rounded-sm"
+                style={{ background: 'var(--surface-0)', border: '1px solid rgba(47,168,224,0.25)' }}
               >
-                <div className="text-[10px] font-medium" style={{ color: 'var(--chart-actual)' }}>Your Simulation</div>
-                <div className="text-xl font-bold tabular-nums mt-0.5" style={{ color: 'var(--chart-actual)' }}>
+                <div className="stat-label" style={{ color: 'var(--chart-actual)' }}>Your Simulation</div>
+                <div className="font-bold tabular-nums mt-0.5" style={{ fontSize: '1.15rem', color: 'var(--chart-actual)' }}>
                   {formatTonnes(userProduction)}
                 </div>
-                <div className="text-[10px] mt-1" style={{ color: 'var(--status-ok)' }}>Improvement: +{formatTonnes(userImprovement)}</div>
+                <div className="font-coord mt-1" style={{ fontSize: '10px', color: 'var(--status-ok)' }}>Gain: +{formatTonnes(userImprovement)}</div>
               </div>
 
               <div
-                className="p-3 rounded-md"
-                style={{ background: 'var(--surface-0)', border: '1px solid rgba(34,197,94,0.3)' }}
+                className="p-2.5 rounded-sm"
+                style={{ background: 'var(--surface-0)', border: '1px solid rgba(29,185,84,0.25)' }}
               >
-                <div className="text-[10px] font-medium" style={{ color: 'var(--status-ok)' }}>AI Best Optimum</div>
-                <div className="text-xl font-bold tabular-nums mt-0.5" style={{ color: 'var(--status-ok)' }}>
+                <div className="stat-label" style={{ color: 'var(--status-ok)' }}>AI Best Optimum</div>
+                <div className="font-bold tabular-nums mt-0.5" style={{ fontSize: '1.15rem', color: 'var(--status-ok)' }}>
                   {formatTonnes(aiOptimization.optimized_production)}
                 </div>
-                <div className="text-[10px] mt-1" style={{ color: 'var(--status-ok)' }}>Max Recovery: +{formatTonnes(aiOptimization.shortfall_reduction)}</div>
+                <div className="font-coord mt-1" style={{ fontSize: '10px', color: 'var(--status-ok)' }}>Max: +{formatTonnes(aiOptimization.shortfall_reduction)}</div>
               </div>
             </div>
           </div>
@@ -347,16 +346,16 @@ export function WhatIfSimulator() {
             height="h-64"
           >
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={comparisonData} margin={{ top: 8, right: 16, left: -14, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="0" stroke="var(--border-subtle)" vertical={false} />
-                <XAxis dataKey="name" tick={{ fill: 'var(--text-secondary)', fontSize: 10 }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fill: 'var(--text-muted)', fontSize: 10 }} axisLine={false} tickLine={false} unit=" t" />
+              <BarChart data={comparisonData} margin={{ top: 6, right: 14, left: -16, bottom: 0 }}>
+                <CartesianGrid strokeDasharray="2 4" stroke="var(--border-subtle)" vertical={false} />
+                <XAxis dataKey="name" tick={{ fill: 'var(--text-secondary)', fontSize: 9.5, fontFamily: 'Inter' }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fill: 'var(--text-muted)', fontSize: 9.5, fontFamily: 'Inter' }} axisLine={false} tickLine={false} unit=" t" width={40} />
                 <Tooltip
                   contentStyle={{
                     background: 'var(--surface-2)',
                     border: '1px solid var(--border-strong)',
-                    borderRadius: '6px',
-                    fontSize: 11,
+                    borderRadius: '3px',
+                    fontSize: '11px',
                     color: 'var(--text-primary)',
                   }}
                   formatter={(v: number, name: string) => [`${v.toLocaleString('en-IN')} t`, name === 'production' ? 'Production Output' : 'Shortfall']}
@@ -365,9 +364,9 @@ export function WhatIfSimulator() {
                   y={TARGET}
                   stroke="var(--amber)"
                   strokeDasharray="4 2"
-                  label={{ value: `Target ${formatTonnes(TARGET)}`, fill: 'var(--amber-light)', fontSize: 10, position: 'insideTopRight' }}
+                  label={{ value: `Target ${formatTonnes(TARGET)}`, fill: 'var(--amber-light)', fontSize: 9.5, position: 'insideTopRight' }}
                 />
-                <Bar dataKey="production" name="Production" radius={[3, 3, 0, 0]} maxBarSize={36}>
+                <Bar dataKey="production" name="Production" radius={[2, 2, 0, 0]} maxBarSize={32}>
                   {comparisonData.map((entry, index) => (
                     <Cell key={`cell-${index}`} fill={entry.fill} />
                   ))}
@@ -377,20 +376,20 @@ export function WhatIfSimulator() {
           </ChartContainer>
 
           {/* AI Recommended Strategy Summary */}
-          <div className="card-panel p-4 space-y-3">
+          <div className="card-panel p-4 space-y-2.5">
             <SectionHeader title="AI Recommended Strategy" subtitle="Optimal action sequence computed for current input values" />
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-1.5">
               {aiOptimization.recommended_actions.map(act => (
                 <div
                   key={act}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold"
+                  className="flex items-center gap-1.5 px-2.5 py-1 rounded-sm text-xs font-semibold"
                   style={{
-                    background: 'rgba(34,197,94,0.08)',
-                    border: '1px solid rgba(34,197,94,0.25)',
+                    background: 'rgba(29,185,84,0.08)',
+                    border: '1px solid rgba(29,185,84,0.22)',
                     color: 'var(--status-ok)',
                   }}
                 >
-                  <Check size={13} strokeWidth={2.5} />
+                  <Check size={11} strokeWidth={2.5} />
                   <span>{act}</span>
                 </div>
               ))}

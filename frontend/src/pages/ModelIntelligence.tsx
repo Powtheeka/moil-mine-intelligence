@@ -8,7 +8,7 @@ import {
 } from '@/lib/data'
 import { formatNumber } from '@/lib/utils'
 import { useDashboard } from '@/context/DashboardContext'
-import { Cpu, Zap, Layers, Network, CheckCircle2, FileCode } from 'lucide-react'
+import { Cpu, Zap, Layers, Network, CheckCircle2 } from 'lucide-react'
 import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer,
   CartesianGrid, Cell,
@@ -73,29 +73,30 @@ export function ModelIntelligence() {
   }))
 
   return (
-    <div className="space-y-5 animate-fade-in">
+    <div className="space-y-4 animate-fade-in">
       {/* ── Header ────────────────────────────────────────────────────────── */}
       <div className="flex items-start justify-between gap-4">
         <div>
           <h1 className="page-title">Model Intelligence & ML Registry</h1>
-          <p className="text-xs mt-0.5" style={{ color: 'var(--text-muted)' }}>
+          <p className="mt-1" style={{ fontSize: '11px', color: 'var(--text-muted)', letterSpacing: '-0.005em' }}>
             Trained model artifacts · Validation scores · Feature importances · Spatial CV block partitions
-            {region !== 'All' && <span style={{ color: 'var(--amber)', marginLeft: 6 }}>· {region}</span>}
+            {region !== 'All' && <span style={{ color: 'var(--amber-light)', marginLeft: 6 }}>· {region}</span>}
             <span style={{ color: 'var(--text-muted)', marginLeft: 6 }}>· {activePeriodLabel}</span>
           </p>
         </div>
         <div
-          className="flex items-center gap-1 p-1 rounded-lg"
-          style={{ background: 'var(--surface-2)', border: '1px solid var(--border-subtle)' }}
+          className="flex items-center gap-1 p-1 rounded-sm"
+          style={{ background: 'var(--surface-2)', border: '1px solid var(--border-mid)' }}
         >
           {(['production', 'exploration', 'gnn'] as const).map(tab => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className="px-3 py-1.5 rounded-md text-xs font-semibold uppercase tracking-wider transition-all"
+              className="px-2.5 py-1 rounded-sm text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer"
               style={{
                 background: activeTab === tab ? 'var(--amber)' : 'transparent',
                 color: activeTab === tab ? '#000' : 'var(--text-muted)',
+                fontSize: '10.5px',
               }}
             >
               {tab === 'production' ? 'Production Forecast' : tab === 'exploration' ? 'Prospectivity Models' : 'GNN Spatial'}
@@ -106,10 +107,10 @@ export function ModelIntelligence() {
 
       {/* ── TAB 1: PRODUCTION MODEL ─────────────────────────────────────────── */}
       {activeTab === 'production' && (
-        <div className="space-y-4">
+        <div className="space-y-3">
           {/* Top Model KPIs */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-            <StatCard label="Model Architecture" value={metrics?.model || 'CatBoost'} accent="amber" icon={<Cpu size={13} />} prominent />
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+            <StatCard label="Model Architecture" value={metrics?.model || 'CatBoost'} accent="amber" icon={Cpu} prominent />
             <StatCard label="R² Score (Test)" value={metrics?.r2 ? metrics.r2.toFixed(4) : '0.9831'} accent="green" sub="variance explained" prominent />
             <StatCard label="MAE" value={metrics?.mae_tonnes ? formatNumber(metrics.mae_tonnes, 1) : '968.7'} unit="t" accent="default" />
             <StatCard label="RMSE" value={metrics?.rmse_tonnes ? formatNumber(metrics.rmse_tonnes, 1) : '1,282.6'} unit="t" accent="default" />
@@ -118,42 +119,41 @@ export function ModelIntelligence() {
           </div>
 
           {/* Feature Importance + Training Meta */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
             {/* Feature Importance (8 cols) */}
             <div className="lg:col-span-8">
               <ChartContainer
                 title="CatBoost Feature Importance (% Relative Gain)"
                 subtitle="Derived from trained production_forecast_model.pkl"
                 height="h-80"
-                accent="var(--chart-predicted)"
               >
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart
                     layout="vertical"
                     data={productionFeatures}
-                    margin={{ top: 5, right: 30, left: 120, bottom: 0 }}
+                    margin={{ top: 6, right: 24, left: 130, bottom: 0 }}
                   >
-                    <CartesianGrid strokeDasharray="0" stroke="var(--border-subtle)" horizontal={false} />
-                    <XAxis type="number" tick={{ fill: 'var(--text-muted)', fontSize: 10 }} axisLine={false} tickLine={false} unit="%" />
+                    <CartesianGrid strokeDasharray="2 4" stroke="var(--border-subtle)" horizontal={false} />
+                    <XAxis type="number" tick={{ fill: 'var(--text-muted)', fontSize: 9.5, fontFamily: 'Inter' }} axisLine={false} tickLine={false} unit="%" />
                     <YAxis
                       type="category"
                       dataKey="feature"
-                      tick={{ fill: 'var(--text-secondary)', fontSize: 10 }}
+                      tick={{ fill: 'var(--text-secondary)', fontSize: 9.5, fontFamily: 'Inter' }}
                       axisLine={false}
                       tickLine={false}
-                      width={160}
+                      width={150}
                     />
                     <Tooltip
                       contentStyle={{
                         background: 'var(--surface-2)',
                         border: '1px solid var(--border-strong)',
-                        borderRadius: '6px',
-                        fontSize: 11,
+                        borderRadius: '3px',
+                        fontSize: '11px',
                         color: 'var(--text-primary)',
                       }}
                       formatter={(v: number) => [`${v.toFixed(1)}%`, 'Importance']}
                     />
-                    <Bar dataKey="importance" fill="var(--chart-predicted)" radius={[0, 3, 3, 0]} maxBarSize={16}>
+                    <Bar dataKey="importance" fill="var(--chart-predicted)" radius={[0, 2, 2, 0]} maxBarSize={14}>
                       {productionFeatures.map((_, index) => (
                         <Cell
                           key={`cell-${index}`}
@@ -167,9 +167,9 @@ export function ModelIntelligence() {
             </div>
 
             {/* Model Metadata (4 cols) */}
-            <div className="lg:col-span-4 card-panel p-4 space-y-3">
+            <div className="lg:col-span-4 card-panel p-4 space-y-2.5">
               <SectionHeader title="Artifact Specification" subtitle="Production forecast pipeline" />
-              <div className="space-y-2 text-xs">
+              <div className="space-y-1.5 text-xs">
                 {[
                   { label: 'Target Variable', value: 'actual_production_tonnes' },
                   { label: 'Model Format', value: 'production_forecast_model.pkl' },
@@ -180,11 +180,11 @@ export function ModelIntelligence() {
                 ].map(({ label, value }) => (
                   <div
                     key={label}
-                    className="p-2.5 rounded-md"
+                    className="p-2 rounded-sm"
                     style={{ background: 'var(--surface-3)', border: '1px solid var(--border-subtle)' }}
                   >
                     <div className="stat-label">{label}</div>
-                    <div className="font-coord font-medium mt-1" style={{ color: 'var(--text-primary)' }}>{value}</div>
+                    <div className="font-coord font-medium mt-0.5" style={{ color: 'var(--text-primary)', fontSize: '11px' }}>{value}</div>
                   </div>
                 ))}
               </div>
@@ -195,8 +195,8 @@ export function ModelIntelligence() {
 
       {/* ── TAB 2: EXPLORATION MODELS ───────────────────────────────────────── */}
       {activeTab === 'exploration' && (
-        <div className="space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="space-y-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
             {[
               { name: 'prospectivity_catboost.cbm', desc: 'Full coordinate model', size: '15.0 KB', status: 'Primary' },
               { name: 'prospectivity_catboost_no_coordinates.cbm', desc: 'Zero-coord geomorphology model', size: '255.6 KB', status: 'Generalization' },
@@ -205,12 +205,11 @@ export function ModelIntelligence() {
             ].map(m => (
               <div
                 key={m.name}
-                className="card-panel p-3.5 transition-colors"
-                style={{ borderTop: '2px solid var(--amber)' }}
+                className="card-panel p-3 transition-colors"
               >
                 <div className="flex items-center justify-between">
                   <span
-                    className="text-[10px] font-bold px-1.5 py-0.5 rounded"
+                    className="text-[9px] font-bold px-1.5 py-0.5 rounded-sm"
                     style={{ background: 'var(--amber-dim)', color: 'var(--amber-light)', border: '1px solid var(--amber-border)' }}
                   >
                     {m.status}
@@ -223,30 +222,29 @@ export function ModelIntelligence() {
             ))}
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
             {/* Feature Importance */}
             <ChartContainer
               title="Prospectivity Feature Importance"
               subtitle="Geomorphological, elevation & climate drivers (% gain)"
               height="h-64"
-              accent="var(--amber)"
             >
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={prospectivityFeatures} margin={{ top: 8, right: 10, left: -20, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="0" stroke="var(--border-subtle)" vertical={false} />
-                  <XAxis dataKey="feature" tick={{ fill: 'var(--text-muted)', fontSize: 9 }} axisLine={false} tickLine={false} />
-                  <YAxis tick={{ fill: 'var(--text-muted)', fontSize: 10 }} axisLine={false} tickLine={false} unit="%" />
+                <BarChart data={prospectivityFeatures} margin={{ top: 6, right: 10, left: -20, bottom: 0 }}>
+                  <CartesianGrid strokeDasharray="2 4" stroke="var(--border-subtle)" vertical={false} />
+                  <XAxis dataKey="feature" tick={{ fill: 'var(--text-muted)', fontSize: 9, fontFamily: 'Inter' }} axisLine={false} tickLine={false} />
+                  <YAxis tick={{ fill: 'var(--text-muted)', fontSize: 9.5, fontFamily: 'Inter' }} axisLine={false} tickLine={false} unit="%" width={36} />
                   <Tooltip
                     contentStyle={{
                       background: 'var(--surface-2)',
                       border: '1px solid var(--border-strong)',
-                      borderRadius: '6px',
-                      fontSize: 11,
+                      borderRadius: '3px',
+                      fontSize: '11px',
                       color: 'var(--text-primary)',
                     }}
                     formatter={(v: number) => [`${v.toFixed(1)}%`, 'Gain']}
                   />
-                  <Bar dataKey="importance" fill="var(--amber)" radius={[2, 2, 0, 0]} maxBarSize={28} />
+                  <Bar dataKey="importance" fill="var(--amber)" radius={[2, 2, 0, 0]} maxBarSize={24} />
                 </BarChart>
               </ResponsiveContainer>
             </ChartContainer>
@@ -256,24 +254,23 @@ export function ModelIntelligence() {
               title="Spatial Block Distribution (0_0 to 3_3)"
               subtitle="2,226 samples partitioned into 16 spatial grid blocks"
               height="h-64"
-              accent="var(--chart-actual)"
             >
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={blockChartData} margin={{ top: 8, right: 10, left: -20, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="0" stroke="var(--border-subtle)" vertical={false} />
-                  <XAxis dataKey="block" tick={{ fill: 'var(--text-muted)', fontSize: 9 }} axisLine={false} tickLine={false} />
-                  <YAxis tick={{ fill: 'var(--text-muted)', fontSize: 10 }} axisLine={false} tickLine={false} />
+                <BarChart data={blockChartData} margin={{ top: 6, right: 10, left: -20, bottom: 0 }}>
+                  <CartesianGrid strokeDasharray="2 4" stroke="var(--border-subtle)" vertical={false} />
+                  <XAxis dataKey="block" tick={{ fill: 'var(--text-muted)', fontSize: 9, fontFamily: 'Inter' }} axisLine={false} tickLine={false} />
+                  <YAxis tick={{ fill: 'var(--text-muted)', fontSize: 9.5, fontFamily: 'Inter' }} axisLine={false} tickLine={false} width={36} />
                   <Tooltip
                     contentStyle={{
                       background: 'var(--surface-2)',
                       border: '1px solid var(--border-strong)',
-                      borderRadius: '6px',
-                      fontSize: 11,
+                      borderRadius: '3px',
+                      fontSize: '11px',
                       color: 'var(--text-primary)',
                     }}
                   />
-                  <Bar dataKey="Mn" name="Manganese Ore Points" fill="var(--amber)" radius={[2, 2, 0, 0]} maxBarSize={12} stackId="a" />
-                  <Bar dataKey="Bg" name="Background Non-Ore" fill="var(--surface-4)" radius={[2, 2, 0, 0]} maxBarSize={12} stackId="a" />
+                  <Bar dataKey="Mn" name="Manganese Ore Points" fill="var(--amber)" radius={[2, 2, 0, 0]} maxBarSize={10} stackId="a" />
+                  <Bar dataKey="Bg" name="Background Non-Ore" fill="var(--surface-4)" radius={[2, 2, 0, 0]} maxBarSize={10} stackId="a" />
                 </BarChart>
               </ResponsiveContainer>
             </ChartContainer>
@@ -283,29 +280,26 @@ export function ModelIntelligence() {
 
       {/* ── TAB 3: GNN SPATIAL MODEL ────────────────────────────────────────── */}
       {activeTab === 'gnn' && (
-        <div className="space-y-4">
-          <div
-            className="card-panel p-4"
-            style={{ borderTop: '2px solid var(--amber)' }}
-          >
+        <div className="space-y-3">
+          <div className="card-panel p-4">
             <div className="flex items-center gap-2 mb-2">
-              <Zap size={15} style={{ color: 'var(--amber)' }} />
-              <h3 className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>
+              <Zap size={14} style={{ color: 'var(--amber)' }} />
+              <h3 className="font-bold" style={{ fontSize: '13px', color: 'var(--text-primary)' }}>
                 Graph Neural Network Architecture (train_gnn.py)
               </h3>
             </div>
-            <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+            <p className="leading-relaxed" style={{ fontSize: '11.5px', color: 'var(--text-secondary)' }}>
               Spatial graph convolution network operating over KNN-constructed spatial mesh of Balaghat–Bhandara drilling grids.
               Nodes represent geospatial sampling coordinates; edges represent continuous topological contiguity.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div className="card-panel p-4">
               <div className="flex items-center gap-1.5 section-title mb-2.5">
-                <Network size={12} style={{ color: 'var(--chart-actual)' }} /> Graph Construction
+                <Network size={11} style={{ color: 'var(--chart-actual)' }} /> Graph Construction
               </div>
-              <ul className="text-xs space-y-1.5" style={{ color: 'var(--text-muted)' }}>
+              <ul className="space-y-1.5" style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
                 <li>• K-Nearest Neighbors (k=8)</li>
                 <li>• Radius graph metric: Euclidean distance</li>
                 <li>• Coordinate normalization: min-max lat/lon</li>
@@ -315,9 +309,9 @@ export function ModelIntelligence() {
 
             <div className="card-panel p-4">
               <div className="flex items-center gap-1.5 section-title mb-2.5">
-                <Layers size={12} style={{ color: 'var(--amber-light)' }} /> Layer Hierarchy
+                <Layers size={11} style={{ color: 'var(--amber-light)' }} /> Layer Hierarchy
               </div>
-              <ul className="text-xs space-y-1.5" style={{ color: 'var(--text-muted)' }}>
+              <ul className="space-y-1.5" style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
                 <li>• Layer 1: GCNConv(in=6, hidden=64) + ReLU</li>
                 <li>• Layer 2: GATConv(64, 32, heads=4) + Dropout(0.2)</li>
                 <li>• Layer 3: GCNConv(128, 16)</li>
@@ -327,9 +321,9 @@ export function ModelIntelligence() {
 
             <div className="card-panel p-4">
               <div className="flex items-center gap-1.5 section-title mb-2.5">
-                <CheckCircle2 size={12} style={{ color: 'var(--status-ok)' }} /> Loss & Optimization
+                <CheckCircle2 size={11} style={{ color: 'var(--status-ok)' }} /> Loss & Optimization
               </div>
-              <ul className="text-xs space-y-1.5" style={{ color: 'var(--text-muted)' }}>
+              <ul className="space-y-1.5" style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
                 <li>• Loss: Weighted Cross-Entropy (imbalance 1:9)</li>
                 <li>• Optimizer: Adam (lr=0.005, weight_decay=5e-4)</li>
                 <li>• Early Stopping: 50 epochs patience</li>

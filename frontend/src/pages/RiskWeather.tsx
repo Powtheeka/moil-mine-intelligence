@@ -27,24 +27,26 @@ function ChartTip({
   if (!active || !payload?.length) return null
   return (
     <div
-      className="text-xs shadow-2xl"
       style={{
         background: 'var(--surface-2)',
         border: '1px solid var(--border-strong)',
-        borderRadius: '6px',
-        padding: '10px 14px',
+        borderRadius: '3px',
+        padding: '8px 12px',
         minWidth: '170px',
+        fontSize: '11px',
+        boxShadow: 'var(--shadow-float)',
       }}
     >
-      <div className="font-semibold mb-2" style={{ color: 'var(--text-primary)', fontSize: '11px' }}>
+      <div style={{ fontWeight: 600, marginBottom: '6px', color: 'var(--text-primary)', fontSize: '10px', letterSpacing: '0.02em', textTransform: 'uppercase' }}>
         {label}
       </div>
       {payload.map(p => (
-        <div key={p.name} className="flex items-center justify-between gap-5 py-0.5">
-          <span className="flex items-center gap-1.5" style={{ color: 'var(--text-muted)' }}>
-            <span style={{ color: p.color }}>●</span> {p.name}
+        <div key={p.name} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px', padding: '2px 0' }}>
+          <span style={{ display: 'flex', alignItems: 'center', gap: '5px', color: 'var(--text-muted)' }}>
+            <span style={{ width: 6, height: 6, borderRadius: '50%', background: p.color, flexShrink: 0, display: 'inline-block' }} />
+            {p.name}
           </span>
-          <span className="tabular-nums font-semibold" style={{ color: 'var(--text-primary)' }}>
+          <span style={{ fontVariantNumeric: 'tabular-nums', fontWeight: 500, color: 'var(--text-primary)' }}>
             {p.value === null || p.value === undefined
               ? 'N/A'
               : typeof p.value === 'number'
@@ -97,37 +99,50 @@ export function RiskWeather() {
   const currentRisk = summary.avg_daily_rainfall_mm > 5.2 ? 'HIGH' : summary.avg_daily_rainfall_mm > 3.0 ? 'MEDIUM' : 'LOW'
 
   const riskStyle = {
-    HIGH:   { color: 'var(--status-critical)', bg: 'rgba(224,82,82,0.1)',   border: 'rgba(224,82,82,0.22)',   Icon: ShieldOff },
-    MEDIUM: { color: 'var(--status-warning)',  bg: 'rgba(217,119,7,0.1)',   border: 'rgba(217,119,7,0.22)',   Icon: ShieldAlert },
-    LOW:    { color: 'var(--status-ok)',        bg: 'rgba(34,197,94,0.08)', border: 'rgba(34,197,94,0.2)',    Icon: ShieldCheck },
+    HIGH:   { color: 'var(--status-critical)', bg: 'rgba(217,79,79,0.08)',  border: 'rgba(217,79,79,0.22)',  Icon: ShieldOff },
+    MEDIUM: { color: 'var(--status-warning)',  bg: 'rgba(204,112,10,0.08)', border: 'rgba(204,112,10,0.22)', Icon: ShieldAlert },
+    LOW:    { color: 'var(--status-ok)',        bg: 'rgba(29,185,84,0.08)', border: 'rgba(29,185,84,0.22)',  Icon: ShieldCheck },
   }[currentRisk]
 
   return (
-    <div className="space-y-5 animate-fade-in">
-      {/* ── Page header ────────────────────────────────────────────────────── */}
+    <div className="space-y-4 animate-fade-in">
+      {/* ── Page header ─────────────────────────────────────────────── */}
       <div className="flex items-start justify-between gap-4">
         <div>
           <h1 className="page-title">Risk & Weather Intelligence</h1>
-          <p className="text-xs mt-0.5" style={{ color: 'var(--text-muted)' }}>
+          <p className="mt-1" style={{ fontSize: '11px', color: 'var(--text-muted)', letterSpacing: '-0.005em' }}>
             Daily weather records 2018–2025 · 1,750 observations ({riskRegion}) · operational risk assessment
           </p>
         </div>
-        {/* Live risk badge */}
+        {/* Risk badge */}
         <div
-          className="flex items-center gap-2 px-3 py-1.5 rounded-md"
-          style={{ background: riskStyle.bg, border: `1px solid ${riskStyle.border}` }}
+          className="flex items-center gap-1.5"
+          style={{
+            padding: '4px 10px',
+            borderRadius: '3px',
+            background: riskStyle.bg,
+            border: `1px solid ${riskStyle.border}`,
+          }}
         >
-          <riskStyle.Icon size={13} style={{ color: riskStyle.color }} />
-          <span className="text-xs font-bold" style={{ color: riskStyle.color }}>
-            {currentRisk} WEATHER RISK
+          <riskStyle.Icon size={11} strokeWidth={2} style={{ color: riskStyle.color, flexShrink: 0 }} />
+          <span
+            style={{
+              fontSize: '10px',
+              fontWeight: 700,
+              color: riskStyle.color,
+              letterSpacing: '0.07em',
+              textTransform: 'uppercase',
+            }}
+          >
+            {currentRisk} RISK
           </span>
         </div>
       </div>
 
-      {/* ── Region toggle ───────────────────────────────────────────────────── */}
+      {/* ── Region toggle ───────────────────────────────────────────────── */}
       <div
-        className="p-3 rounded-lg flex items-center gap-3"
-        style={{ background: 'var(--surface-2)', border: '1px solid var(--border-subtle)' }}
+        className="flex items-center gap-3 px-3 py-2"
+        style={{ background: 'var(--surface-2)', border: '1px solid var(--border-mid)', borderRadius: '3px' }}
       >
         <span className="section-title">Region</span>
         <div className="flex gap-1">
@@ -137,21 +152,24 @@ export function RiskWeather() {
               onClick={() => setRegion(r)}
               className={`filter-pill ${riskRegion === r ? 'active' : ''}`}
             >
-              {r} <span style={{ opacity: 0.6 }}>({r === 'Balaghat' ? 'MP' : 'MH'})</span>
+              {r}{' '}<span style={{ opacity: 0.6 }}>({r === 'Balaghat' ? 'MP' : 'MH'})</span>
             </button>
           ))}
         </div>
+        <span style={{ fontSize: '10px', color: 'var(--text-muted)', marginLeft: 'auto', letterSpacing: '-0.005em' }}>
+          All weather KPIs and charts synchronize with the selected region
+        </span>
       </div>
 
       {/* ── KPI Row ─────────────────────────────────────────────────────────── */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
         <StatCard
           label="Avg Daily Rainfall"
           value={summary.avg_daily_rainfall_mm.toFixed(2)}
           unit="mm"
           sub={`${riskRegion} · 2025 mean`}
           accent={summary.avg_daily_rainfall_mm > 5 ? 'red' : summary.avg_daily_rainfall_mm > 2 ? 'amber' : 'green'}
-          icon={<CloudRain size={13} />}
+          icon={CloudRain}
           prominent
         />
         <StatCard
@@ -160,7 +178,7 @@ export function RiskWeather() {
           unit="days"
           sub={`${riskRegion} · 2025 total`}
           accent={summary.heavy_rain_days >= 10 ? 'red' : 'amber'}
-          icon={<TrendingDown size={13} />}
+          icon={TrendingDown}
           prominent
         />
         <StatCard
@@ -169,7 +187,7 @@ export function RiskWeather() {
           unit="°C"
           sub={`${riskRegion} · 2025 mean`}
           accent="default"
-          icon={<Thermometer size={13} />}
+          icon={Thermometer}
         />
         <StatCard
           label="Avg Wind Speed"
@@ -177,60 +195,60 @@ export function RiskWeather() {
           unit="km/h"
           sub={`${riskRegion} · 2025 mean`}
           accent="default"
-          icon={<Wind size={13} />}
+          icon={Wind}
         />
       </div>
 
-      {/* ── Rainfall trend chart ─────────────────────────────────────────────── */}
+      {/* ── Rainfall trend chart ─────────────────────────────────────────── */}
       <ChartContainer
         title="Monthly Rainfall — Daily Average & 3-Month Rolling Average"
         subtitle={`${riskRegion} · 2025 · mm/day`}
         height="h-64"
-        accent="#38bdf8"
       >
         <ResponsiveContainer width="100%" height="100%">
-          <ComposedChart data={monthly_rainfall} margin={{ top: 8, right: 16, left: -14, bottom: 0 }}>
-            <CartesianGrid strokeDasharray="0" stroke="rgba(255,255,255,0.05)" vertical={false} />
+          <ComposedChart data={monthly_rainfall} margin={{ top: 6, right: 12, left: -16, bottom: 0 }}>
+            <CartesianGrid strokeDasharray="2 4" stroke="var(--border-subtle)" vertical={false} />
             <XAxis
               dataKey="month"
-              tick={{ fill: '#8b95a8', fontSize: 10 }}
+              tick={{ fill: 'var(--text-muted)', fontSize: 9.5, fontFamily: 'Inter' }}
               axisLine={false}
               tickLine={false}
             />
             <YAxis
-              tick={{ fill: '#8b95a8', fontSize: 10 }}
+              tick={{ fill: 'var(--text-muted)', fontSize: 9.5, fontFamily: 'Inter' }}
               axisLine={false}
               tickLine={false}
+              width={32}
             />
             <Tooltip content={<ChartTip />} />
             <Legend
-              wrapperStyle={{ fontSize: 11, color: '#8b95a8', paddingTop: '8px' }}
+              wrapperStyle={{ fontSize: 10, paddingTop: '8px', fontFamily: 'Inter' }}
               iconSize={7}
             />
             <Bar
               dataKey="rainfall_mm"
               name="Rainfall (mm)"
-              fill="#38bdf8"
-              fillOpacity={0.7}
-              radius={[3, 3, 0, 0]}
-              maxBarSize={20}
+              fill="var(--chart-actual)"
+              fillOpacity={0.65}
+              radius={[2, 2, 0, 0]}
+              maxBarSize={18}
             />
             <Line
               type="monotone"
               dataKey="rolling_avg_3m"
-              name="3-Month Rolling Avg (mm)"
-              stroke="#f59e0b"
-              strokeWidth={2.5}
-              dot={{ r: 3.5, fill: '#f59e0b' }}
-              activeDot={{ r: 5.5 }}
+              name="3-Month Rolling Avg"
+              stroke="var(--chart-predicted)"
+              strokeWidth={2}
+              dot={{ r: 3, fill: 'var(--chart-predicted)', strokeWidth: 0 }}
+              activeDot={{ r: 4, strokeWidth: 0 }}
               connectNulls={false}
             />
           </ComposedChart>
         </ResponsiveContainer>
       </ChartContainer>
 
-      {/* ── Temperature + Seasonal ───────────────────────────────────────────── */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      {/* ── Temperature + Seasonal ──────────────────────────────────────────── */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
         {/* Temperature range */}
         <ChartContainer
           title="Temperature Range Over Time"
@@ -238,58 +256,62 @@ export function RiskWeather() {
           height="h-56"
         >
           <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={temperature_range} margin={{ top: 8, right: 10, left: -14, bottom: 0 }}>
+            <AreaChart data={temperature_range} margin={{ top: 6, right: 8, left: -16, bottom: 0 }}>
               <defs>
                 <linearGradient id="gradMax" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#d97707" stopOpacity={0.28} />
-                  <stop offset="95%" stopColor="#d97707" stopOpacity={0.02} />
+                  <stop offset="5%" stopColor="var(--status-warning)" stopOpacity={0.22} />
+                  <stop offset="95%" stopColor="var(--status-warning)" stopOpacity={0.01} />
                 </linearGradient>
                 <linearGradient id="gradMin" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#38bdf8" stopOpacity={0.28} />
-                  <stop offset="95%" stopColor="#38bdf8" stopOpacity={0.02} />
+                  <stop offset="5%" stopColor="var(--chart-actual)" stopOpacity={0.22} />
+                  <stop offset="95%" stopColor="var(--chart-actual)" stopOpacity={0.01} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="0" stroke="rgba(255,255,255,0.05)" vertical={false} />
+              <CartesianGrid strokeDasharray="2 4" stroke="var(--border-subtle)" vertical={false} />
               <XAxis
                 dataKey="month"
-                tick={{ fill: '#8b95a8', fontSize: 10 }}
+                tick={{ fill: 'var(--text-muted)', fontSize: 9.5, fontFamily: 'Inter' }}
                 axisLine={false}
                 tickLine={false}
               />
               <YAxis
-                tick={{ fill: '#8b95a8', fontSize: 10 }}
+                tick={{ fill: 'var(--text-muted)', fontSize: 9.5, fontFamily: 'Inter' }}
                 axisLine={false}
                 tickLine={false}
                 unit="°"
+                width={28}
               />
               <Tooltip content={<ChartTip />} />
-              <Legend wrapperStyle={{ fontSize: 11, color: '#8b95a8', paddingTop: '8px' }} iconSize={7} />
+              <Legend wrapperStyle={{ fontSize: 10, paddingTop: '8px', fontFamily: 'Inter' }} iconSize={7} />
               <Area
                 type="monotone"
                 dataKey="max_temp_c"
-                name="Max Temp (°C)"
-                stroke="#d97707"
-                strokeWidth={2}
+                name="Max (°C)"
+                stroke="var(--status-warning)"
+                strokeWidth={1.75}
                 fill="url(#gradMax)"
-                dot={{ r: 2.5, fill: '#d97707' }}
+                dot={false}
+                activeDot={{ r: 3, strokeWidth: 0, fill: 'var(--status-warning)' }}
               />
               <Area
                 type="monotone"
                 dataKey="mean_temp_c"
-                name="Mean Temp (°C)"
-                stroke="#94a3b8"
-                strokeWidth={1.5}
+                name="Mean (°C)"
+                stroke="var(--chart-target)"
+                strokeWidth={1.25}
                 fill="none"
-                dot={{ r: 2, fill: '#94a3b8' }}
+                dot={false}
+                strokeDasharray="3 3"
               />
               <Area
                 type="monotone"
                 dataKey="min_temp_c"
-                name="Min Temp (°C)"
-                stroke="#38bdf8"
-                strokeWidth={2}
+                name="Min (°C)"
+                stroke="var(--chart-actual)"
+                strokeWidth={1.75}
                 fill="url(#gradMin)"
-                dot={{ r: 2.5, fill: '#38bdf8' }}
+                dot={false}
+                activeDot={{ r: 3, strokeWidth: 0, fill: 'var(--chart-actual)' }}
               />
             </AreaChart>
           </ResponsiveContainer>
@@ -298,69 +320,71 @@ export function RiskWeather() {
         {/* Seasonal pattern */}
         <ChartContainer
           title="Seasonal Weather Pattern"
-          subtitle={`${riskRegion} · Average by calendar month · rainfall mm & heavy rain days`}
+          subtitle={`${riskRegion} · avg by calendar month · rainfall mm & heavy rain days`}
           height="h-56"
         >
           <ResponsiveContainer width="100%" height="100%">
-            <ComposedChart data={seasonal_weather_pattern} margin={{ top: 8, right: 10, left: -14, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="0" stroke="rgba(255,255,255,0.05)" vertical={false} />
+            <ComposedChart data={seasonal_weather_pattern} margin={{ top: 6, right: 8, left: -16, bottom: 0 }}>
+              <CartesianGrid strokeDasharray="2 4" stroke="var(--border-subtle)" vertical={false} />
               <XAxis
                 dataKey="month"
-                tick={{ fill: '#8b95a8', fontSize: 10 }}
+                tick={{ fill: 'var(--text-muted)', fontSize: 9.5, fontFamily: 'Inter' }}
                 axisLine={false}
                 tickLine={false}
               />
               <YAxis
                 yAxisId="rain"
-                tick={{ fill: '#8b95a8', fontSize: 10 }}
+                tick={{ fill: 'var(--text-muted)', fontSize: 9.5, fontFamily: 'Inter' }}
                 axisLine={false}
                 tickLine={false}
+                width={28}
               />
               <YAxis
                 yAxisId="days"
                 orientation="right"
-                tick={{ fill: '#8b95a8', fontSize: 10 }}
+                tick={{ fill: 'var(--text-muted)', fontSize: 9.5, fontFamily: 'Inter' }}
                 axisLine={false}
                 tickLine={false}
+                width={24}
               />
               <Tooltip content={<ChartTip />} />
-              <Legend wrapperStyle={{ fontSize: 11, color: '#8b95a8', paddingTop: '8px' }} iconSize={7} />
+              <Legend wrapperStyle={{ fontSize: 10, paddingTop: '8px', fontFamily: 'Inter' }} iconSize={7} />
               <Bar
                 yAxisId="rain"
                 dataKey="avg_rainfall_mm"
                 name="Avg Rainfall (mm)"
-                fill="#38bdf8"
-                fillOpacity={0.7}
-                radius={[3, 3, 0, 0]}
-                maxBarSize={18}
+                fill="var(--chart-actual)"
+                fillOpacity={0.65}
+                radius={[2, 2, 0, 0]}
+                maxBarSize={16}
               />
               <Line
                 yAxisId="days"
                 type="monotone"
                 dataKey="avg_heavy_rain_days"
                 name="Heavy Rain Days"
-                stroke="#e05252"
-                strokeWidth={2.5}
-                dot={{ fill: '#e05252', r: 3.5 }}
-                activeDot={{ r: 5 }}
+                stroke="var(--status-critical)"
+                strokeWidth={1.75}
+                dot={{ fill: 'var(--status-critical)', r: 3, strokeWidth: 0 }}
+                activeDot={{ r: 4, strokeWidth: 0 }}
               />
             </ComposedChart>
           </ResponsiveContainer>
         </ChartContainer>
       </div>
 
-      {/* ── Risk assessment panel ─────────────────────────────────────────────── */}
+      {/* ── Risk assessment panel ────────────────────────────────────────────── */}
       <div className="card-panel p-4">
-        <div className="flex items-center gap-2 mb-4">
-          <AlertTriangle size={13} style={{ color: 'var(--amber-light)' }} />
-          <span className="section-title">Operational Risk Assessment by Season</span>
+        <div className="flex items-center gap-2 mb-3">
+          <AlertTriangle size={11} strokeWidth={1.75} style={{ color: 'var(--amber-light)', flexShrink: 0 }} />
+          <span className="section-header">Operational Risk Assessment by Season</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {[
             {
               risk: 'HIGH' as const,
-              title: 'High-Risk — Monsoon',
+              title: 'Monsoon Season',
               desc: riskRegion === 'Balaghat'
                 ? 'July–September: avg daily rainfall 13.13 mm/day, heavy rain days 6.75/mo, humidity 82.51%. Equipment downtime increases 35–50%. Blasting delays and site flooding expected.'
                 : 'July–September: avg daily rainfall 12.85 mm/day, heavy rain days 6.38/mo, humidity 82.97%. Equipment downtime increases 35–50%. Blasting delays and site flooding expected.',
@@ -371,7 +395,7 @@ export function RiskWeather() {
             },
             {
               risk: 'MEDIUM' as const,
-              title: 'Moderate Risk — Transition',
+              title: 'Transition Months',
               desc: riskRegion === 'Balaghat'
                 ? 'June and October: avg daily rainfall 6.25 mm/day, heavy rain days 2.12/mo, humidity 68.33%. Monitor equipment availability closely. Plan contingency blasting schedules.'
                 : 'June and October: avg daily rainfall 4.36 mm/day, heavy rain days 1.12/mo, humidity 68.60%. Monitor equipment availability closely. Plan contingency blasting schedules.',
@@ -382,7 +406,7 @@ export function RiskWeather() {
             },
             {
               risk: 'LOW' as const,
-              title: 'Low Risk — Dry Season',
+              title: 'Dry Season',
               desc: riskRegion === 'Balaghat'
                 ? 'November–May: avg daily rainfall 0.44 mm/day, heavy rain days 0.12/mo, humidity 48.75%. Minimal rainfall impact on operations. Optimal window for maximising targets.'
                 : 'November–May: avg daily rainfall 0.45 mm/day, heavy rain days 0.00/mo, humidity 48.42%. Minimal rainfall impact on operations. Optimal window for maximising targets.',
@@ -393,45 +417,77 @@ export function RiskWeather() {
             },
           ].map(({ risk, title, desc, months, impact, stats, Icon }) => {
             const colors = {
-              HIGH:   { color: 'var(--status-critical)', bg: 'rgba(224,82,82,0.07)',  border: 'rgba(224,82,82,0.18)'  },
-              MEDIUM: { color: 'var(--status-warning)',  bg: 'rgba(217,119,7,0.07)', border: 'rgba(217,119,7,0.18)'  },
-              LOW:    { color: 'var(--status-ok)',        bg: 'rgba(34,197,94,0.06)', border: 'rgba(34,197,94,0.16)' },
+              HIGH:   { color: 'var(--status-critical)', bg: 'rgba(217,79,79,0.05)',   border: 'rgba(217,79,79,0.18)'  },
+              MEDIUM: { color: 'var(--status-warning)',  bg: 'rgba(204,112,10,0.05)',  border: 'rgba(204,112,10,0.18)' },
+              LOW:    { color: 'var(--status-ok)',        bg: 'rgba(29,185,84,0.05)', border: 'rgba(29,185,84,0.16)'  },
             }[risk]
 
             return (
               <div
                 key={risk}
-                className="rounded-lg p-3.5 flex flex-col justify-between"
-                style={{ background: colors.bg, border: `1px solid ${colors.border}` }}
+                className="flex flex-col"
+                style={{
+                  background: colors.bg,
+                  border: `1px solid ${colors.border}`,
+                  borderLeft: `3px solid ${colors.color}`,
+                  borderRadius: '3px',
+                  padding: '12px',
+                }}
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <div className="flex items-center gap-2">
-                      <Icon size={14} style={{ color: colors.color }} />
-                      <span className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>
-                        {title}
-                      </span>
-                    </div>
-                    <span className="text-[10px] font-coord px-1.5 py-0.5 rounded" style={{ background: 'var(--surface-3)', color: colors.color }}>
-                      {stats}
+                <div className="flex items-start justify-between gap-2 mb-2">
+                  <div className="flex items-center gap-1.5">
+                    <Icon size={11} strokeWidth={2} style={{ color: colors.color, flexShrink: 0 }} />
+                    <span
+                      style={{
+                        fontSize: '10px',
+                        fontWeight: 700,
+                        color: colors.color,
+                        letterSpacing: '0.07em',
+                        textTransform: 'uppercase',
+                      }}
+                    >
+                      {risk}
                     </span>
                   </div>
-                  <div className="section-title mb-1.5">{months} ({riskRegion})</div>
-                  <p className="text-xs leading-relaxed mb-3" style={{ color: 'var(--text-muted)' }}>
-                    {desc}
-                  </p>
+                  <span
+                    className="font-coord"
+                    style={{ fontSize: '9px', color: colors.color, opacity: 0.8 }}
+                  >
+                    {stats}
+                  </span>
                 </div>
-                <div>
-                  <div
-                    className="text-xs font-semibold px-2 py-1 rounded-sm"
+                <div
+                  className="font-semibold mb-1"
+                  style={{ fontSize: '12px', color: 'var(--text-primary)', letterSpacing: '-0.01em' }}
+                >
+                  {title}
+                </div>
+                <div className="section-title mb-1.5">{months} ({riskRegion})</div>
+                <p
+                  style={{
+                    fontSize: '11px',
+                    lineHeight: 1.55,
+                    color: 'var(--text-muted)',
+                    letterSpacing: '-0.005em',
+                    flex: 1,
+                  }}
+                >
+                  {desc}
+                </p>
+                <div
+                  className="mt-2 pt-2"
+                  style={{ borderTop: '1px solid rgba(255,255,255,0.05)' }}
+                >
+                  <span
                     style={{
-                      background: `${colors.color}18`,
+                      fontSize: '10px',
+                      fontWeight: 600,
                       color: colors.color,
-                      display: 'inline-block',
+                      letterSpacing: '-0.01em',
                     }}
                   >
                     {impact}
-                  </div>
+                  </span>
                 </div>
               </div>
             )
@@ -440,11 +496,11 @@ export function RiskWeather() {
 
         {/* Data intelligence note */}
         <div
-          className="mt-4 pt-3 flex items-start gap-2 text-xs"
+          className="mt-3 pt-3 flex items-start gap-2 text-xs"
           style={{ borderTop: '1px solid var(--border-subtle)', color: 'var(--text-muted)' }}
         >
-          <Info size={12} style={{ color: 'var(--chart-actual)', marginTop: '1px', flexShrink: 0 }} />
-          <span>
+          <Info size={11} style={{ color: 'var(--chart-actual)', marginTop: '2px', flexShrink: 0 }} />
+          <span style={{ fontSize: '10.5px', lineHeight: 1.5 }}>
             Weather risk is directly correlated with CatBoost production shortfall predictions.
             HIGH rainfall reduces simulated production by ~700 t/month.
             Each additional heavy rain day correlates with a ~1.2% increase in predicted shortfall,

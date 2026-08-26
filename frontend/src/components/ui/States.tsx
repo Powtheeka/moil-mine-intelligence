@@ -1,16 +1,39 @@
 import { cn } from '@/lib/utils'
-import { Loader2 } from 'lucide-react'
+import { Loader2, AlertTriangle, CircleSlash } from 'lucide-react'
 
 interface LoadingStateProps {
   message?: string
   className?: string
+  /** Compact mode for use inside chart panels */
+  compact?: boolean
 }
 
-export function LoadingState({ message = 'Loading data…', className }: LoadingStateProps) {
+export function LoadingState({ message = 'Loading data…', className, compact }: LoadingStateProps) {
+  if (compact) {
+    return (
+      <div className={cn('flex flex-col items-center justify-center gap-2 py-8', className)}>
+        <div className="loading-bar-track">
+          <div className="loading-bar-fill" />
+        </div>
+        <span className="state-message">{message}</span>
+      </div>
+    )
+  }
   return (
-    <div className={cn('flex flex-col items-center justify-center gap-3 py-12 text-muted-foreground', className)}>
-      <Loader2 size={24} className="animate-spin text-amber-500" />
-      <span className="text-sm">{message}</span>
+    <div className={cn('state-container', className)}>
+      <div
+        className="state-icon"
+        style={{ background: 'var(--surface-3)', border: '1px solid var(--border-mid)' }}
+      >
+        <Loader2 size={16} strokeWidth={1.75} style={{ color: 'var(--amber)' }} className="animate-spin-slow" />
+      </div>
+      <div>
+        <div className="state-title">Loading</div>
+        <div className="state-message mt-0.5">{message}</div>
+      </div>
+      <div className="loading-bar-track mt-2">
+        <div className="loading-bar-fill" />
+      </div>
     </div>
   )
 }
@@ -18,13 +41,33 @@ export function LoadingState({ message = 'Loading data…', className }: Loading
 interface ErrorStateProps {
   message?: string
   className?: string
+  compact?: boolean
 }
 
-export function ErrorState({ message = 'Failed to load data.', className }: ErrorStateProps) {
+export function ErrorState({ message = 'Failed to load data.', className, compact }: ErrorStateProps) {
+  if (compact) {
+    return (
+      <div className={cn('flex flex-col items-center justify-center gap-1.5 py-8', className)}>
+        <AlertTriangle size={14} strokeWidth={1.75} style={{ color: 'var(--status-critical)' }} />
+        <span className="state-message" style={{ color: 'var(--status-critical)' }}>{message}</span>
+      </div>
+    )
+  }
   return (
-    <div className={cn('flex flex-col items-center justify-center gap-2 py-12 text-muted-foreground', className)}>
-      <span className="text-3xl">⚠</span>
-      <span className="text-sm text-red-400">{message}</span>
+    <div className={cn('state-container', className)}>
+      <div
+        className="state-icon"
+        style={{
+          background: 'rgba(217, 79, 79, 0.08)',
+          border: '1px solid rgba(217, 79, 79, 0.2)',
+        }}
+      >
+        <AlertTriangle size={16} strokeWidth={1.75} style={{ color: 'var(--status-critical)' }} />
+      </div>
+      <div>
+        <div className="state-title">Data Unavailable</div>
+        <div className="state-message mt-0.5">{message}</div>
+      </div>
     </div>
   )
 }
@@ -32,13 +75,30 @@ export function ErrorState({ message = 'Failed to load data.', className }: Erro
 interface EmptyStateProps {
   message?: string
   className?: string
+  compact?: boolean
 }
 
-export function EmptyState({ message = 'No data available.', className }: EmptyStateProps) {
+export function EmptyState({ message = 'No data available.', className, compact }: EmptyStateProps) {
+  if (compact) {
+    return (
+      <div className={cn('flex flex-col items-center justify-center gap-1.5 py-8', className)}>
+        <CircleSlash size={14} strokeWidth={1.5} style={{ color: 'var(--text-muted)' }} />
+        <span className="state-message">{message}</span>
+      </div>
+    )
+  }
   return (
-    <div className={cn('flex flex-col items-center justify-center gap-2 py-12 text-muted-foreground', className)}>
-      <span className="text-3xl opacity-40">◌</span>
-      <span className="text-sm">{message}</span>
+    <div className={cn('state-container', className)}>
+      <div
+        className="state-icon"
+        style={{ background: 'var(--surface-3)', border: '1px solid var(--border-mid)' }}
+      >
+        <CircleSlash size={16} strokeWidth={1.5} style={{ color: 'var(--text-muted)' }} />
+      </div>
+      <div>
+        <div className="state-title">No Data</div>
+        <div className="state-message mt-0.5">{message}</div>
+      </div>
     </div>
   )
 }

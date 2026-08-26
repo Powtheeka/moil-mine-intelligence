@@ -763,13 +763,11 @@ export function ReserveIntelligence() {
         <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
           {/* Main Leaflet Continuous Heatmap Container */}
           <div
-            className="xl:col-span-2 overflow-hidden flex flex-col relative"
+            className="xl:col-span-2 overflow-hidden flex flex-col relative card-panel"
             style={{
               height: 600,
               background: 'var(--surface-0)',
-              border: '1px solid var(--border-mid)',
-              borderTop: '2px solid var(--amber)',
-              borderRadius: '3px',
+              padding: 0,
             }}
           >
             {/* Heatmap Floating Interactive Control HUD */}
@@ -1058,19 +1056,18 @@ export function ReserveIntelligence() {
 
               {/* On-Map Professional Heatmap HUD Legend */}
               <div
-                className="absolute bottom-3 left-3 z-[400] px-3 py-2.5 rounded-md shadow-2xl pointer-events-auto"
+                className="absolute bottom-3 left-3 z-[400] px-3 py-2.5 rounded-sm shadow-2xl pointer-events-auto"
                 style={{
-                  background: 'rgba(15, 18, 24, 0.94)',
-                  backdropFilter: 'blur(8px)',
+                  background: 'var(--surface-2)',
                   border: '1px solid var(--border-strong)',
                   minWidth: '260px',
                 }}
               >
                 <div className="flex items-center justify-between gap-3 mb-1.5">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-primary)]">
+                  <span className="section-title text-[var(--text-primary)]">
                     Manganese Prospectivity
                   </span>
-                  <span className="text-[9px] font-mono text-amber-400 font-semibold">
+                  <span className="text-[9px] font-coord font-semibold" style={{ color: 'var(--amber-light)' }}>
                     CatBoost · {dedicatedHeatmapData.length} pts
                   </span>
                 </div>
@@ -1104,13 +1101,16 @@ export function ReserveIntelligence() {
           {/* Right Column: ML Exploration Intelligence & Target Ranking */}
           <div className="space-y-3">
             {/* Model Confidence & Core Stats Card */}
-            <div className="card-panel p-3.5" style={{ borderTop: '2px solid var(--amber)' }}>
+            <div className="card-panel p-3.5">
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-1.5">
-                  <Sparkles size={14} className="text-amber-400" />
-                  <span className="section-title">ML Prospectivity Summary</span>
+                  <Sparkles size={12} style={{ color: 'var(--amber)' }} />
+                  <span className="section-header">ML Prospectivity Summary</span>
                 </div>
-                <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                <span
+                  className="px-1.5 py-0.5 rounded-sm text-[9px] font-coord font-bold"
+                  style={{ background: 'var(--amber-dim)', color: 'var(--amber-light)', border: '1px solid var(--amber-border)' }}
+                >
                   Confidence: 94.2%
                 </span>
               </div>
@@ -1232,10 +1232,10 @@ export function ReserveIntelligence() {
             ) : null}
 
             {/* Top 5 High-Yield Exploration Target Areas */}
-            <div className="card-panel p-3.5" style={{ borderTop: '2px solid var(--border-strong)' }}>
+            <div className="card-panel p-3.5">
               <div className="flex items-center justify-between mb-2">
-                <span className="section-title">Top Exploration Targets</span>
-                <span className="text-[9px] font-mono text-[var(--text-muted)]">Ranked by CatBoost</span>
+                <span className="section-header">Top Exploration Targets</span>
+                <span className="text-[9px] font-coord" style={{ color: 'var(--text-muted)' }}>Ranked by CatBoost</span>
               </div>
 
               <div className="space-y-2 max-h-[260px] overflow-y-auto pr-1">
@@ -1288,13 +1288,11 @@ export function ReserveIntelligence() {
         <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
           {/* Main Leaflet Map View */}
           <div
-            className="xl:col-span-2 overflow-hidden flex flex-col"
+            className="xl:col-span-2 overflow-hidden flex flex-col card-panel"
             style={{
               height: 560,
               background: 'var(--surface-0)',
-              border: '1px solid var(--border-mid)',
-              borderTop: '2px solid var(--amber)',
-              borderRadius: '3px',
+              padding: 0,
             }}
           >
             {/* Map Top Bar: Filter & Layer Controls */}

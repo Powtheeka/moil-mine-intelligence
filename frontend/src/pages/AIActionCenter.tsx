@@ -126,11 +126,11 @@ export function AIActionCenter() {
   ] : []
 
   return (
-    <div className="space-y-5 animate-fade-in">
+    <div className="space-y-4 animate-fade-in">
       {/* ── Header ────────────────────────────────────────────────────────── */}
       <div className="flex items-start justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             <h1 className="page-title">AI Action Center</h1>
             <span
               className="flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-sm"
@@ -140,13 +140,13 @@ export function AIActionCenter() {
                 border: '1px solid var(--amber-border)',
               }}
             >
-              <Sparkles size={11} /> Decision Engine v1.0
+              <Sparkles size={10} /> Decision Engine v1.0
             </span>
           </div>
-          <p className="text-xs mt-0.5" style={{ color: 'var(--text-muted)' }}>
+          <p className="mt-1" style={{ fontSize: '11px', color: 'var(--text-muted)', letterSpacing: '-0.005em' }}>
             Automated optimization matrix · Root-cause diagnostics · Multi-action synergy evaluation
-            {region !== 'All' && <span style={{ color: 'var(--amber)', marginLeft: 6 }}>· {region}</span>}
-            {scenario !== 'Normal' && <span style={{ color: 'var(--amber-light)', marginLeft: 6 }}>· {scenario} scenario active in Production Intelligence</span>}
+            {region !== 'All' && <span style={{ color: 'var(--amber-light)', marginLeft: 6 }}>· {region}</span>}
+            {scenario !== 'Normal' && <span style={{ color: 'var(--chart-actual)', marginLeft: 6 }}>· {scenario} scenario</span>}
           </p>
         </div>
 
@@ -157,27 +157,27 @@ export function AIActionCenter() {
       <div className="card-panel p-3.5">
         <div className="flex items-center justify-between mb-2.5">
           <span className="section-title">Operational Scenario Presets</span>
-          <span className="text-[10px]" style={{ color: 'var(--text-muted)' }}>Select a scenario to evaluate AI response</span>
+          <span style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Select scenario to evaluate AI response</span>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
           {PRESETS.map(p => {
             const isActive = activePreset === p.name
             return (
               <button
                 key={p.name}
                 onClick={() => selectPreset(p)}
-                className="p-3 rounded-md text-left transition-all"
+                className="p-2.5 text-left transition-all cursor-pointer"
                 style={{
                   background: isActive ? 'var(--surface-3)' : 'var(--surface-2)',
-                  border: isActive ? '1px solid var(--amber-border)' : '1px solid var(--border-subtle)',
-                  boxShadow: isActive ? '0 0 12px rgba(196,130,10,0.12)' : 'none',
+                  border: isActive ? '1px solid var(--amber)' : '1px solid var(--border-mid)',
+                  borderRadius: '3px',
                 }}
               >
-                <div className="text-xs font-semibold flex items-center justify-between" style={{ color: isActive ? 'var(--amber-light)' : 'var(--text-primary)' }}>
+                <div className="flex items-center justify-between font-semibold" style={{ fontSize: '11.5px', color: isActive ? 'var(--amber-light)' : 'var(--text-primary)' }}>
                   <span>{p.name}</span>
-                  {isActive && <CheckCircle size={12} style={{ color: 'var(--amber-light)' }} />}
+                  {isActive && <CheckCircle size={11} style={{ color: 'var(--amber-light)' }} />}
                 </div>
-                <div className="text-[11px] mt-1 line-clamp-2" style={{ color: 'var(--text-muted)' }}>{p.desc}</div>
+                <div className="line-clamp-2 mt-1" style={{ fontSize: '10.5px', color: 'var(--text-muted)', lineHeight: 1.4 }}>{p.desc}</div>
               </button>
             )
           })}
@@ -189,30 +189,30 @@ export function AIActionCenter() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 items-stretch">
           {/* 1. Baseline */}
           <div
-            className="card-panel p-4 flex flex-col justify-between"
-            style={{ borderTop: '2px solid var(--status-critical)' }}
+            className="card-panel p-3.5 flex flex-col justify-between"
+            style={{ borderLeft: '3px solid var(--status-critical)' }}
           >
             <div>
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold uppercase tracking-widest" style={{ color: 'var(--status-critical)' }}>
+                <span className="section-title" style={{ color: 'var(--status-critical)' }}>
                   1. Current Baseline
                 </span>
                 <RiskBadge level={result.risk_level} size="sm" />
               </div>
-              <div className="mt-3">
-                <div className="text-xs" style={{ color: 'var(--text-muted)' }}>Production Without Intervention</div>
-                <div className="text-2xl font-bold tabular-nums mt-0.5" style={{ color: 'var(--text-primary)' }}>
+              <div className="mt-2.5">
+                <div className="stat-label">Output Without Action</div>
+                <div className="stat-number mt-0.5" style={{ color: 'var(--text-primary)' }}>
                   {formatTonnes(result.current_production)}
                 </div>
               </div>
             </div>
 
-            <div className="mt-4 pt-3 text-xs space-y-1" style={{ borderTop: '1px solid var(--border-subtle)' }}>
+            <div className="mt-3 pt-2.5 space-y-1 text-xs" style={{ borderTop: '1px solid var(--border-subtle)' }}>
               <div className="flex justify-between" style={{ color: 'var(--text-muted)' }}>
                 <span>Target:</span>
                 <span className="font-coord" style={{ color: 'var(--text-primary)' }}>{formatTonnes(TARGET)}</span>
               </div>
-              <div className="flex justify-between font-medium" style={{ color: 'var(--status-critical)' }}>
+              <div className="flex justify-between font-semibold" style={{ color: 'var(--status-critical)' }}>
                 <span>Initial Shortfall:</span>
                 <span className="font-coord">-{formatTonnes(baselineShortfall)} ({formatPct((baselineShortfall / TARGET) * 100)})</span>
               </div>
@@ -221,26 +221,23 @@ export function AIActionCenter() {
 
           {/* 2. AI Recommendation */}
           <div
-            className="card-panel p-4 flex flex-col justify-between relative overflow-hidden"
-            style={{ borderTop: '2px solid var(--amber)' }}
+            className="card-panel p-3.5 flex flex-col justify-between"
+            style={{ borderLeft: '3px solid var(--amber)' }}
           >
-            <div className="absolute top-2 right-2 opacity-5 pointer-events-none">
-              <Sparkles size={72} style={{ color: 'var(--amber)' }} />
-            </div>
             <div>
-              <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest" style={{ color: 'var(--amber-light)' }}>
-                <Cpu size={12} /> 2. AI Recommended Plan
+              <div className="flex items-center gap-1.5 section-title" style={{ color: 'var(--amber-light)' }}>
+                <Cpu size={11} /> 2. AI Recommended Plan
               </div>
-              <div className="mt-3">
-                <div className="text-xs" style={{ color: 'var(--text-muted)' }}>Total Recoverable Tonnage</div>
-                <div className="text-2xl font-bold tabular-nums mt-0.5" style={{ color: 'var(--amber-light)' }}>
+              <div className="mt-2.5">
+                <div className="stat-label">Total Recoverable Output</div>
+                <div className="stat-number mt-0.5" style={{ color: 'var(--amber-light)' }}>
                   +{formatTonnes(result.shortfall_reduction)}
                 </div>
               </div>
             </div>
 
-            <div className="mt-4 pt-3 text-xs" style={{ borderTop: '1px solid var(--border-subtle)' }}>
-              <div className="text-[11px] font-semibold mb-1.5" style={{ color: 'var(--text-secondary)' }}>
+            <div className="mt-3 pt-2.5 text-xs" style={{ borderTop: '1px solid var(--border-subtle)' }}>
+              <div className="section-title mb-1.5">
                 {result.recommended_actions.length} Interventions Selected:
               </div>
               <div className="flex flex-wrap gap-1">
@@ -263,37 +260,44 @@ export function AIActionCenter() {
 
           {/* 3. Optimized Result */}
           <div
-            className="card-panel p-4 flex flex-col justify-between"
-            style={{ borderTop: '2px solid var(--status-ok)' }}
+            className="card-panel p-3.5 flex flex-col justify-between"
+            style={{ borderLeft: '3px solid var(--status-ok)' }}
           >
             <div>
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold uppercase tracking-widest" style={{ color: 'var(--status-ok)' }}>
+                <span className="section-title" style={{ color: 'var(--status-ok)' }}>
                   3. Optimized Result
                 </span>
                 <span
-                  className="text-[10px] font-bold px-2 py-0.5 rounded-sm"
-                  style={{ background: 'rgba(34,197,94,0.1)', color: 'var(--status-ok)' }}
+                  style={{
+                    fontSize: '9px',
+                    fontWeight: 700,
+                    padding: '2px 6px',
+                    borderRadius: '2px',
+                    background: 'rgba(29,185,84,0.08)',
+                    color: 'var(--status-ok)',
+                    border: '1px solid rgba(29,185,84,0.2)',
+                  }}
                 >
                   {recoveryPct}% RECOVERED
                 </span>
               </div>
-              <div className="mt-3">
-                <div className="text-xs" style={{ color: 'var(--text-muted)' }}>Optimized Projected Output</div>
-                <div className="text-2xl font-bold tabular-nums mt-0.5" style={{ color: 'var(--status-ok)' }}>
+              <div className="mt-2.5">
+                <div className="stat-label">Optimized Output</div>
+                <div className="stat-number mt-0.5" style={{ color: 'var(--status-ok)' }}>
                   {formatTonnes(result.optimized_production)}
                 </div>
               </div>
             </div>
 
-            <div className="mt-4 pt-3 text-xs space-y-1" style={{ borderTop: '1px solid var(--border-subtle)' }}>
+            <div className="mt-3 pt-2.5 space-y-1 text-xs" style={{ borderTop: '1px solid var(--border-subtle)' }}>
               <div className="flex justify-between" style={{ color: 'var(--text-muted)' }}>
                 <span>Remaining Shortfall:</span>
                 <span className="font-coord font-medium" style={{ color: 'var(--text-primary)' }}>
                   {optimizedShortfall > 0 ? `-${formatTonnes(optimizedShortfall)}` : '0 t (Target Met)'}
                 </span>
               </div>
-              <div className="flex justify-between font-medium" style={{ color: 'var(--status-ok)' }}>
+              <div className="flex justify-between font-semibold" style={{ color: 'var(--status-ok)' }}>
                 <span>Net Improvement:</span>
                 <span className="font-coord">+{formatTonnes(result.shortfall_reduction)}</span>
               </div>
@@ -304,54 +308,54 @@ export function AIActionCenter() {
 
       {/* ── Action Breakdown & Diagnostics ──────────────────────────────────── */}
       {result && (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
           {/* Diagnostic Reasons & Comparison Chart */}
           <div className="card-panel p-4 space-y-3">
             <SectionHeader title="Root-Cause Risk Diagnosis" subtitle="Triggered by operational conditions" />
             {result.reasons.length === 0 ? (
               <div
-                className="flex items-center gap-2 p-3 rounded-md text-xs"
-                style={{ background: 'rgba(34,197,94,0.08)', border: '1px solid rgba(34,197,94,0.2)', color: 'var(--status-ok)' }}
+                className="flex items-center gap-2 p-2.5 rounded-sm text-xs"
+                style={{ background: 'rgba(29,185,84,0.05)', border: '1px solid rgba(29,185,84,0.18)', color: 'var(--status-ok)' }}
               >
-                <ShieldCheck size={15} /> All operational parameters are within standard safe tolerances.
+                <ShieldCheck size={13} /> All operational parameters are within standard safe tolerances.
               </div>
             ) : (
-              <div className="space-y-2">
+              <div className="space-y-1.5">
                 {result.reasons.map((r, i) => (
                   <div
                     key={i}
-                    className="flex items-start gap-2.5 p-2.5 rounded-md text-xs"
-                    style={{ background: 'rgba(224,82,82,0.08)', border: '1px solid rgba(224,82,82,0.2)' }}
+                    className="flex items-start gap-2 p-2 rounded-sm text-xs"
+                    style={{ background: 'rgba(217,79,79,0.05)', border: '1px solid rgba(217,79,79,0.18)', borderLeft: '2px solid var(--status-critical)' }}
                   >
-                    <AlertTriangle size={13} style={{ color: 'var(--status-critical)', marginTop: '2px', flexShrink: 0 }} />
-                    <span style={{ color: 'var(--text-primary)', fontWeight: 500 }}>{r}</span>
+                    <AlertTriangle size={11} style={{ color: 'var(--status-critical)', marginTop: '2px', flexShrink: 0 }} />
+                    <span style={{ color: 'var(--text-primary)', fontWeight: 500, fontSize: '11px' }}>{r}</span>
                   </div>
                 ))}
               </div>
             )}
 
             {/* Comparison Bar Chart */}
-            <div className="mt-4 pt-3" style={{ borderTop: '1px solid var(--border-subtle)' }}>
+            <div className="mt-3 pt-3" style={{ borderTop: '1px solid var(--border-subtle)' }}>
               <div className="section-title mb-2">Production vs Shortfall Comparison</div>
               <div className="h-44">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={comparisonData} margin={{ top: 8, right: 12, left: -20, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="0" stroke="var(--border-subtle)" vertical={false} />
-                    <XAxis dataKey="stage" tick={{ fill: 'var(--text-secondary)', fontSize: 10 }} axisLine={false} tickLine={false} />
-                    <YAxis tick={{ fill: 'var(--text-muted)', fontSize: 10 }} axisLine={false} tickLine={false} unit=" t" />
+                  <BarChart data={comparisonData} margin={{ top: 6, right: 12, left: -20, bottom: 0 }}>
+                    <CartesianGrid strokeDasharray="2 4" stroke="var(--border-subtle)" vertical={false} />
+                    <XAxis dataKey="stage" tick={{ fill: 'var(--text-secondary)', fontSize: 9.5, fontFamily: 'Inter' }} axisLine={false} tickLine={false} />
+                    <YAxis tick={{ fill: 'var(--text-muted)', fontSize: 9.5, fontFamily: 'Inter' }} axisLine={false} tickLine={false} unit=" t" width={40} />
                     <Tooltip
                       contentStyle={{
                         background: 'var(--surface-2)',
                         border: '1px solid var(--border-strong)',
-                        borderRadius: '6px',
-                        fontSize: 11,
+                        borderRadius: '3px',
+                        fontSize: '11px',
                         color: 'var(--text-primary)',
                       }}
                       formatter={(v: number) => [`${v.toLocaleString('en-IN')} t`, '']}
                     />
-                    <Legend wrapperStyle={{ fontSize: 10, color: 'var(--text-muted)', paddingTop: 4 }} iconSize={7} />
-                    <Bar dataKey="Production" fill="var(--chart-predicted)" radius={[2, 2, 0, 0]} maxBarSize={28} />
-                    <Bar dataKey="Shortfall" fill="var(--status-critical)" radius={[2, 2, 0, 0]} maxBarSize={28} />
+                    <Legend wrapperStyle={{ fontSize: 10, color: 'var(--text-muted)', paddingTop: 4, fontFamily: 'Inter' }} iconSize={7} />
+                    <Bar dataKey="Production" fill="var(--chart-predicted)" radius={[2, 2, 0, 0]} maxBarSize={24} />
+                    <Bar dataKey="Shortfall" fill="var(--status-critical)" radius={[2, 2, 0, 0]} maxBarSize={24} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -361,7 +365,7 @@ export function AIActionCenter() {
           {/* Action Impact Breakdown */}
           <div className="card-panel p-4 space-y-3">
             <SectionHeader title="Recommended Intervention Details" subtitle="Calculated contribution to shortfall reduction" />
-            <div className="space-y-2.5">
+            <div className="space-y-2">
               {result.recommended_actions.map(actName => {
                 const meta = ACTION_METADATA[actName] || {
                   desc: 'Operational intervention approved by decision matrix.',
@@ -374,21 +378,21 @@ export function AIActionCenter() {
                 return (
                   <div
                     key={actName}
-                    className="p-3 rounded-md flex items-start gap-3"
+                    className="p-3 rounded-sm flex items-start gap-2.5"
                     style={{ background: 'var(--surface-3)', border: '1px solid var(--border-subtle)' }}
                   >
                     <div
-                      className="w-8 h-8 rounded-md flex items-center justify-center flex-shrink-0"
+                      className="w-7 h-7 rounded-sm flex items-center justify-center flex-shrink-0"
                       style={{ background: 'var(--surface-0)', border: '1px solid var(--border-mid)' }}
                     >
-                      <Icon size={14} style={{ color: meta.color }} />
+                      <Icon size={12} style={{ color: meta.color }} />
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold" style={{ color: 'var(--text-primary)' }}>{actName}</span>
-                        <span className="text-xs font-bold font-coord" style={{ color: 'var(--status-ok)' }}>+{meta.impact} t</span>
+                        <span className="font-semibold" style={{ fontSize: '11.5px', color: 'var(--text-primary)' }}>{actName}</span>
+                        <span className="font-bold font-coord" style={{ fontSize: '11.5px', color: 'var(--status-ok)' }}>+{meta.impact} t</span>
                       </div>
-                      <p className="text-[11px] mt-1 leading-relaxed" style={{ color: 'var(--text-muted)' }}>{meta.desc}</p>
+                      <p style={{ fontSize: '10.5px', marginTop: '3px', lineHeight: 1.45, color: 'var(--text-muted)' }}>{meta.desc}</p>
                     </div>
                   </div>
                 )

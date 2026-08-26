@@ -11,7 +11,7 @@ import {
 } from 'recharts'
 import {
   Wrench, Timer, Activity, AlertOctagon, CheckCircle2,
-  Clock, ShieldAlert, Cpu, Layers,
+  Clock, ShieldAlert, Cpu,
 } from 'lucide-react'
 
 // Custom tooltip
@@ -27,24 +27,26 @@ function OperationsTooltip({
   if (!active || !payload?.length) return null
   return (
     <div
-      className="text-xs shadow-2xl"
       style={{
         background: 'var(--surface-2)',
         border: '1px solid var(--border-strong)',
-        borderRadius: '6px',
-        padding: '10px 14px',
+        borderRadius: '3px',
+        padding: '8px 12px',
         minWidth: '180px',
+        fontSize: '11px',
+        boxShadow: 'var(--shadow-float)',
       }}
     >
-      <div className="font-semibold mb-2" style={{ color: 'var(--text-primary)', fontSize: '11px' }}>
+      <div style={{ fontWeight: 600, marginBottom: '6px', color: 'var(--text-primary)', fontSize: '10px', letterSpacing: '0.02em', textTransform: 'uppercase' }}>
         {label}
       </div>
       {payload.map(p => (
-        <div key={p.name} className="flex items-center justify-between gap-5 py-0.5">
-          <span className="flex items-center gap-1.5" style={{ color: 'var(--text-muted)' }}>
-            <span style={{ color: p.color }}>●</span> {p.name}:
+        <div key={p.name} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px', padding: '2px 0' }}>
+          <span style={{ display: 'flex', alignItems: 'center', gap: '5px', color: 'var(--text-muted)' }}>
+            <span style={{ width: 6, height: 6, borderRadius: '50%', background: p.color, flexShrink: 0, display: 'inline-block' }} />
+            {p.name}:
           </span>
-          <span className="tabular-nums font-semibold" style={{ color: 'var(--text-primary)' }}>
+          <span style={{ fontVariantNumeric: 'tabular-nums', fontWeight: 500, color: 'var(--text-primary)' }}>
             {typeof p.value === 'number'
               ? p.name.includes('%')
                 ? `${p.value}%`
@@ -121,19 +123,20 @@ export function Operations() {
   if (error) return <ErrorState message={error} />
 
   return (
-    <div className="space-y-5 animate-fade-in">
+    <div className="space-y-4 animate-fade-in">
       {/* ── Header ────────────────────────────────────────────────────────── */}
       <div className="flex items-start justify-between gap-4">
         <div>
           <h1 className="page-title">Operations Intelligence</h1>
-          <p className="text-xs mt-0.5" style={{ color: 'var(--text-muted)' }}>
+          <p className="mt-1" style={{ fontSize: '11px', color: 'var(--text-muted)', letterSpacing: '-0.005em' }}>
             Equipment health · Blasting cycles · Shift working baseline (208h standard) · Downtime diagnostics
           </p>
         </div>
         <div
-          className="p-1 rounded-lg flex items-center gap-1"
-          style={{ background: 'var(--surface-2)', border: '1px solid var(--border-subtle)' }}
+          className="flex items-center gap-1 px-3 py-1.5"
+          style={{ background: 'var(--surface-2)', border: '1px solid var(--border-mid)', borderRadius: '3px' }}
         >
+          <span className="section-title mr-1">Region:</span>
           {(['All', 'Balaghat', 'Bhandara'] as const).map(r => (
             <button
               key={r}
@@ -147,14 +150,14 @@ export function Operations() {
       </div>
 
       {/* ── Operational KPIs ────────────────────────────────────────────────── */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
         <StatCard
           label="Equipment Availability"
           value="82.4"
           unit="%"
           sub="Safe threshold ≥ 75%"
           accent="green"
-          icon={<Cpu size={13} />}
+          icon={Cpu}
           prominent
         />
         <StatCard
@@ -163,7 +166,7 @@ export function Operations() {
           unit="hrs"
           sub="Safe limit < 5.0h"
           accent="amber"
-          icon={<Wrench size={13} />}
+          icon={Wrench}
           prominent
         />
         <StatCard
@@ -172,7 +175,7 @@ export function Operations() {
           unit="hrs"
           sub="Critical at ≥ 2.0h"
           accent="default"
-          icon={<Timer size={13} />}
+          icon={Timer}
         />
         <StatCard
           label="Working Baseline"
@@ -180,7 +183,7 @@ export function Operations() {
           unit="hrs"
           sub="26 days × 8h shifts"
           accent="default"
-          icon={<Clock size={13} />}
+          icon={Clock}
         />
         <StatCard
           label="Downtime Penalty"
@@ -188,7 +191,7 @@ export function Operations() {
           unit="t/hr"
           sub="Loss rate per unit"
           accent="red"
-          icon={<AlertOctagon size={13} />}
+          icon={AlertOctagon}
         />
         <StatCard
           label="Blasting Penalty"
@@ -196,38 +199,38 @@ export function Operations() {
           unit="t/hr"
           sub="Extraction cycle loss"
           accent="amber"
-          icon={<Activity size={13} />}
+          icon={Activity}
         />
       </div>
 
       {/* ── Main Analysis Grid ──────────────────────────────────────────────── */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
         {/* Scenario Impact on Production */}
         <ChartContainer
           title="Operational Scenario Impact"
           subtitle="Predicted production & shortfall across operational modes (tonnes)"
           height="h-64"
-          accent="var(--chart-predicted)"
         >
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={disruptionData} margin={{ top: 8, right: 12, left: -14, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="0" stroke="var(--border-subtle)" vertical={false} />
+            <BarChart data={disruptionData} margin={{ top: 6, right: 12, left: -16, bottom: 0 }}>
+              <CartesianGrid strokeDasharray="2 4" stroke="var(--border-subtle)" vertical={false} />
               <XAxis
                 dataKey="category"
-                tick={{ fill: 'var(--text-muted)', fontSize: 9.5 }}
+                tick={{ fill: 'var(--text-muted)', fontSize: 9.5, fontFamily: 'Inter' }}
                 axisLine={false}
                 tickLine={false}
               />
               <YAxis
-                tick={{ fill: 'var(--text-muted)', fontSize: 10 }}
+                tick={{ fill: 'var(--text-muted)', fontSize: 9.5, fontFamily: 'Inter' }}
                 axisLine={false}
                 tickLine={false}
                 tickFormatter={v => `${(v / 1000).toFixed(0)}k`}
+                width={32}
               />
               <Tooltip content={<OperationsTooltip />} />
-              <Legend wrapperStyle={{ fontSize: 11, color: 'var(--text-muted)', paddingTop: '8px' }} iconSize={7} />
-              <Bar dataKey="avgPredicted" name="Predicted Production" fill="var(--chart-predicted)" radius={[2, 2, 0, 0]} maxBarSize={22} />
-              <Bar dataKey="avgShortfall" name="Predicted Shortfall" fill="var(--status-critical)" radius={[2, 2, 0, 0]} maxBarSize={22} />
+              <Legend wrapperStyle={{ fontSize: 10, color: 'var(--text-muted)', paddingTop: '8px' }} iconSize={7} />
+              <Bar dataKey="avgPredicted" name="Predicted Production" fill="var(--chart-predicted)" radius={[2, 2, 0, 0]} maxBarSize={20} />
+              <Bar dataKey="avgShortfall" name="Predicted Shortfall" fill="var(--status-critical)" radius={[2, 2, 0, 0]} maxBarSize={20} />
             </BarChart>
           </ResponsiveContainer>
         </ChartContainer>
@@ -237,29 +240,28 @@ export function Operations() {
           title="Hourly Production Loss Curve"
           subtitle="Cumulative tonnage penalty by downtime and delay duration (t)"
           height="h-64"
-          accent="var(--chart-actual)"
         >
           <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={lossCurveData} margin={{ top: 8, right: 16, left: -14, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="0" stroke="var(--border-subtle)" vertical={false} />
-              <XAxis dataKey="hour" tick={{ fill: 'var(--text-muted)', fontSize: 10 }} axisLine={false} tickLine={false} />
-              <YAxis tick={{ fill: 'var(--text-muted)', fontSize: 10 }} axisLine={false} tickLine={false} unit=" t" />
+            <LineChart data={lossCurveData} margin={{ top: 6, right: 14, left: -16, bottom: 0 }}>
+              <CartesianGrid strokeDasharray="2 4" stroke="var(--border-subtle)" vertical={false} />
+              <XAxis dataKey="hour" tick={{ fill: 'var(--text-muted)', fontSize: 9.5, fontFamily: 'Inter' }} axisLine={false} tickLine={false} />
+              <YAxis tick={{ fill: 'var(--text-muted)', fontSize: 9.5, fontFamily: 'Inter' }} axisLine={false} tickLine={false} unit=" t" width={36} />
               <Tooltip content={<OperationsTooltip />} />
-              <Legend wrapperStyle={{ fontSize: 11, color: 'var(--text-muted)', paddingTop: '8px' }} iconSize={7} />
-              <Line type="monotone" dataKey="downtimeLoss" name="Downtime Loss (70t/h)" stroke="var(--chart-predicted)" strokeWidth={2} dot={{ r: 3, fill: 'var(--chart-predicted)' }} />
-              <Line type="monotone" dataKey="blastingLoss" name="Blasting Delay (50t/h)" stroke="var(--chart-actual)" strokeWidth={2} dot={{ r: 3, fill: 'var(--chart-actual)' }} />
-              <Line type="monotone" dataKey="compoundLoss" name="Combined Loss (120t/h)" stroke="var(--status-critical)" strokeWidth={2} strokeDasharray="3 3" dot={{ r: 3, fill: 'var(--status-critical)' }} />
+              <Legend wrapperStyle={{ fontSize: 10, color: 'var(--text-muted)', paddingTop: '8px' }} iconSize={7} />
+              <Line type="monotone" dataKey="downtimeLoss" name="Downtime Loss (70t/h)" stroke="var(--chart-predicted)" strokeWidth={1.75} dot={{ r: 3, fill: 'var(--chart-predicted)', strokeWidth: 0 }} />
+              <Line type="monotone" dataKey="blastingLoss" name="Blasting Delay (50t/h)" stroke="var(--chart-actual)" strokeWidth={1.75} dot={{ r: 3, fill: 'var(--chart-actual)', strokeWidth: 0 }} />
+              <Line type="monotone" dataKey="compoundLoss" name="Combined Loss (120t/h)" stroke="var(--status-critical)" strokeWidth={1.75} strokeDasharray="3 3" dot={{ r: 3, fill: 'var(--status-critical)', strokeWidth: 0 }} />
             </LineChart>
           </ResponsiveContainer>
         </ChartContainer>
       </div>
 
       {/* ── Equipment Health & Operational Guardrails ────────────────────────── */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
         {/* Guardrail Cards */}
         <div className="card-panel p-4 space-y-3">
           <SectionHeader title="Operational Thresholds" subtitle="MOIL Production Engine parameters" />
-          <div className="space-y-2.5">
+          <div className="space-y-2">
             {[
               {
                 title: 'Equipment Availability',
@@ -285,20 +287,20 @@ export function Operations() {
             ].map(item => (
               <div
                 key={item.title}
-                className="rounded-md p-3"
-                style={{ background: 'var(--surface-3)', border: '1px solid var(--border-subtle)' }}
+                className="p-2.5"
+                style={{ background: 'var(--surface-3)', border: '1px solid var(--border-subtle)', borderRadius: '3px' }}
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold" style={{ color: 'var(--text-primary)' }}>{item.title}</span>
+                  <span className="font-semibold" style={{ fontSize: '11.5px', color: 'var(--text-primary)' }}>{item.title}</span>
                   <span
-                    className="text-xs font-bold"
-                    style={{ color: item.status === 'warning' ? 'var(--status-warning)' : 'var(--status-ok)' }}
+                    className="font-bold tabular-nums"
+                    style={{ fontSize: '11.5px', color: item.status === 'warning' ? 'var(--status-warning)' : 'var(--status-ok)' }}
                   >
                     {item.value}
                   </span>
                 </div>
-                <div className="text-[11px] mt-1" style={{ color: 'var(--text-muted)' }}>{item.threshold}</div>
-                <div className="text-[10px] mt-1 font-coord" style={{ color: 'var(--text-secondary)' }}>{item.note}</div>
+                <div style={{ fontSize: '10.5px', marginTop: '3px', color: 'var(--text-muted)' }}>{item.threshold}</div>
+                <div className="font-coord" style={{ fontSize: '9.5px', marginTop: '3px', color: 'var(--text-secondary)' }}>{item.note}</div>
               </div>
             ))}
           </div>
@@ -307,13 +309,13 @@ export function Operations() {
         {/* Live Operational Directives */}
         <div className="lg:col-span-2 card-panel p-4 space-y-3">
           <SectionHeader title="Active Operational Directives" subtitle="Shift supervisor & engineering action protocols" />
-          <div className="space-y-2.5">
+          <div className="space-y-2">
             {[
               {
                 icon: ShieldAlert,
                 color: 'var(--status-warning)',
-                bg: 'rgba(217,119,7,0.08)',
-                border: 'rgba(217,119,7,0.22)',
+                bg: 'rgba(204,112,10,0.05)',
+                border: 'rgba(204,112,10,0.18)',
                 title: 'Preventive Haulage Fleet Inspection (Balaghat Mine)',
                 desc: 'Fleet telemetry indicates hydraulic pressure variance on dumper units D-04 and D-07. Schedule 30-min preventive inspection between shift change to avoid +3h unplanned downtime.',
                 tag: 'HIGH PRIORITY',
@@ -321,8 +323,8 @@ export function Operations() {
               {
                 icon: CheckCircle2,
                 color: 'var(--status-ok)',
-                bg: 'rgba(34,197,94,0.08)',
-                border: 'rgba(34,197,94,0.2)',
+                bg: 'rgba(29,185,84,0.05)',
+                border: 'rgba(29,185,84,0.16)',
                 title: 'Blasting Window Synchronization (Bhandara Sector B)',
                 desc: 'Weather forecast clear for next 48h. Advance secondary bench blasting to 14:00 hrs to synchronize with crushing plant buffer capacity (+500 t recovery).',
                 tag: 'ACTIVE',
@@ -330,8 +332,8 @@ export function Operations() {
               {
                 icon: Cpu,
                 color: 'var(--chart-actual)',
-                bg: 'rgba(56,189,248,0.08)',
-                border: 'rgba(56,189,248,0.2)',
+                bg: 'rgba(47,168,224,0.05)',
+                border: 'rgba(47,168,224,0.18)',
                 title: 'Dynamic Excavator Re-allocation Protocol',
                 desc: 'Re-routing shovel S-02 from Low-grade stockpile to High-grade pit zone 2_2 after blasting to recover +600 t/shift.',
                 tag: 'RECOMMENDED',
@@ -339,21 +341,31 @@ export function Operations() {
             ].map(dir => (
               <div
                 key={dir.title}
-                className="p-3 rounded-md flex items-start gap-3"
-                style={{ background: dir.bg, border: `1px solid ${dir.border}` }}
+                className="p-3 flex items-start gap-2.5"
+                style={{ background: dir.bg, border: `1px solid ${dir.border}`, borderLeft: `3px solid ${dir.color}`, borderRadius: '3px' }}
               >
-                <dir.icon size={15} style={{ color: dir.color, marginTop: '2px', flexShrink: 0 }} />
+                <dir.icon size={13} style={{ color: dir.color, marginTop: '2px', flexShrink: 0 }} />
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center justify-between">
-                    <div className="text-xs font-semibold" style={{ color: 'var(--text-primary)' }}>{dir.title}</div>
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="font-semibold" style={{ fontSize: '11.5px', color: 'var(--text-primary)' }}>{dir.title}</div>
                     <span
-                      className="text-[9px] font-bold px-1.5 py-0.5 rounded"
-                      style={{ background: 'var(--surface-0)', color: dir.color, border: `1px solid ${dir.border}` }}
+                      style={{
+                        fontSize: '9px',
+                        fontWeight: 700,
+                        padding: '1px 6px',
+                        borderRadius: '2px',
+                        background: 'var(--surface-0)',
+                        color: dir.color,
+                        border: `1px solid ${dir.border}`,
+                        letterSpacing: '0.06em',
+                        textTransform: 'uppercase',
+                        flexShrink: 0,
+                      }}
                     >
                       {dir.tag}
                     </span>
                   </div>
-                  <div className="text-xs mt-1 leading-relaxed" style={{ color: 'var(--text-muted)' }}>{dir.desc}</div>
+                  <div style={{ fontSize: '11px', marginTop: '4px', lineHeight: 1.5, color: 'var(--text-muted)' }}>{dir.desc}</div>
                 </div>
               </div>
             ))}
