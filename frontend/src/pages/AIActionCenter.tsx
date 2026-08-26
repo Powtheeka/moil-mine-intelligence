@@ -9,6 +9,7 @@ import { useDashboard } from '@/context/DashboardContext'
 import {
   Sparkles, CheckCircle, AlertTriangle, ShieldCheck,
   Zap, Wrench, RefreshCw, Cpu, TrendingUp,
+  type LucideIcon,
 } from 'lucide-react'
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Legend } from 'recharts'
 import { PageTransition } from '@/components/ui/Motion'
@@ -42,7 +43,7 @@ const PRESETS: ScenarioPreset[] = [
   },
 ]
 
-const ACTION_METADATA: Record<string, { desc: string; impact: number; icon: typeof Wrench; color: string }> = {
+const ACTION_METADATA: Record<string, { desc: string; impact: number; icon: LucideIcon; color: string }> = {
   'Reduce Downtime': {
     desc: 'Deploy fast-response maintenance crew; streamline spares inventory.',
     impact: 3240,

@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils'
-import { ShieldOff, ShieldAlert, Shield, ShieldCheck } from 'lucide-react'
+import { ShieldOff, ShieldAlert, Shield, ShieldCheck, type LucideIcon } from 'lucide-react'
 
 type RiskLevel = 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW' | 'NORMAL' | string
 
@@ -10,7 +10,7 @@ interface RiskBadgeProps {
   showIcon?: boolean
 }
 
-const riskConfig: Record<string, { cls: string; Icon: typeof ShieldOff }> = {
+const riskConfig: Record<string, { cls: string; Icon: LucideIcon }> = {
   CRITICAL: { cls: 'badge-risk-critical', Icon: ShieldOff },
   HIGH:     { cls: 'badge-risk-high',     Icon: ShieldAlert },
   MEDIUM:   { cls: 'badge-risk-medium',   Icon: Shield },
