@@ -1,6 +1,6 @@
 import { useEffect, useState, useMemo, useRef } from 'react'
 import L from 'leaflet'
-import { MapContainer, TileLayer, CircleMarker, Rectangle, Tooltip as LTooltip, useMap } from 'react-leaflet'
+import { MapContainer, TileLayer, CircleMarker, Polygon, Tooltip as LTooltip, useMap } from 'react-leaflet'
 import 'leaflet/dist/leaflet.css'
 import { LoadingState, ErrorState } from '@/components/ui/States'
 import { StatCard } from '@/components/ui/StatCard'
@@ -1607,12 +1607,19 @@ export function ReserveIntelligence() {
                 {showBlocks &&
                   blocks.map((b) => {
                     const bounds = getBlockBounds(b.spatial_block)
+                    const [[lat1, lon1], [lat2, lon2]] = bounds
+                    const polygonPositions: [number, number][] = [
+                      [lat1, lon1],
+                      [lat1, lon2],
+                      [lat2, lon2],
+                      [lat2, lon1],
+                    ]
                     const density = b.total_samples > 0 ? b.manganese_points / b.total_samples : 0
                     const isSelected = selected?.id === `BLOCK_${b.spatial_block}`
                     return (
-                      <Rectangle
+                      <Polygon
                         key={b.spatial_block}
-                        bounds={bounds}
+                        positions={polygonPositions}
                         pathOptions={{
                           color: density > 0.3 ? 'var(--amber)' : density > 0.1 ? 'var(--chart-actual)' : 'rgba(255,255,255,0.15)',
                           weight: isSelected ? 2 : 1,
@@ -1622,7 +1629,6 @@ export function ReserveIntelligence() {
                         }}
                         eventHandlers={{
                           click: () => {
-                            const [[lat1, lon1], [lat2, lon2]] = bounds
                             setSelected({
                               type: 'block',
                               id: `BLOCK_${b.spatial_block}`,
@@ -1651,7 +1657,7 @@ export function ReserveIntelligence() {
                             </div>
                           </div>
                         </LTooltip>
-                      </Rectangle>
+                      </Polygon>
                     )
                   })}
 

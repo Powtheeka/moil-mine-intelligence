@@ -18,6 +18,7 @@ import {
   Signal,
   ChevronRight,
   Sparkles,
+  type LucideIcon,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useState, useEffect, useRef } from 'react'
@@ -33,7 +34,7 @@ const NAV = [
   { to: '/models',         label: 'Model Intelligence',  icon: BarChart3,       group: 'Intelligence' },
 ]
 
-function NavItem({ to, label, icon: Icon }: { to: string; label: string; icon: typeof LayoutDashboard }) {
+function NavItem({ to, label, icon: Icon }: { to: string; label: string; icon: LucideIcon }) {
   return (
     <NavLink
       to={to}

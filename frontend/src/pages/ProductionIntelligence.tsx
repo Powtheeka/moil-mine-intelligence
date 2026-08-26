@@ -10,7 +10,7 @@ import {
   filterProductionEngineData,
 } from '@/lib/data'
 import { formatMonthYear } from '@/lib/utils'
-import { useDashboard, type DashboardRegion, type DashboardScenario } from '@/context/DashboardContext'
+import { useDashboard, type DashboardRegion, type DashboardScenario, type PeriodIndex } from '@/context/DashboardContext'
 import { PageTransition } from '@/components/ui/Motion'
 import {
   ComposedChart, Line, Bar, Area, AreaChart, XAxis, YAxis, Tooltip, ResponsiveContainer,
@@ -374,7 +374,7 @@ export function ProductionIntelligence() {
 
           <div className="flex items-center gap-2">
             <button
-              onClick={() => setSelectedPeriodIndex(Math.max(0, selectedPeriodIndex - 1))}
+              onClick={() => setSelectedPeriodIndex(Math.max(0, selectedPeriodIndex - 1) as PeriodIndex)}
               disabled={selectedPeriodIndex === 0}
               className="btn-ghost"
               style={{
@@ -392,7 +392,7 @@ export function ProductionIntelligence() {
               {TIMELINE_PERIODS.map((p, idx) => (
                 <button
                   key={p.id}
-                  onClick={() => setSelectedPeriodIndex(idx)}
+                  onClick={() => setSelectedPeriodIndex(idx as PeriodIndex)}
                   style={{
                     padding: '3px 8px',
                     borderRadius: '2px',
@@ -414,7 +414,7 @@ export function ProductionIntelligence() {
             </div>
 
             <button
-              onClick={() => setSelectedPeriodIndex(Math.min(TIMELINE_PERIODS.length - 1, selectedPeriodIndex + 1))}
+              onClick={() => setSelectedPeriodIndex(Math.min(TIMELINE_PERIODS.length - 1, selectedPeriodIndex + 1) as PeriodIndex)}
               disabled={selectedPeriodIndex === TIMELINE_PERIODS.length - 1}
               className="btn-ghost"
               style={{
