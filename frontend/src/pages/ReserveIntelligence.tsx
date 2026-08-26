@@ -1099,10 +1099,10 @@ export function ReserveIntelligence() {
 
                 {heatBaseMap && (
                   <TileLayer
-                    url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-                    attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                    className="map-tiles-dark"
-                    maxZoom={19}
+                    url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}"
+                    attribution='&copy; <a href="https://www.esri.com/">Esri</a>, USGS, FAO'
+                    className="map-tiles-topo"
+                    maxZoom={18}
                   />
                 )}
 
@@ -1555,7 +1555,7 @@ export function ReserveIntelligence() {
                     color: 'var(--text-secondary)',
                   }}
                 >
-                  {mapTileMode === 'dark' ? '🛰️ Satellite' : '🗺️ Dark Map'}
+                  {mapTileMode === 'dark' ? '🛰️ Satellite View' : '🗺️ Terrain Topo'}
                 </button>
 
                 {selected && (
@@ -1589,15 +1589,16 @@ export function ReserveIntelligence() {
 
                 {mapTileMode === 'dark' ? (
                   <TileLayer
-                    url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-                    attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                    className="map-tiles-dark"
-                    maxZoom={19}
+                    url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}"
+                    attribution='&copy; <a href="https://www.esri.com/">Esri</a>, USGS, FAO'
+                    className="map-tiles-topo"
+                    maxZoom={18}
                   />
                 ) : (
                   <TileLayer
                     url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
                     attribution='&copy; <a href="https://www.esri.com/">Esri World Imagery</a>'
+                    className="map-tiles-satellite"
                     maxZoom={18}
                   />
                 )}
